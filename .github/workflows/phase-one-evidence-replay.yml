@@ -597,3 +597,31 @@ jobs:
             --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
           cmp "$folder/paired-first-agreement/pending.json" "$out"
           jq -e 'all(.fixture_evidence[]; .eligible_final == false) and .strict_market_eligible == 0' "$out"
+      - name: Replay home and away goal-rate calibration and both prospective distributions
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-goal-rate-development"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_calibration.py" --data-root inputs --out "$out"
+          for file in fit.json verified.json fixtures.jsonl.gz; do
+            cmp "$folder/goal-rate-calibration/$file" "$out/$file"
+          done
+          jq -e '.fitted == 802 and .evaluated == 1450 and all(.leagues[]; .passed_later_window == false) and
+            .leagues["eng.1"].evaluation_net == {"score_top1":1,"score_top3":-2}' "$out/verified.json"
+          out="$RUNNER_TEMP/big5-goal-rate-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_forward.py" --data-root inputs --out "$out"
+          cmp "$folder/goal-rate-calibration/forward.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and (.excluded | length) == 14 and
+            ([.fixtures[]|select(.forecast.r7.primary != .forecast.rate.primary)]|length) == 2 and
+            ([.fixtures[]|select((.forecast.r7.top3|sort) != (.forecast.rate.top3|sort))]|length) == 4 and
+            ([.fixtures[]|select(.forecast.r7.primary != .forecast.two_pace.primary)]|length) == 2 and
+            ([.fixtures[]|select((.forecast.r7.top3|sort) != (.forecast.two_pace.top3|sort))]|length) == 7' "$out"
+          at=$(jq -r .recorded_at "$folder/goal-rate-calibration/forward-freeze.json")
+          out="$RUNNER_TEMP/big5-goal-rate-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_forward.py" --data-root inputs \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/goal-rate-calibration/pending.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and .strict_market_eligible == 0 and
+            all(.fixture_results[]; .eligible_final == false)' "$out"

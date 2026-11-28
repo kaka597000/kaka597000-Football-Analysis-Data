@@ -1,0 +1,37 @@
+{
+  "version": "BIG5-R7-GOAL-RATE-AND-SHARED-PACE-1",
+  "evidence": "DATE_ISOLATED_DEVELOPMENT_ON_ARCHIVED_PREVIOUSLY_REVIEWED_RESULTS",
+  "windows": {
+    "fit": {
+      "from": "2025-07-01",
+      "before": "2026-01-01"
+    },
+    "selection": {
+      "from": "2026-01-01",
+      "before": "2026-07-01"
+    },
+    "evaluation": {
+      "from": "2026-07-01",
+      "before": "2026-11-23"
+    }
+  },
+  "source_window_sha256": "e792a75d747b7a89e727b9e2dd062ebe928804e1be3ba06583f70e7694f55bf7",
+  "implementation_sha256": "97b3904da57820d03d743a7a6278b91179afedf16459157354247e912f53797f",
+  "estimators": {
+    "rate": [
+      0.0
+    ],
+    "two_pace": [
+      -0.16,
+      0.16
+    ]
+  },
+  "fit_options": {
+    "penalty": 15.0,
+    "bound": 0.35
+  },
+  "formula": "Tilt the complete R7 score matrix by a separate home and away goal rate coefficient. The two-pace arm averages the low and high shared pace matrices after normalizing each. Both paths have equal weight. Fit the two league-specific coefficients on the fitting dates only.",
+  "decisions": "Rank exact first hits first and the three distinct score hits second. Require both metrics at least baseline in selection; exact ties take R7, then rate, then two_pace. In the evaluation period require one net gain and no loss in the other to report historical screen pass.",
+  "forward": "Issue both fixed models as independent shadow comparisons on the originally registered fixtures still awaiting kickoff. Use original frozen R7 inputs. Report first and three score hits and paired gains/losses by league or available window. The historical screen and shadow trajectories are separate evidence.",
+  "market": "R7 direction and original historical line are copied for the comparison. Strict bookmaker clock coverage is separate from score development."
+}
