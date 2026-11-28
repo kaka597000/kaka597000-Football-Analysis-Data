@@ -15,7 +15,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -337,7 +337,7 @@ jobs:
             --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-serie-a-initial-review.json"
           jq -e '.registered == 5 and .registered_switches == 2 and .eligible_finals == 0' "$RUNNER_TEMP/big5-serie-a-initial-review.json"
-      - name: Replay the first two dual-source weekend finals
+      - name: Replay the early dual-source weekend finals and fixed recommendations
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
           PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
@@ -361,6 +361,31 @@ jobs:
             --evidence-root "$folder" --receipts "$folder/final-frosinone/receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-first-serie-a-forward.json"
           cmp "$folder/final-frosinone/serie-a-forward.json" "$RUNNER_TEMP/big5-first-serie-a-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-bundesliga --out "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          cmp "$folder/final-bundesliga/verified.json" "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          jq -e '.registered == 31 and .verified_finals == 6 and
+            .league_progress["ger.1"].two_source_finals == 4 and
+            .league_progress["fra.1"].verified_actual_starts == 1 and
+            .final_fixtures["espn:401884719"].actual == [8,1] and
+            .final_fixtures["espn:401884722"].actual == [0,0] and
+            .final_fixtures["espn:401884723"].actual == [2,1]' "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-bundesliga/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-bundesliga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          cmp "$folder/final-bundesliga/evening-preview.json" "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 4 and .official_display_eligible == 0 and
+            .by_league["ger.1"].population == 5 and .by_league["ger.1"].settled_population == 4 and
+            .selected_comparison.population == 3 and .selected_comparison.settled_population == 2 and
+            .selected_comparison.tracks.preview.metrics.score_top1.eligible == 2 and
+            .selected_comparison.tracks.preview.metrics.score_top3.eligible == 2 and
+            .selected_comparison.tracks.preview.metrics.wdl.eligible == 2 and
+            .by_league["ger.1"].paired.score_top1.gained == 0 and
+            .by_league["ger.1"].paired.score_top1.lost == 1 and
+            .by_league["ger.1"].paired.score_top1.net_hits == -1 and
+            .by_league["ger.1"].paired.score_top3.net_hits == 0 and
+            .selected["espn:401874977"].first_hit == null' "$RUNNER_TEMP/big5-bundesliga-preview.json"
       - name: Replay the fixed 0–1 coverage alternatives
         env:
           OPENBLAS_CORETYPE: Haswell
