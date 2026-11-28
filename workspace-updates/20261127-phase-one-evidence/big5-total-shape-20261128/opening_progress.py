@@ -1,9 +1,10 @@
-"""Replay the retained opening-match observations against the 31-match ledger."""
+"""Replay a retained match-start observation against the 31-match ledger."""
 
 import argparse
 import json
 from pathlib import Path
 
+from data_sources.research_supplement import home_away
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
 from result_evidence import endpoint, espn_event, retained
@@ -11,12 +12,14 @@ from settlement import grade, load_window, locked_bindings, read
 from settlement_additions import verified_window_results
 
 
-def opening(bundle):
-    root = (bundle / 'opening-live').resolve()
+OPENING_MATCH = 'espn:401882796'
+
+
+def opening(bundle, archive='opening-live', mid=OPENING_MATCH):
+    root = (bundle / archive).resolve()
     receipts = sorted(read(root / 'receipts.json'), key=lambda ref: aware(ref['captured_at']))
     at = max(aware(row['captured_at']) for row in receipts)
     matches = load_window(bundle, locked_bindings(bundle))
-    mid = 'espn:401882796'
     fixture = matches[mid]
     observations, admissible = [], []
     for ref in receipts:
@@ -26,8 +29,11 @@ def opening(bundle):
         source, captured = retained(root, ref, at)
         body = json.loads(source)
         if provider == 'espn':
-            endpoint(ref['source_url'], {'site.api.espn.com'}, '/apis/site/v2/sports/soccer/esp.1/summary', 'event', '401882796')
-            status = espn_event(fixture, body)['status']['type']
+            endpoint(ref['source_url'], {'site.api.espn.com'}, f"/apis/site/v2/sports/soccer/{fixture['cohort']}/summary",
+                     'event', mid.removeprefix('espn:'))
+            game = espn_event(fixture, body)
+            home_away(game['competitors'], fixture)
+            status = game['status']['type']
             label, state = status['name'], status['state']
             if state in ('in', 'post'):
                 admissible.append(ref)
@@ -67,14 +73,17 @@ def opening(bundle):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--archive', default='opening-live')
     args = parser.parse_args()
     bundle = Path(__file__).resolve().parent
-    root = bundle / 'opening-live'
+    root = (bundle / args.archive).resolve()
+    if root == bundle or not root.is_relative_to(bundle):
+        parser.error('the observation archive must be within the registered bundle')
     lock = verify(read(root / 'review-freeze.json'))
     payload = lock['payload']
     if (sha(root / 'receipts.json') != payload['artifact_sha256']['receipts.json']
             or sha(bundle / 'weekend-freeze.json') != payload['weekend_freeze_sha256']):
         raise ValueError('opening receipts or weekend window differ from the review freeze')
-    write_new(args.out, opening(bundle))
+    write_new(args.out, opening(bundle, args.archive, payload.get('opening_match_id', OPENING_MATCH)))
     if sha(args.out) != payload['artifact_sha256']['verified.json']:
         raise ValueError('opening replay differs from the review freeze')
