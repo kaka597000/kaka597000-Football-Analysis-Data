@@ -55,9 +55,12 @@ def build(bundle, root, league, scheduled):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--archive', default='opening-bundesliga')
     args = parser.parse_args()
     bundle = Path(__file__).resolve().parent
-    root = bundle / 'opening-bundesliga'
+    root = (bundle / args.archive).resolve()
+    if root == bundle or not root.is_relative_to(bundle):
+        parser.error('the kickoff archive must be within its registered bundle')
     lock = verify(read(root / 'review-freeze.json'))
     payload = lock['payload']
     if (any(sha(root / name) != payload['artifact_sha256'][name]

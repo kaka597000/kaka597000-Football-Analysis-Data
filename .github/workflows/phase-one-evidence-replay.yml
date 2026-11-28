@@ -209,6 +209,9 @@ jobs:
           cmp "$folder/opening-frosinone/verified.json" "$RUNNER_TEMP/big5-frosinone-start.json"
           PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" --out "$RUNNER_TEMP/big5-bundesliga-start.json"
           cmp "$folder/opening-bundesliga/verified.json" "$RUNNER_TEMP/big5-bundesliga-start.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" \
+            --archive opening-premier-league --out "$RUNNER_TEMP/big5-premier-league-start.json"
+          cmp "$folder/opening-premier-league/verified.json" "$RUNNER_TEMP/big5-premier-league-start.json"
       - name: Replay Big Five first-score reordering and additional local firsts
         env:
           OPENBLAS_CORETYPE: Haswell
@@ -303,3 +306,12 @@ jobs:
             --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-serie-a-initial-review.json"
           jq -e '.registered == 5 and .registered_switches == 2 and .eligible_finals == 0' "$RUNNER_TEMP/big5-serie-a-initial-review.json"
+      - name: Replay the first dual-source weekend final
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-betis --out "$RUNNER_TEMP/big5-first-final.json"
+          cmp "$folder/final-betis/verified.json" "$RUNNER_TEMP/big5-first-final.json"
+          jq -e '.registered == 31 and .verified_finals == 1 and
+            .final_fixtures["espn:401882796"].actual == [0,1] and
+            .local_evening_preview.local_verified_finals == 0' "$RUNNER_TEMP/big5-first-final.json"
