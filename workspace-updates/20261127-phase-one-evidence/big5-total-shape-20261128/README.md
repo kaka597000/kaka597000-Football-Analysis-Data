@@ -64,6 +64,10 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 
 **00:54** 的 ESPN 与 FotMob 同时报常规时间终场，曼联 **0–4** 布伦特福德，利兹联 **3–0** 考文垂。两场开球事件时钟复核为 **23:00:13**、**23:00:23**。英超原八场已结算两场，六条研究轨、Current、Test、两场综合及原 22:26 预览的首选和三选均为 **0/2**。R7 等研究轨与综合各命中利兹主胜 **1/2**。Current、Test 和 22:26 预览的胜平负有效分母均为零。原预览相对 R7 首选及三选各救回 0、丢掉 0。FotMob 全场 xG 分别为 **2.41–2.30** 和 **2.93–0.56**，两场均无红牌。周末原 31 场已有 **8 场**双源终场。[英超终场与全批复算](final-premier-league/verified.json) · [预览同场得失](final-premier-league/evening-preview.json)
 
+**01:14:59** 的 ESPN 与 FotMob 均确认马拉加 **3–4** 毕尔巴鄂竞技常规时间完场，半场 **1–4**，全场 xG **2.00–3.66**，两队均无红牌。实际开球时钟 **23:16:14** 与早期原件一致。这场所有已登记研究轨与 Current／Test 首选、三选均为 **0/1**，六条研究轨客胜方向命中。西甲原登记 **6 场**已有 **2 场**终场，R7、Current、Test 的首选和三选均为 **0/2**；R7 胜平负 **1/2**。原 22:26 本地预览在西甲仅马拉加具备本地结算时点，比分净得失为 0。[西甲终场和累计复算](final-malaga/verified.json) · [20 场预览和原精选](final-malaga/evening-preview.json)
+
+都灵最早的 **01:03** ESPN 原件已显示比赛进行中，**01:06** 原件给出首节事件 55807118，核实 **01:01:53** 实开。都灵的综合首版与意甲排序对照均早于实开。截至 **01:14:59**，原 31 场已核 **11 场**实开、**9 场**双源终场。严格盘口与独立展示仍无可计场次。[原件回执与累积记录](final-malaga/receipts.json) · [复盘冻结](final-malaga/review-freeze.json)
+
 22:00 的意甲与 22:30 的德甲另保留七场已核实的同场地顶级联赛过程原件。此前目标场摘要已列出相应历史比赛。各场的比赛 ID、主客队、计划开球、常规时间比分和全场 xG 均按原响应复核。这批取证时间晚于两场 20:39 的模型首版，供后续综合比较。
 
 | 球队与场地 | 样本 | xG 均值 | xGA 均值 |
@@ -125,6 +129,8 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 | 埃尔切–马竞 | **1–1**／0–1／1–2 | 略偏马竞 | 埃尔切主场 0.84–1.78，马竞客场 4.14–0.50，含点球 |
 
 两场大小球观望。[斯图加特综合首版与证据](comprehensive/stuttgart-frankfurt/first.json.gz) · [埃尔切综合首版与证据](comprehensive/elche-atletico/first.json.gz)
+
+**00:58** 的 ESPN 和 FotMob 两源给出伊普斯维奇与维拉双方各 11 名首发，阵型均为 **4–2–3–1**。伊普斯维奇最近已核英超主场 xG **1.26–2.23**，维拉最近已核英超客场 **2.88–3.55**，均为一场。**01:05** 冻结综合首版 **1–1／1–2／2–1**，略偏维拉，大小球观望。原双模型的训练截止为 **9 月 20 日**，两个模型的胜平负最高类别分别为主胜和客胜。[综合首版](comprehensive/ipswich-aston-villa/first.json.gz) · [双源首发回执](comprehensive/ipswich-aston-villa/receipts.json) · [过程证据](comprehensive/ipswich-aston-villa/process.json)
 
 ## 第一比分与三选的失误归因
 

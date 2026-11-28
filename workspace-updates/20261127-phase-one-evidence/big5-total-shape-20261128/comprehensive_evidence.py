@@ -20,11 +20,12 @@ ANGERS = 'espn:401876394'
 TORINO = 'espn:401874826'
 STUTTGART = 'espn:401884726'
 ELCHE = 'espn:401882793'
+IPSWICH = 'espn:401878752'
 FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union',
            HAMBURG: 'hamburg-bayern', LEEDS: 'leeds-coventry', MANCHESTER: 'manchester-brentford',
            ANGERS: 'angers-lens', TORINO: 'torino-lazio', STUTTGART: 'stuttgart-frankfurt',
-           ELCHE: 'elche-atletico'}
-OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER, ANGERS, TORINO, STUTTGART, ELCHE}
+           ELCHE: 'elche-atletico', IPSWICH: 'ipswich-aston-villa'}
+OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER, ANGERS, TORINO, STUTTGART, ELCHE, IPSWICH}
 ALIASES = {
     'espn:401884723': {
         'home': [('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer')],
@@ -42,6 +43,11 @@ ALIASES = {
     ELCHE: {
         'home': [('47', 'Javier Morcillo', 'Javi Morcillo')],
         'away': [('7', 'Lee Kang-In', 'Kang-In Lee')],
+    },
+    IPSWICH: {
+        'home': [('7', 'Fatawu Issahaku', 'Abdul Fatawu')],
+        'away': [('3', 'Victor Lindelöf', 'Victor Nilsson Lindelöf'),
+                 ('47', 'Alysson', 'Alysson Edward')],
     },
 }
 SIDES = ('home', 'away')

@@ -345,6 +345,14 @@ jobs:
             .per_match["espn:401882793"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-2"],"wdl":"away"} and
             .per_match["espn:401882793"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' \
             "$RUNNER_TEMP/big5-0130-comprehensive.json"
+          at=$(gzip -dc "$folder/comprehensive/ipswich-aston-villa/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-ipswich-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401878752"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","1-2","2-1"],"wdl":"away"} and
+            .per_match["espn:401878752"].score_and_direction.Current.top3 == ["1-1","2-1","1-2"]' \
+            "$RUNNER_TEMP/big5-ipswich-comprehensive.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
@@ -426,6 +434,31 @@ jobs:
             .by_league["eng.1"].paired.score_top1.net_hits == 0 and
             .by_league["eng.1"].paired.score_top3.net_hits == 0 and
             .selected_comparison.settled_population == 2' "$RUNNER_TEMP/big5-epl-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-malaga --out "$RUNNER_TEMP/big5-malaga-final.json"
+          cmp "$folder/final-malaga/verified.json" "$RUNNER_TEMP/big5-malaga-final.json"
+          jq -e '.registered == 31 and .verified_finals == 9 and
+            .league_progress["esp.1"].registered == 6 and .league_progress["esp.1"].two_source_finals == 2 and
+            .league_progress["ita.1"].verified_actual_starts == 2 and
+            .final_fixtures["espn:401882790"].actual == [3,4] and
+            .final_fixtures["espn:401882790"].actual_kickoff_at == "2026-11-28T15:16:14+00:00" and
+            .settled_leagues["esp.1"].tracks.R7.metrics.wdl.hits == 1' "$RUNNER_TEMP/big5-malaga-final.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-malaga/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-malaga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          cmp "$folder/final-malaga/evening-preview.json" "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 7 and .official_display_eligible == 0 and
+            .by_league["esp.1"].settled_population == 1 and
+            .by_league["esp.1"].paired.score_top1.net_hits == 0 and
+            .selected_comparison.settled_population == 2' "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder" --receipts "$folder/final-malaga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-torino-kickoff.json"
+          jq -e '.per_match["espn:401874826"].actual == null and
+            .per_match["espn:401874826"].actual_kickoff_at == "2026-11-28T17:01:53+00:00" and
+            .per_match["espn:401874826"].score_and_direction["综合"].top3 == ["1-1","0-1","1-0"]' \
+            "$RUNNER_TEMP/big5-torino-kickoff.json"
       - name: Replay the fixed 0–1 coverage alternatives
         env:
           OPENBLAS_CORETYPE: Haswell
