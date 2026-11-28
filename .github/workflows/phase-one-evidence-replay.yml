@@ -539,3 +539,33 @@ jobs:
             --receipts "$folder/opening-0130/receipts.json" --at "$at" --out "$RUNNER_TEMP/big5-overnight-market-pending.json"
           jq -e '.original_registered == 31 and .subset_registered == 6 and .strict_market_eligible == 0 and
             all(.leagues[]; .verified_finals == 0)' "$RUNNER_TEMP/big5-overnight-market-pending.json"
+      - name: Replay the first Ligue 1 final and its prospective score-order comparison
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-angers-final.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" --archive final-angers --out "$out"
+          cmp "$folder/final-angers/verified.json" "$out"
+          jq -e '.registered == 31 and .verified_finals == 10 and .league_progress["fra.1"].two_source_finals == 1 and
+            .final_fixtures["espn:401876394"].actual == [2,5] and
+            .final_fixtures["espn:401876394"].source_evidence.kickoff_window ==
+              {"earliest":"2026-11-28T16:15:14+00:00","latest":"2026-11-28T16:15:15+00:00","espn_event_id":"55798074"} and
+            all(.settled_leagues["fra.1"].tracks[]; .metrics.score_top1.hits == 0 and .metrics.score_top3.hits == 0)' "$out"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-angers/review-freeze.json")
+          out="$RUNNER_TEMP/big5-angers-total-median.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/total_median_forward.py" --data-root inputs \
+            --evidence-root "$folder" --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/final-angers/total-median-forward.json" "$out"
+          jq -e '.registered == 31 and .compared_leagues["fra.1"].eligible == 6 and
+            .compared_leagues["fra.1"].eligible_finals == 1 and
+            .compared_leagues["fra.1"].settled_switches == 0 and .compared_leagues["eng.1"].eligible_finals == 0' "$out"
+      - name: Verify the two native HKJC pools and their observed timestamps
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-hkjc-native-hil.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/hkjc_totals.py" --out "$out"
+          cmp "$folder/overnight-market/hkjc/verified-hil.json" "$out"
+          jq -e '.native_complete_main_lines == 2 and .fresh_native_pool_clock_coverage == 0 and
+            .strict_original_pick_quote_coverage == 0 and all(.per_fixture[]; .line == "3.5" and .pool_clock_age_seconds > 151200)' "$out"
