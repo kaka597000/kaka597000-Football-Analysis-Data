@@ -336,6 +336,15 @@ jobs:
           gzip -dc "$torino" | jq -e '.payload.lineup_evidence.xi |
             .home.formation == null and .home.provider_formations == {"espn":"4-2-3-1","fotmob":"4-3-2-1"} and
             .away.formation == "4-3-3" and (.home.players | length) == 11 and (.away.players | length) == 11'
+          at=$(gzip -dc "$folder/comprehensive/stuttgart-frankfurt/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-0130-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884726"].score_and_direction["综合"] == {"primary":"2-1","top3":["2-1","1-1","3-1"],"wdl":"home"} and
+            .per_match["espn:401882793"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-2"],"wdl":"away"} and
+            .per_match["espn:401882793"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' \
+            "$RUNNER_TEMP/big5-0130-comprehensive.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
@@ -397,6 +406,26 @@ jobs:
             .by_league["ger.1"].paired.score_top1.net_hits == -1 and
             .by_league["ger.1"].paired.score_top3.net_hits == 0 and
             .selected["espn:401874977"].first_hit == null' "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-premier-league --out "$RUNNER_TEMP/big5-epl-finals.json"
+          cmp "$folder/final-premier-league/verified.json" "$RUNNER_TEMP/big5-epl-finals.json"
+          jq -e '.registered == 31 and .verified_finals == 8 and
+            .league_progress["eng.1"].registered == 8 and .league_progress["eng.1"].two_source_finals == 2 and
+            .final_fixtures["espn:401879226"].actual == [0,4] and
+            .final_fixtures["espn:401879227"].actual == [3,0] and
+            .settled_leagues["eng.1"].tracks["综合"].metrics.wdl.hits == 1 and
+            .settled_leagues["eng.1"].tracks["综合"].metrics.wdl.eligible == 2' "$RUNNER_TEMP/big5-epl-finals.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-premier-league/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-premier-league/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-epl-preview.json"
+          cmp "$folder/final-premier-league/evening-preview.json" "$RUNNER_TEMP/big5-epl-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 6 and .official_display_eligible == 0 and
+            .by_league["eng.1"].settled_population == 2 and
+            .by_league["eng.1"].tracks.preview.metrics.wdl.eligible == 0 and
+            .by_league["eng.1"].paired.score_top1.net_hits == 0 and
+            .by_league["eng.1"].paired.score_top3.net_hits == 0 and
+            .selected_comparison.settled_population == 2' "$RUNNER_TEMP/big5-epl-preview.json"
       - name: Replay the fixed 0–1 coverage alternatives
         env:
           OPENBLAS_CORETYPE: Haswell
