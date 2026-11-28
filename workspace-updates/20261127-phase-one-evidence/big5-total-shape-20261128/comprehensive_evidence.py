@@ -17,10 +17,11 @@ HAMBURG = 'espn:401884722'
 LEEDS = 'espn:401879227'
 MANCHESTER = 'espn:401879226'
 ANGERS = 'espn:401876394'
+TORINO = 'espn:401874826'
 FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union',
            HAMBURG: 'hamburg-bayern', LEEDS: 'leeds-coventry', MANCHESTER: 'manchester-brentford',
-           ANGERS: 'angers-lens'}
-OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER, ANGERS}
+           ANGERS: 'angers-lens', TORINO: 'torino-lazio'}
+OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER, ANGERS, TORINO}
 ALIASES = {
     'espn:401884723': {
         'home': [('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer')],
@@ -91,10 +92,15 @@ def confirmed_lineups(fixture, root, receipts, at):
             fm_players[fm_players.index(fm_name)] = espn_name
         if (str(fm_team['id']) != side_id or len(espn_players) != 11 or len(fm_players) != 11
                 or len({name_key(name) for name in espn_players}) != 11
-                or sorted(map(name_key, espn_players)) != sorted(map(name_key, fm_players))
-                or rosters[side]['formation'] != fm_team['formation']):
-            raise ValueError('starting eleven or formation differs across sources')
-        result[side] = {'formation': fm_team['formation'], 'players': espn_players}
+                or sorted(map(name_key, espn_players)) != sorted(map(name_key, fm_players))):
+            raise ValueError('starting eleven differs across sources')
+        formations = {'espn': rosters[side]['formation'], 'fotmob': fm_team['formation']}
+        if not all(isinstance(value, str) and value for value in formations.values()):
+            raise ValueError('formation label is missing from a lineup source')
+        agreed = formations['espn'] == formations['fotmob']
+        result[side] = {'formation': formations['fotmob'] if agreed else None, 'players': espn_players}
+        if not agreed:
+            result[side]['provider_formations'] = formations
     return result
 
 

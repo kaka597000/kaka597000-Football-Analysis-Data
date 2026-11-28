@@ -325,6 +325,17 @@ jobs:
             .per_match["espn:401882793"].score_and_direction.Current.top3 == ["1-1","1-2","2-1"] and
             .per_match["espn:401884726"].score_and_direction.Current.top3 == ["2-1","1-1","3-1"] and
             .per_match["espn:401884726"].score_and_direction.Test.top3 == ["2-1","3-1","1-1"]' "$RUNNER_TEMP/big5-late-night-firsts.json"
+          torino="$folder/comprehensive/torino-lazio/first.json.gz"
+          at=$(gzip -dc "$torino" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-torino-first.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401874826"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-0"],"wdl":"away"}' \
+            "$RUNNER_TEMP/big5-torino-first.json"
+          gzip -dc "$torino" | jq -e '.payload.lineup_evidence.xi |
+            .home.formation == null and .home.provider_formations == {"espn":"4-2-3-1","fotmob":"4-3-2-1"} and
+            .away.formation == "4-3-3" and (.home.players | length) == 11 and (.away.players | length) == 11'
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
