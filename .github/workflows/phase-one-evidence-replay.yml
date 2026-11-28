@@ -238,3 +238,15 @@ jobs:
             ([.per_match[] | select(.cohort == "eng.1" and (.registered_firsts | contains(["Current","Test"])))] | length) == 8 and
             .per_match["espn:401876394"].score_and_direction.Current.top3 == ["1-1","0-1","1-2"] and
             .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' "$RUNNER_TEMP/big5-native-coverage.json"
+      - name: Replay Big Five score-rank attribution and the Serie A forward comparison
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_diagnostics.py" --out "$RUNNER_TEMP/big5-rank-diagnostics.json"
+          cmp "$folder/score-ranks/verified.json" "$RUNNER_TEMP/big5-rank-diagnostics.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" --out "$RUNNER_TEMP/big5-serie-a-plan.json"
+          cmp "$folder/score-ranks/serie-a-forward.json" "$RUNNER_TEMP/big5-serie-a-plan.json"
+          at=$(jq -r .recorded_at "$folder/score-ranks/serie-a-forward-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-serie-a-initial-review.json"
+          jq -e '.registered == 5 and .registered_switches == 2 and .eligible_finals == 0' "$RUNNER_TEMP/big5-serie-a-initial-review.json"
