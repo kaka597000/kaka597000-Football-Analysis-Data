@@ -1,0 +1,44 @@
+{
+  "version": "BIG5-R7-OVERNIGHT-PUBLIC-MARKET-1",
+  "fixtures": {
+    "espn:401874977": "evt_E2R4QTF3",
+    "espn:401876387": "evt_VE4Z3ZS2",
+    "espn:401876388": "evt_FANQPWKC",
+    "espn:401876390": "evt_B607JZVP",
+    "espn:401876391": "evt_G53877Y6",
+    "espn:401882789": "evt_PYM2A8WS"
+  },
+  "original_registered": 31,
+  "provider_leagues": {
+    "fra.1": {
+      "id": "lg_CNSP3BPA",
+      "name": "FRA"
+    },
+    "ita.1": {
+      "id": "lg_QXCSBRME",
+      "name": "ITA"
+    },
+    "esp.1": {
+      "id": "lg_PYBWSDEA",
+      "name": "SPA"
+    }
+  },
+  "reviewed_names": {
+    "espn:2502": "OGC Nice"
+  },
+  "original_window_sha256": "f445c4d9dd26ad6e03e3a720937ba6adb248ef869e4c20710ebe2f24184c8036",
+  "receipts_sha256": "07726eeac4d054980c954a362b72bb9b8ccb70e508467047210ebd2bbf34ef53",
+  "script_sha256": "27bc78d36e870368bed72e126d8997e23648233ba62fb6b1c00df1c46370fdce",
+  "cutoff_at": "2026-11-28T17:51:16.881020+00:00",
+  "bookmaker": "nova88",
+  "max_quote_age_seconds": 3600,
+  "total_rule": "Same bookmaker, open full-time quarter-step totals, complete over/under. Among unique fresh lines choose the most balanced over/under prices by normalized share; ties prefer the lower line.",
+  "decision": "Compare score Top1, Top3 and WDL on verified 90-minute results using the same fixed R7 state and team/venue context. Keep the entire six-match registered prospective subset and original 31-match denominator. Split provider clock observation and strict native quote treatment.",
+  "market_status": "Provider row as_of is retained as a research input. No original match recommendation or strict bookmaker-time settlement credit.",
+  "arms": {
+    "r7_original": "Signed earlier R7 first",
+    "no_market": "Temporarily withhold 1x2 and totals",
+    "new_1x2": "Use later Nova88 1x2 only",
+    "new_pair": "Use later Nova88 1x2 and the fixed-rule total"
+  }
+}

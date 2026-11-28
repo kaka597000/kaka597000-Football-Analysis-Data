@@ -501,14 +501,14 @@ jobs:
           at=$(jq -r .recorded_at "$folder/native-coverage-sunday/native-firsts-freeze.json")
           PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
             --evidence-root "$folder" --receipts "$folder/opening-0130/receipts.json" \
-            --at "$at" --out "$RUNNER_TEMP/big5-native-coverage.json"
+            --at "$at" --out "$RUNNER_TEMP/big5-complete-native-coverage.json"
           jq -e '.registered == 31 and .verified_finals == 9 and
             ([.competitions[].verified_actual_starts] | add) == 14 and
             all(.per_match[].score_and_direction; has("Current") and has("Test")) and
             .per_match["espn:401878752"].actual_kickoff_at == "2026-11-28T17:30:26+00:00" and
             .per_match["espn:401882793"].actual_kickoff_at == "2026-11-28T17:30:55+00:00" and
             .per_match["espn:401884726"].actual_kickoff_at == "2026-11-28T17:30:20+00:00"' \
-            "$RUNNER_TEMP/big5-native-coverage.json"
+            "$RUNNER_TEMP/big5-complete-native-coverage.json"
       - name: Replay league-specific exact-score frequency calibration
         env:
           OPENBLAS_CORETYPE: Haswell
@@ -522,3 +522,20 @@ jobs:
           done
           jq -e '.fitted == 802 and .evaluated == 1450 and
             (.leagues | length) == 5 and all(.leagues[]; .passes_historical_screen == false)' "$target/verified.json"
+      - name: Replay the overnight provider-clock input comparison
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-overnight-market-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/overnight_market.py" --data-root inputs --out "$out"
+          cmp "$folder/overnight-market/forward.json" "$out"
+          jq -e '.original_registered == 31 and .subset_registered == 6 and
+            .eligible_market_pairs == 6 and .strict_bookmaker_native_clock_verified == false and
+            ([.fixtures[] | select(.forecast.new_1x2.primary != .forecast.new_pair.primary)] | length) == 4' "$out"
+          at=$(jq -r .recorded_at "$folder/overnight-market/forward-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/overnight_market.py" --data-root inputs \
+            --receipts "$folder/opening-0130/receipts.json" --at "$at" --out "$RUNNER_TEMP/big5-overnight-market-pending.json"
+          jq -e '.original_registered == 31 and .subset_registered == 6 and .strict_market_eligible == 0 and
+            all(.leagues[]; .verified_finals == 0)' "$RUNNER_TEMP/big5-overnight-market-pending.json"

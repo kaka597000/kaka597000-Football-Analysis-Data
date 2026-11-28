@@ -177,3 +177,9 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 | 法甲 | −1 | +1 | 0 | −5 |
 
 五个联赛均未通过预先冻结的筛选。本次频率校准停在历史开发，周末前向继续复盘已在赛前独立冻结的意甲排序、英超和法甲总球中位数规则。[结果冻结](score-frequency/review-freeze.json)
+
+## 凌晨六场市场输入对照
+
+**01:57** 冻结一组新的赛前研究。原登记仍为 31 场。法甲 4 场、西甲 1 场、意甲 1 场组成 03:45–04:00 的完整波次。ESPN 与 FotMob 均显示待赛。InferSports 独立赛历中的主客和开球逐场匹配，国米的 `Inter Milan` 也与 ESPN 简称对应。保留全部原件及同时段 Nova88 回包，6 场都有一小时内的具名全场三项胜平负与完整大小球。各选中两类市场的逐行时差从 0 秒至 33 分 40 秒，严格机构原生报价时点覆盖 **0/6**。[原始回执](overnight-market/receipts.json) · [机构原站核查](overnight-market/native-probe.json)
+
+固定沿用原 R7 工件及球队输入。原 R7 首版、无报价、较新胜平负报价、较新同机构胜平负加大小球各留一轨。大小球在双边齐全、开放且时点合格的同机构盘线中，按归一化后两侧最接近选择一条。与较新胜平负单输入相比，增加实际大小球线和两侧价格改变 **4/6** 个首选。相对原 R7 首版，首选改变 **1/6**，三选成员改变 **2/6**，胜平负方向逐场相同。规则和实际输出都在开球前冻结，后续按可核实际开球和双源常规时间终场逐联赛复盘。[规则](overnight-market/protocol-revision.json) · [逐场首选与三选](overnight-market/forward.json) · [前向冻结](overnight-market/forward-freeze.json)
