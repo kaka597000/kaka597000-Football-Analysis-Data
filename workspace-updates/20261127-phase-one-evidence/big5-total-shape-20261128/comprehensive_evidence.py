@@ -1,21 +1,29 @@
 """Verify the separate comprehensive firsts and their lineup sources."""
 
 import gzip
+from hashlib import sha256
 import json
 import unicodedata
 
 from data_sources.research_supplement import home_away
+from process_check import expected_goals
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha
-from result_evidence import endpoint, espn_event, retained
+from result_evidence import endpoint, espn_event, fotmob, retained
 from settlement import DIRECTIONS, read
 
 
-FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union'}
+HAMBURG = 'espn:401884722'
+FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union', HAMBURG: 'hamburg-bayern'}
 ALIASES = {
     'espn:401884723': {
-        'home': ('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer'),
-        'away': ('1', 'Frederik Ronnow', 'Frederik Rønnow'),
+        'home': [('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer')],
+        'away': [('1', 'Frederik Ronnow', 'Frederik Rønnow')],
+    },
+    HAMBURG: {
+        'home': [('11', 'Albert Grønbaek', 'Albert Grønbæk'),
+                 ('38', 'Alexander Røssing-Lelesiit', 'Alexander Røssing')],
+        'away': [('39', 'Bara Sapoko Ndiaye', 'Bara Ndiaye')],
     },
 }
 SIDES = ('home', 'away')
@@ -61,11 +69,11 @@ def confirmed_lineups(fixture, root, receipts, at):
         fm = fm_team['starters']
         espn_players = [p['athlete']['displayName'] for p in es]
         fm_players = [p['name'] for p in fm]
-        alias = ALIASES.get(mid, {}).get(side)
-        if alias:
+        aliases = ALIASES.get(mid, {}).get(side, [])
+        if aliases:
             if sorted(p['jersey'] for p in es) != sorted(p['shirtNumber'] for p in fm):
                 raise ValueError('starting jersey lists differ across sources')
-            jersey, espn_name, fm_name = alias
+        for jersey, espn_name, fm_name in aliases:
             if [(p['jersey'], p['athlete']['displayName']) for p in es if p['jersey'] == jersey] != [(jersey, espn_name)]:
                 raise ValueError('known lineup alias does not match ESPN name and jersey')
             if [(p['shirtNumber'], p['name']) for p in fm if p['shirtNumber'] == jersey] != [(jersey, fm_name)]:
@@ -80,6 +88,39 @@ def confirmed_lineups(fixture, root, receipts, at):
     return result
 
 
+def hamburg_process(bundle, fixture, root, receipts, at):
+    """Replay one retained same-venue league match on each side."""
+    ref, = (ref for ref in receipts if ref['provider'] == 'fotmob')
+    upcoming = json.loads(retained(root, ref, at)[0])
+    spec = read(root / 'process.json')
+    for index, side in enumerate(SIDES):
+        row = spec[side]
+        prior = row['prior_match_id']
+        history, = (match for match in upcoming['content']['matchFacts']['teamForm'][index]
+                    if match['linkToMatch'].rsplit('#', 1)[-1] == prior)
+        path = (bundle / row['file']).resolve()
+        expected_teams = [str(history[s]['id']) for s in SIDES]
+        when = history['date']['utcTime']
+        if (not path.is_relative_to(bundle.resolve()) or not history[side]['isOurTeam']
+                or expected_teams[index] != fixture['fotmob'][side + '_id']
+                or not aware(when) < aware(row['observed_at']) <= at):
+            raise ValueError('Hamburg form source, chronology or venue differs')
+        endpoint(row['source_url'], {'www.fotmob.com'}, '/api/data/matchDetails', 'matchId', prior)
+        source = gzip.decompress(path.read_bytes())
+        if sha256(source).hexdigest() != row['sha256']:
+            raise ValueError('Hamburg form original response differs from its receipt')
+        body = json.loads(source)
+        previous = {'cohort': fixture['cohort'], 'kickoff_at': when,
+                    'fotmob': {'match_id': prior, 'league_id': fixture['fotmob']['league_id'],
+                               'home_id': expected_teams[0], 'away_id': expected_teams[1]}}
+        score = fotmob(previous, body)
+        goals = expected_goals(body)
+        if (list(score) != row['score'] or list(goals) != row['xg_home_away']
+                or [str(value) for value in score] != [history['tooltipText'][s + 'Score'] for s in SIDES]):
+            raise ValueError('Hamburg process fields differ from the original match')
+    return spec
+
+
 def comprehensive_first(bundle, fixture, pair, *, as_of):
     mid = fixture['match_id']
     root = (bundle / 'comprehensive' / FOLDERS[mid]).resolve()
@@ -92,6 +133,7 @@ def comprehensive_first(bundle, fixture, pair, *, as_of):
     identity, payload = record['fixture'], record['payload']
     at, kickoff = map(aware, (identity['cutoff_at'], fixture['kickoff_at']))
     receipts = read(root / 'receipts.json')
+    process = root / 'process.json' if mid == HAMBURG else bundle / 'recent-process/verified.json'
     if (record['match_id'] != mid or record['stage'] != 'prematch' or record['track'] != 'comprehensive'
             or record['revision'] != 1 or record['previous_sha256'] is not None
             or record['evaluation_slot'] != 'FIRST_PREMATCH'
@@ -100,11 +142,13 @@ def comprehensive_first(bundle, fixture, pair, *, as_of):
             or not aware(pair['recorded_at']) <= at <= issued < kickoff
             or payload['current_test_reference']['sha256'] != pair['sha256']
             or payload['lineup_receipts_sha256'] != sha(root / 'receipts.json')
-            or payload['recent_process_sha256'] != sha(bundle / 'recent-process/verified.json')
+            or payload['recent_process_sha256'] != sha(process)
             or not record['selection_audit']['top3_ready']):
         raise ValueError('comprehensive first or input chronology differs from the registered fixture')
     if confirmed_lineups(fixture, root, receipts, at) != payload['lineup_evidence']['xi']:
         raise ValueError('confirmed lineup differs from the frozen comprehensive first')
+    if mid == HAMBURG:
+        hamburg_process(bundle, fixture, root, receipts, at)
     picks = payload['displayed_scores']
     if len(picks) != 3 or len(set(picks)) != 3 or picks[0] != payload['primary']:
         raise ValueError('the frozen comprehensive first requires three distinct ordered scores')

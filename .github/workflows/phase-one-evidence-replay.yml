@@ -251,6 +251,24 @@ jobs:
             .per_match["espn:401884723"].score_and_direction["综合"].wdl == "home" and
             .per_match["espn:401884723"].score_and_direction.Current.primary == "2-1" and
             .per_match["espn:401884723"].score_and_direction.Test.primary == "1-1"' "$RUNNER_TEMP/big5-mainz-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-germany/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-germany-coverage.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 15 and
+            .per_match["espn:401884719"].score_and_direction.Current.top3 == ["1-1","1-0","0-1"] and
+            .per_match["espn:401884721"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"] and
+            .per_match["espn:401884722"].score_and_direction.Current.top3 == ["1-2","1-3","0-2"] and
+            (.per_match["espn:401884722"].registered_firsts | index("综合") | not)' "$RUNNER_TEMP/big5-germany-coverage.json"
+          at=$(gzip -dc "$folder/comprehensive/hamburg-bayern/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-hamburg-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884722"].score_and_direction["综合"].top3 == ["1-2","0-2","1-1"] and
+            .per_match["espn:401884722"].score_and_direction["综合"].wdl == "away" and
+            .per_match["espn:401884722"].score_and_direction.Test.top3 == ["1-2","1-3","0-2"]' "$RUNNER_TEMP/big5-hamburg-comprehensive.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128

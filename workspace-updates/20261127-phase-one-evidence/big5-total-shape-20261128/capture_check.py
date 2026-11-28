@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from capture_weekend import collect, fetch, fotmob_validation_view, plan
 from research.analysis_freeze import aware
-from result_evidence import retained
+from result_evidence import retained, verify_results
 from settlement import load_window, locked_bindings, read
 from settlement_additions import verified_window_results
 from v2_test.data_contract import safe_content
@@ -40,6 +40,20 @@ def confirm(bundle):
     only = verified_window_results(morning, root, [sample], at)[sample['match_id']]
     if only['actual'] is not None or not only['actual_kickoff_at'] or not only['final_receipts']:
         raise ValueError('a single score provider must remain pending while retaining its start and raw score')
+    game = sample['match_id']
+    raw_results = verify_results(morning, root, previous, at)
+    original = raw_results[game]
+    if not original['both_providers'] or original['actual'] is None:
+        raise ValueError('the retained clock test requires two genuine final score receipts')
+    before_elapsed = aware(original['actual_kickoff_at']) + timedelta(minutes=90, seconds=-1)
+    receipts_with_early_fotmob = [dict(ref, captured_at=before_elapsed.isoformat())
+                                  if ref['provider'] == 'fotmob' else ref for ref in original['final_receipts']]
+    with patch('settlement_additions.verify_results', return_value={
+            game: dict(original, final_receipts=receipts_with_early_fotmob)}):
+        checked = verified_window_results(morning, root, previous, at)[game]
+    if (checked['actual'] is not None or checked['both_providers'] or checked['result_sources'] != ['espn']
+            or [ref['provider'] for ref in checked['withheld_final_receipts']] != ['fotmob']):
+        raise ValueError('a separate finish receipt too early after actual kickoff must stay out of settlement')
 
     class Response(io.BytesIO):
         status = 200

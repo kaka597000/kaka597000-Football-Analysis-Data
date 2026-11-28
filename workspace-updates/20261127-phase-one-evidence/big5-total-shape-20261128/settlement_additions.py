@@ -1,7 +1,7 @@
 """Settle the original weekend with additional local Current/Test firsts."""
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import gzip
 from hashlib import sha256
 import json
@@ -18,6 +18,24 @@ from settlement import DIRECTIONS, first_opening, grade, load_window, locked_bin
 def verified_window_results(fixtures, root, receipts, at):
     outcomes = verify_results(fixtures, root, receipts, at)
     for outcome in outcomes.values():
+        start = outcome['actual_kickoff_at']
+        if start:
+            limit = aware(start) + timedelta(minutes=90)
+            finals = outcome['final_receipts']
+            qualified = [ref for ref in finals if aware(ref['captured_at']) >= limit]
+            if len(qualified) != len(finals):
+                outcome['withheld_final_receipts'] = [ref for ref in finals if aware(ref['captured_at']) < limit]
+                outcome['final_receipts'] = qualified
+                scores = {tuple(ref['regulation_score']) for ref in qualified}
+                sources = {ref['provider'] for ref in qualified}
+                outcome['both_providers'] = len(scores) == 1 and sources == {'espn', 'fotmob'}
+                outcome['actual'] = list(next(iter(scores))) if len(scores) == 1 else None
+                outcome['result_sources'] = sorted(sources)
+                issues = set(outcome['issues']) - {'conflicting regulation scores'}
+                issues.add('final receipt before 90 minutes of verified actual kickoff')
+                if len(scores) > 1:
+                    issues.add('conflicting regulation scores')
+                outcome['issues'] = sorted(issues)
         if outcome['actual'] is not None and not outcome['both_providers']:
             outcome['actual'] = None
             outcome['issues'] = sorted({*outcome['issues'], 'awaiting independent regulation score'})
@@ -99,10 +117,9 @@ def model_firsts(bundle, root, fixtures, old, *, at, require_source_provenance=F
 def added_firsts(bundle, fixtures, *, at):
     old = verify(read(bundle / 'weekend-freeze.json'))
     additions = first_opening(bundle, fixtures)
-    for native in (
-        model_firsts(bundle, bundle / 'first-order', fixtures, old, at=at),
-        model_firsts(bundle, bundle / 'native-coverage', fixtures, old, at=at, require_source_provenance=True),
-    ):
+    for name in ('first-order', 'native-coverage', 'native-coverage-germany'):
+        native = model_firsts(bundle, bundle / name, fixtures, old, at=at,
+                              require_source_provenance=name != 'first-order')
         if additions.keys() & native.keys():
             raise ValueError('an additional pair would overwrite a previous first issue')
         additions.update(native)
