@@ -77,6 +77,10 @@ def confirm(bundle):
             fotmob = fetch({'source_url': sample['source_url']}, output / 'fotmob.json')
         if fotmob['sha256'] != sample['sha256'] or (output / 'fotmob.json').read_bytes() != raw:
             raise ValueError('public stat labels changed the FotMob response bytes')
+        var = {'content': {'matchFacts': {'events': {'events': [
+            {'VAR': {'decision': {'key': ['var_yellow_card_removed'], 'value': 'Yellow card removed'}}}
+        ]}}}}
+        safe_content(fotmob_validation_view(var))
         # A sensitive field outside the explicitly documented stat descriptors still fails.
         try:
             safe_content(fotmob_validation_view({'content': {'stats': {'token': 'test'}}}))

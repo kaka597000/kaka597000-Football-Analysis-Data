@@ -25,6 +25,7 @@ FOTMOB_LABEL_SCOPES = (
     ('content', 'matchFacts', 'playerOfTheMatch'),
     ('content', 'matchFacts', 'topPlayers'),
 )
+FOTMOB_VAR_DECISION = ('content', 'matchFacts', 'events', 'events', 'VAR', 'decision')
 
 
 def plan(fixtures, matches, phase, now):
@@ -67,7 +68,10 @@ def fotmob_validation_view(value, path=()):
         for name, item in value.items():
             is_stat_label = (name == 'key' and any(path[:len(scope)] == scope for scope in FOTMOB_LABEL_SCOPES)
                              and (item is None or isinstance(item, str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}', item)))
-            if is_stat_label:
+            is_var_label = (name == 'key' and path == FOTMOB_VAR_DECISION and isinstance(item, list)
+                            and 1 <= len(item) <= 4
+                            and all(isinstance(label, str) and re.fullmatch(r'var_[a-z_]{1,48}', label) for label in item))
+            if is_stat_label or is_var_label:
                 safe_content(item)
                 continue
             translated[name] = fotmob_validation_view(item, (*path, name))

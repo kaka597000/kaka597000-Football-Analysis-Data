@@ -14,7 +14,11 @@ from settlement import DIRECTIONS, read
 
 
 HAMBURG = 'espn:401884722'
-FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union', HAMBURG: 'hamburg-bayern'}
+LEEDS = 'espn:401879227'
+MANCHESTER = 'espn:401879226'
+FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union',
+           HAMBURG: 'hamburg-bayern', LEEDS: 'leeds-coventry', MANCHESTER: 'manchester-brentford'}
+OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER}
 ALIASES = {
     'espn:401884723': {
         'home': [('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer')],
@@ -70,7 +74,7 @@ def confirmed_lineups(fixture, root, receipts, at):
         espn_players = [p['athlete']['displayName'] for p in es]
         fm_players = [p['name'] for p in fm]
         aliases = ALIASES.get(mid, {}).get(side, [])
-        if aliases:
+        if aliases or mid in OWN_VENUE_PACKETS:
             if sorted(p['jersey'] for p in es) != sorted(p['shirtNumber'] for p in fm):
                 raise ValueError('starting jersey lists differ across sources')
         for jersey, espn_name, fm_name in aliases:
@@ -88,7 +92,7 @@ def confirmed_lineups(fixture, root, receipts, at):
     return result
 
 
-def hamburg_process(bundle, fixture, root, receipts, at):
+def same_venue_process(bundle, fixture, root, receipts, at):
     """Replay one retained same-venue league match on each side."""
     ref, = (ref for ref in receipts if ref['provider'] == 'fotmob')
     upcoming = json.loads(retained(root, ref, at)[0])
@@ -104,11 +108,11 @@ def hamburg_process(bundle, fixture, root, receipts, at):
         if (not path.is_relative_to(bundle.resolve()) or not history[side]['isOurTeam']
                 or expected_teams[index] != fixture['fotmob'][side + '_id']
                 or not aware(when) < aware(row['observed_at']) <= at):
-            raise ValueError('Hamburg form source, chronology or venue differs')
+            raise ValueError('the form source, chronology or venue differs')
         endpoint(row['source_url'], {'www.fotmob.com'}, '/api/data/matchDetails', 'matchId', prior)
         source = gzip.decompress(path.read_bytes())
         if sha256(source).hexdigest() != row['sha256']:
-            raise ValueError('Hamburg form original response differs from its receipt')
+            raise ValueError('the form original response differs from its receipt')
         body = json.loads(source)
         previous = {'cohort': fixture['cohort'], 'kickoff_at': when,
                     'fotmob': {'match_id': prior, 'league_id': fixture['fotmob']['league_id'],
@@ -117,7 +121,7 @@ def hamburg_process(bundle, fixture, root, receipts, at):
         goals = expected_goals(body)
         if (list(score) != row['score'] or list(goals) != row['xg_home_away']
                 or [str(value) for value in score] != [history['tooltipText'][s + 'Score'] for s in SIDES]):
-            raise ValueError('Hamburg process fields differ from the original match')
+            raise ValueError('the process fields differ from the original match')
     return spec
 
 
@@ -133,7 +137,7 @@ def comprehensive_first(bundle, fixture, pair, *, as_of):
     identity, payload = record['fixture'], record['payload']
     at, kickoff = map(aware, (identity['cutoff_at'], fixture['kickoff_at']))
     receipts = read(root / 'receipts.json')
-    process = root / 'process.json' if mid == HAMBURG else bundle / 'recent-process/verified.json'
+    process = root / 'process.json' if mid in OWN_VENUE_PACKETS else bundle / 'recent-process/verified.json'
     if (record['match_id'] != mid or record['stage'] != 'prematch' or record['track'] != 'comprehensive'
             or record['revision'] != 1 or record['previous_sha256'] is not None
             or record['evaluation_slot'] != 'FIRST_PREMATCH'
@@ -147,8 +151,8 @@ def comprehensive_first(bundle, fixture, pair, *, as_of):
         raise ValueError('comprehensive first or input chronology differs from the registered fixture')
     if confirmed_lineups(fixture, root, receipts, at) != payload['lineup_evidence']['xi']:
         raise ValueError('confirmed lineup differs from the frozen comprehensive first')
-    if mid == HAMBURG:
-        hamburg_process(bundle, fixture, root, receipts, at)
+    if mid in OWN_VENUE_PACKETS:
+        same_venue_process(bundle, fixture, root, receipts, at)
     picks = payload['displayed_scores']
     if len(picks) != 3 or len(set(picks)) != 3 or picks[0] != payload['primary']:
         raise ValueError('the frozen comprehensive first requires three distinct ordered scores')
