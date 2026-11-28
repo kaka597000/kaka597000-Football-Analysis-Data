@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from comprehensive_evidence import MID as FROSINONE_PARMA, frosinone_first
+from prematch_sources import verified_prematch, verify_espn_prematch
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
 from result_evidence import verify_results
@@ -23,17 +24,24 @@ def verified_window_results(fixtures, root, receipts, at):
     return outcomes
 
 
-def added_firsts(bundle, fixtures, *, at):
-    root = bundle / 'first-order'
-    old = verify(read(bundle / 'weekend-freeze.json'))
+def source_identity(row):
+    return row['source_url'], row.get('sha256') or row['raw_sha256'], row.get('captured_at') or row['query_time']
+
+
+def model_firsts(bundle, root, fixtures, old, *, at, require_source_provenance=False):
+    if not root.exists():
+        return {}
     lock = verify(read(root / 'native-firsts-freeze.json'))
+    locked_at = aware(lock['recorded_at'])
+    if at < locked_at:
+        return {}
     source = root / 'native-firsts.json'
     spec = read(source)
     if (lock['stage'] != 'prematch' or lock['payload']['weekend_freeze_sha256'] != old['record_sha256']
             or lock['payload']['native_firsts_sha256'] != sha(source)
             or lock['payload']['first_pairs'] != len(spec) or spec.keys() - fixtures.keys()):
         raise ValueError('native first references differ from their registered addition')
-    additions = first_opening(bundle, fixtures)
+    additions = {}
     for mid, data in spec.items():
         raw = bundle / data['raw_receipt']
         original = data['receipt']
@@ -48,18 +56,29 @@ def added_firsts(bundle, fixtures, *, at):
                 or any(fixture[k] != expected[k] for k in ('match_id', 'cohort', 'home', 'away'))
                 or aware(fixture['kickoff_at']) != aware(expected['kickoff_at'])
                 or not aware(fixture['cutoff_at']) <= aware(record['recorded_at'])
-                <= aware(lock['recorded_at']) < aware(expected['kickoff_at'])):
+                <= locked_at < aware(expected['kickoff_at'])):
             raise ValueError('added Current/Test first differs from fixed fixture or chronology')
-        stored_sources = {(item['source_url'], item['sha256'], item['captured_at']) for item in fixture['sources']}
-        source_receipts = {(item['source_url'], item['sha256'], item['captured_at']) for item in data['sources']}
-        if stored_sources != source_receipts or len(source_receipts) != 2:
+        provenance = data.get('source_provenance')
+        if require_source_provenance and provenance not in ('DUAL_RECEIPTS', 'ESPN_QUERY_CLOCK'):
+            raise ValueError('new first-issue evidence requires explicit clock provenance')
+        count = 1 if provenance == 'ESPN_QUERY_CLOCK' else 2
+        stored_sources = {source_identity(item) for item in fixture['sources']}
+        source_receipts = {source_identity(item) for item in data['sources']}
+        if stored_sources != source_receipts or len(source_receipts) != count or len(data['sources']) != count:
             raise ValueError('additional pair source identities differ from its freeze')
         for item in data['sources']:
             path = bundle / item['file']
+            observed = source_identity(item)[2]
+            body = gzip.decompress(path.read_bytes())
             if (sha(path) != item['archive_sha256']
-                    or sha256(gzip.decompress(path.read_bytes())).hexdigest() != item['sha256']
-                    or aware(item['captured_at']) > aware(fixture['cutoff_at'])):
+                    or sha256(body).hexdigest() != item['sha256']
+                    or aware(observed) > aware(fixture['cutoff_at'])):
                 raise ValueError('additional pair source bytes or cutoff differ')
+            if provenance == 'ESPN_QUERY_CLOCK':
+                verify_espn_prematch(expected, json.loads(body), item['source_url'])
+        if provenance == 'DUAL_RECEIPTS':
+            sources = [dict(item, path=item['file']) for item in data['sources']]
+            verified_prematch(expected, bundle.resolve(), sources, aware(fixture['cutoff_at']))
         arms = {}
         reference = {'freeze_id': record['freeze_id'], 'sha256': record['record_sha256'],
                      'recorded_at': record['recorded_at']}
@@ -67,13 +86,29 @@ def added_firsts(bundle, fixtures, *, at):
             pick = record['payload'][field]
             frozen = pick['primary'], [item['score'] for item in pick['top3']]
             display = data['arms'][field]
-            if ((display['primary'], display['top3']) != frozen or display['status'] != pick['recommendation_status']
+            if (len(frozen[1]) != 3 or len(set(frozen[1])) != 3 or frozen[0] != frozen[1][0]
+                    or (display['primary'], display['top3']) != frozen or display['status'] != pick['recommendation_status']
                     or display['line_available'] != (pick['total'] is not None)):
                 raise ValueError('display values differ from the added original model pair')
             arms[arm] = dict(reference, forecast={'primary': frozen[0], 'top3': frozen[1],
                                                  'wdl': DIRECTIONS.get(pick.get('wdl_direction'))})
         additions[mid] = arms
-    comprehensive = frosinone_first(bundle, fixtures[FROSINONE_PARMA], spec[FROSINONE_PARMA]['receipt'], as_of=at)
+    return additions
+
+
+def added_firsts(bundle, fixtures, *, at):
+    old = verify(read(bundle / 'weekend-freeze.json'))
+    additions = first_opening(bundle, fixtures)
+    for native in (
+        model_firsts(bundle, bundle / 'first-order', fixtures, old, at=at),
+        model_firsts(bundle, bundle / 'native-coverage', fixtures, old, at=at, require_source_provenance=True),
+    ):
+        if additions.keys() & native.keys():
+            raise ValueError('an additional pair would overwrite a previous first issue')
+        additions.update(native)
+    if FROSINONE_PARMA not in additions:
+        return additions
+    comprehensive = frosinone_first(bundle, fixtures[FROSINONE_PARMA], additions[FROSINONE_PARMA]['Current'], as_of=at)
     if comprehensive:
         additions[FROSINONE_PARMA]['综合'] = comprehensive
     return additions

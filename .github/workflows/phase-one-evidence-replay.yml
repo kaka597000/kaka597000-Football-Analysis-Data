@@ -229,3 +229,12 @@ jobs:
             --at "$at" --out "$RUNNER_TEMP/big5-frosinone-comprehensive.json"
           jq -e '.registered == 31 and .verified_finals == 0 and
             .per_match["espn:401875081"].score_and_direction["综合"].top3 == ["1-0","2-0","1-1"]' "$RUNNER_TEMP/big5-frosinone-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-native-coverage.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 12 and
+            ([.per_match[] | select(.cohort == "eng.1" and (.registered_firsts | contains(["Current","Test"])))] | length) == 8 and
+            .per_match["espn:401876394"].score_and_direction.Current.top3 == ["1-1","0-1","1-2"] and
+            .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' "$RUNNER_TEMP/big5-native-coverage.json"

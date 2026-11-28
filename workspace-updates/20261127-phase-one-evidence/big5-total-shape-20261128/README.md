@@ -56,3 +56,5 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 帕尔马 3–0 亚特兰大的客场中，帕尔马 xG 为 0.46。该场的进球和机会质量分别保留。柏林联合原赛前表的三个客场均核对赛事归属，其中一场德甲对弗赖堡，另两场分别是德国杯和俱乐部友谊赛。柏林联合德甲客场 xG 的有效样本为一场。[七场逐场原件复算](recent-process/verified.json) · [证据冻结](recent-process/review-freeze.json) · [柏林联合客场赛事范围复算](recent-process/union-exclusions/verified.json)
 
 21:15 的 ESPN 和 FotMob 证实弗罗西诺内（4–2–3–1）与帕尔马（3–5–2）双方首发名单一致。21:17 综合首版首选 **1–0**，三选 **1–0／2–0／1–1**，胜平负倾向主胜。帕尔马两个已核联赛客场合计 1.27 xG，两场都有进球。原六个研究轨首选均为 2–1，此场 20:39 的 Current 和 Test 首选均为 1–0。机构自身报价时点未核，大小球保持观望。首发接收时间和综合本地冻结时间已核，球队发布时点和渠道独立送达收据待核。[综合原首版](comprehensive/frosinone-parma/first.json.gz) · [首发响应收据](comprehensive/frosinone-parma/receipts.json)
+
+21:31 将英超八场 11 月 5 日原有的 Current／Test 首版和法甲新增一场纳入周末结算。英超八场保留当时的 ESPN 原件、查询时点和双模型首版签发时间。此批老原件的响应接收时刻及独立展示回执待核。法甲昂热–朗斯经 21:27 两源确认赛前身份，21:30 冻结 Current／Test，两轨首选均为 **1–1**。Current 三选 **1–1／0–1／1–2**，Test 三选 **1–1／1–2／2–1**，训练截止均为 10 月 9 日。原 R7 研究首选 1–1，R8 为 0–2。两套活动模型均以观察登记，综合意见、报价时点及独立送达待核。周末原登记仍为 31 场，当前可核本地模型双轨首版为 **12 场**。逐条对照六个研究轨的 186 条原始首版，第一比分均与三选首位一致，且每条三选各为三个不同比分。[原首版与逐场来源](native-coverage/native-firsts.json) · [覆盖冻结](native-coverage/native-firsts-freeze.json)
