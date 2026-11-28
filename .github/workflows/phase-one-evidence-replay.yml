@@ -212,6 +212,9 @@ jobs:
           PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" \
             --archive opening-premier-league --out "$RUNNER_TEMP/big5-premier-league-start.json"
           cmp "$folder/opening-premier-league/verified.json" "$RUNNER_TEMP/big5-premier-league-start.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" \
+            --archive opening-malaga --out "$RUNNER_TEMP/big5-malaga-start.json"
+          cmp "$folder/opening-malaga/verified.json" "$RUNNER_TEMP/big5-malaga-start.json"
       - name: Replay Big Five first-score reordering and additional local firsts
         env:
           OPENBLAS_CORETYPE: Haswell
@@ -294,6 +297,14 @@ jobs:
             .per_match["espn:401879226"].score_and_direction["综合"].top3 == ["1-1","2-1","1-0"] and
             .per_match["espn:401879227"].score_and_direction["综合"].top3 == ["1-0","1-1","2-0"] and
             .per_match["espn:401879227"].score_and_direction.Current.top3 == ["1-0","2-0","1-1"]' "$RUNNER_TEMP/big5-english-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-malaga/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-malaga-current-test.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 17 and
+            .per_match["espn:401882790"].score_and_direction.Current.top3 == ["1-1","1-0","0-1"] and
+            .per_match["espn:401882790"].score_and_direction.Test.top3 == ["1-1","1-0","0-1"]' "$RUNNER_TEMP/big5-malaga-current-test.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
@@ -315,3 +326,14 @@ jobs:
           jq -e '.registered == 31 and .verified_finals == 1 and
             .final_fixtures["espn:401882796"].actual == [0,1] and
             .local_evening_preview.local_verified_finals == 0' "$RUNNER_TEMP/big5-first-final.json"
+      - name: Replay the fixed 0–1 coverage alternatives
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          target="$RUNNER_TEMP/big5-away-clean-sheet"
+          PYTHONPATH=r13-source/runtime python -B "$folder/away_clean_sheet.py" --data-root inputs --out "$target"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/away-clean-sheet/$file" "$target/$file"
+          done

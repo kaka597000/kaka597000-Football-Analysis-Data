@@ -118,7 +118,7 @@ def model_firsts(bundle, root, fixtures, old, *, at, require_source_provenance=F
 def added_firsts(bundle, fixtures, *, at):
     old = verify(read(bundle / 'weekend-freeze.json'))
     additions = first_opening(bundle, fixtures)
-    for name in ('first-order', 'native-coverage', 'native-coverage-germany'):
+    for name in ('first-order', 'native-coverage', 'native-coverage-germany', 'native-coverage-malaga'):
         native = model_firsts(bundle, bundle / name, fixtures, old, at=at,
                               require_source_provenance=name != 'first-order')
         if additions.keys() & native.keys():

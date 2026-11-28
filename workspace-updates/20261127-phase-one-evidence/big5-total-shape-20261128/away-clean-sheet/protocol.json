@@ -1,0 +1,32 @@
+{
+  "evidence": "DATED_DEVELOPMENT_WITH_PREVIOUSLY_SEEN_RESULTS",
+  "archive_protocol_sha256": "e792a75d747b7a89e727b9e2dd062ebe928804e1be3ba06583f70e7694f55bf7",
+  "first_order_protocol_sha256": "e92f46004c1f136efe7540f4b6bf2729b96e4ba661a2c8f42d450b2504abd886",
+  "windows": {
+    "selection": {
+      "from": "2025-07-01",
+      "before": "2026-01-01"
+    },
+    "same_season_check": {
+      "from": "2026-01-01",
+      "before": "2026-07-01"
+    },
+    "next_season_check": {
+      "from": "2026-07-01",
+      "before": "2026-11-23"
+    }
+  },
+  "scope": "Original R7 scores. Development windows end before the November 28 weekend. The Betis–Rayo observation prompted the clinical question and is not a training or test label.",
+  "eligibility": "All three original scores give at least one home goal and none is an away win. Only 0–1 may enter. Never use match outcomes or an archived market time to choose a move.",
+  "arms": {
+    "r7": "Original scores and positions.",
+    "third": "Replace the third score by 0–1 if its verified R7 cell mass is at least 80% of the original third cell.",
+    "primary": "Make the same membership change as third. If the 0–1 mass is also at least 90% of the original first mass, put it first and retain the relative order of the other two."
+  },
+  "ratios": {
+    "third": 0.8,
+    "primary": 0.9
+  },
+  "screen": "Within each league, both metrics may lose no hits in either of the two checks after the first window. Require a strictly positive net for three score hits for third and for first score hits for primary in at least one of these checks.",
+  "forward": "A passing rule would need an independent, still-unplayed league cohort, the same authentic R7 grid at its original issue cutoff, and a real new freeze."
+}
