@@ -182,6 +182,10 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 
 五个联赛均未通过预先冻结的筛选。本次频率校准停在历史开发，周末前向继续复盘已在赛前独立冻结的意甲排序、英超和法甲总球中位数规则。[结果冻结](score-frequency/review-freeze.json)
 
+## 01:46 临场精选复盘
+
+当次请求覆盖未开球的 **5 场**，皇马场次从当次请求范围排除。01:44 重新核对五场 ESPN 与 FotMob 原件。01:46 冻结的三席依次是巴黎–洛里昂 **2–0**、国米–热那亚 **2–1**、尼斯–特鲁瓦 **1–0**。保留同一新输入的双模型、综合、原 R7 同场对照。国米综合为第二版，原综合首版仍随原 31 场复盘。严格盘口和独立首次送达的已核覆盖均为零。[三席冻结](evening-request-0144/shortlist.json.gz) · [逐场复盘入口](latest_selection.py) · [原候选及当前状态](evening-request-0144/pending.json)
+
 ## 凌晨六场市场输入对照
 
 **01:57** 冻结一组新的赛前研究。原登记仍为 31 场。法甲 4 场、西甲 1 场、意甲 1 场组成 03:45–04:00 的完整波次。ESPN 与 FotMob 均显示待赛。InferSports 独立赛历中的主客和开球逐场匹配，国米的 `Inter Milan` 也与 ESPN 简称对应。保留全部原件及同时段 Nova88 回包，6 场都有一小时内的具名全场三项胜平负与完整大小球。各选中两类市场的逐行时差从 0 秒至 33 分 40 秒，严格机构原生报价时点覆盖 **0/6**。[原始回执](overnight-market/receipts.json) · [机构原站核查](overnight-market/native-probe.json)

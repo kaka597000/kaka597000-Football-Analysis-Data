@@ -569,3 +569,16 @@ jobs:
           cmp "$folder/overnight-market/hkjc/verified-hil.json" "$out"
           jq -e '.native_complete_main_lines == 2 and .fresh_native_pool_clock_coverage == 0 and
             .strict_original_pick_quote_coverage == 0 and all(.per_fixture[]; .line == "3.5" and .pool_clock_age_seconds > 151200)' "$out"
+      - name: Replay the later three-match assessment independently
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          at=$(jq -r .fixture.cutoff_at "$folder/final-angers/review-freeze.json")
+          out="$RUNNER_TEMP/big5-evening-request-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/latest_selection.py" --evidence-root "$folder" \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/evening-request-0144/pending.json" "$out"
+          jq -e '.original_registered == 31 and (.request_scope | length) == 5 and .settled_selected == 0 and
+            .selected_ids_in_order == ["espn:401876387","espn:401874977","espn:401876388"] and
+            .independent_first_delivery_verified == 0 and .strict_market_eligible == 0 and
+            .selected["espn:401874977"].comprehensive_revision == 2 and
+            .selected["espn:401874977"].forecasts.later_comprehensive.primary == "2-1"' "$out"
