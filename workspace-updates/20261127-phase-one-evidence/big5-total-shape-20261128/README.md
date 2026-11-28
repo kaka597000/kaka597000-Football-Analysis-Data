@@ -182,6 +182,8 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 
 五个联赛均未通过预先冻结的筛选。本次频率校准停在历史开发，周末前向继续复盘已在赛前独立冻结的意甲排序、英超和法甲总球中位数规则。[结果冻结](score-frequency/review-freeze.json)
 
+**02:31** 登记另一项只调整第一比分顺序的前向对照。Current 和 Test 原首版一致，且共同首选已列入 R7 的原三选时，才把该比分提至首位。三选成员和胜平负方向逐场沿用 R7。原 **31 场**中 14 场的计划开球已过，仍列在登记范围。北京时间 03:45–04:00 的 **6 场**和 19:30–23:15 的 **11 场**分开结算。唯一改首是萨索洛–那不勒斯，R7 的 **1–2** 改为 **1–1**。凌晨六场无改首。两个窗口按联赛分别公布全样本和实际触发场次的首选得失。[固定规则](paired-first-agreement/protocol.json) · [逐场对照](paired-first-agreement/forward.json) · [赛前冻结](paired-first-agreement/forward-freeze.json)
+
 ## 01:46 临场精选复盘
 
 当次请求覆盖未开球的 **5 场**，皇马场次从当次请求范围排除。01:44 重新核对五场 ESPN 与 FotMob 原件。01:46 冻结的三席依次是巴黎–洛里昂 **2–0**、国米–热那亚 **2–1**、尼斯–特鲁瓦 **1–0**。保留同一新输入的双模型、综合、原 R7 同场对照。国米综合为第二版，原综合首版仍随原 31 场复盘。严格盘口和独立首次送达的已核覆盖均为零。[三席冻结](evening-request-0144/shortlist.json.gz) · [逐场复盘入口](latest_selection.py) · [原候选及当前状态](evening-request-0144/pending.json)

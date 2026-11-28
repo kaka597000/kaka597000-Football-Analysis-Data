@@ -582,3 +582,18 @@ jobs:
             .independent_first_delivery_verified == 0 and .strict_market_eligible == 0 and
             .selected["espn:401874977"].comprehensive_revision == 2 and
             .selected["espn:401874977"].forecasts.later_comprehensive.primary == "2-1"' "$out"
+      - name: Verify two prospective windows for exact first-score agreement
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-paired-first-agreement-plan.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/paired_first_agreement.py" --out "$out"
+          cmp "$folder/paired-first-agreement/forward.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and (.excluded | length) == 14 and
+            ([.windows.overnight[].eligible] | add) == 6 and ([.windows.daytime[].eligible] | add) == 11 and
+            ([.fixtures[] | select(.switched)] | length) == 1 and .fixtures["espn:401874992"].switched' "$out"
+          at=$(jq -r .recorded_at "$folder/paired-first-agreement/forward-freeze.json")
+          out="$RUNNER_TEMP/big5-paired-first-agreement-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/paired_first_agreement.py" \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/paired-first-agreement/pending.json" "$out"
+          jq -e 'all(.fixture_evidence[]; .eligible_final == false) and .strict_market_eligible == 0' "$out"
