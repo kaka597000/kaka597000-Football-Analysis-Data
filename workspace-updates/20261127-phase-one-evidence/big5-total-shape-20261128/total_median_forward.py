@@ -16,7 +16,7 @@ from research_program import all_scope_model as base
 from research_program import continuation_forward as r7
 from research_program.goal_state_study import sha, write_new
 from research_program.paired_kpi_inference import compare
-from result_evidence import endpoint, retained
+from result_evidence import endpoint, kickoff_bounds, retained
 from settlement import LOCAL, SCORE_KEYS, load_window, locked_bindings, read
 from settlement_additions import verified_window_results
 from total_median import reorder
@@ -172,14 +172,16 @@ def settle(bundle, packet, issued, freeze_id, evidence, receipts, at):
     by_league, details = {}, {}
     for mid, fixture in matches.items():
         result = outcomes[mid]
-        start, actual = result['actual_kickoff_at'], result['actual']
+        start, _ = kickoff_bounds(result)
+        actual = result['actual']
         valid = actual is not None and start is not None and issued < aware(start)
         forecasts = {name: {key: forecast.get(key) for key in SCORE_KEYS}
                      for name, forecast in fixture['forecast'].items()}
         row = {'id': mid, 'cohort': fixture['cohort'], 'actual': actual if valid else None, 'line': None,
                'date': aware(fixture['kickoff_at']).astimezone(LOCAL).date().isoformat(), 'forecast': forecasts}
         by_league.setdefault(fixture['cohort'], []).append(row)
-        details[mid] = {'eligible_final': valid, 'actual_kickoff_at': start, 'actual': actual, 'source': result}
+        details[mid] = {'eligible_final': valid, 'actual_kickoff_at': result['actual_kickoff_at'],
+                        'actual': actual, 'source': result}
     results = {}
     for league, rows in by_league.items():
         switched = [row for row in rows if matches[row['id']]['switched']]

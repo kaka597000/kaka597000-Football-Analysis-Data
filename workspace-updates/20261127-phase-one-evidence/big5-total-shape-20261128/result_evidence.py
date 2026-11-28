@@ -125,9 +125,28 @@ def fotmob(f, raw):
     return goals
 
 
+def kickoff_bounds(evidence):
+    exact = evidence.get('actual_kickoff_at')
+    if exact is not None:
+        return exact, exact
+    window = evidence.get('kickoff_window')
+    return (window['earliest'], window['latest']) if window else (None, None)
+
+
+def retain_kickoff(found, raw, details, start):
+    # summary_kickoff already required exactly one typed first-period start.
+    event, = (event for event in raw['keyEvents']
+              if event.get('type', {}).get('type') == 'kickoff'
+              and type(event.get('period', {}).get('number')) is int and event['period']['number'] == 1)
+    event_id = event.get('id')
+    found['start_events'].add(str(event_id) if event_id else None)
+    found['starts'].add(start)
+    found['kickoff_receipts'].append(dict(details, actual_kickoff_at=start.isoformat()))
+
+
 def verify_results(fixtures, root, receipts, at):
     root, at = Path(root).resolve(), utc(at)
-    evidence = {mid: {'scores': set(), 'starts': set(), 'sources': set(), 'issues': [],
+    evidence = {mid: {'scores': set(), 'starts': set(), 'start_events': set(), 'sources': set(), 'issues': [],
                       'final_receipts': [], 'kickoff_receipts': []} for mid in fixtures}
     for ref in receipts:
         mid, provider = ref['match_id'], ref['provider']
@@ -146,8 +165,7 @@ def verify_results(fixtures, root, receipts, at):
                 status = game['status']['type']
                 if status['state'] == 'in' and status['completed'] is False:
                     observed_start = summary_kickoff(body, ref['source_url'], dict(f, competition=f['cohort']), captured)
-                    found['starts'].add(observed_start)
-                    found['kickoff_receipts'].append(dict(details, actual_kickoff_at=observed_start.isoformat()))
+                    retain_kickoff(found, raw, details, observed_start)
                     continue
                 require(captured >= utc(f['kickoff_at']) + timedelta(minutes=90), 'capture before scheduled regulation elapsed')
                 goals = espn(f, raw)
@@ -158,8 +176,7 @@ def verify_results(fixtures, root, receipts, at):
                     observed_start = None
                 if observed_start is not None:
                     require(captured >= observed_start + timedelta(minutes=90), 'capture before regulation elapsed')
-                    found['starts'].add(observed_start)
-                    found['kickoff_receipts'].append(dict(details, actual_kickoff_at=observed_start.isoformat()))
+                    retain_kickoff(found, raw, details, observed_start)
             else:
                 require(captured >= utc(f['kickoff_at']) + timedelta(minutes=90), 'capture before scheduled regulation elapsed')
                 require(isinstance(f.get('fotmob'), dict), 'no registered FotMob binding')
@@ -174,14 +191,24 @@ def verify_results(fixtures, root, receipts, at):
     output = {}
     for mid, found in evidence.items():
         scores, starts = found['scores'], found['starts']
+        start_events = found['start_events']
+        same_event = len(start_events) == 1 and None not in start_events
         if len(scores) > 1:
             found['issues'].append('conflicting regulation scores')
+        window = None
         if len(starts) > 1:
-            found['issues'].append('conflicting actual kickoff clocks')
-        agreed = len(scores) == 1 and len(starts) <= 1
+            if same_event:
+                window = {'earliest': min(starts).isoformat(), 'latest': max(starts).isoformat(),
+                          'espn_event_id': next(iter(start_events))}
+                found['issues'].append('clock range retained for the same verified kickoff event')
+            else:
+                found['issues'].append('conflicting actual kickoff clocks')
+        agreed = len(scores) == 1 and (len(starts) <= 1 or window is not None)
         output[mid] = dict(actual=list(next(iter(scores))) if agreed else None,
                            actual_kickoff_at=next(iter(starts)).astimezone(timezone.utc).isoformat() if len(starts) == 1 else None,
                            result_sources=sorted(found['sources']), issues=sorted(set(found['issues'])),
                            final_receipts=found['final_receipts'], kickoff_receipts=found['kickoff_receipts'],
                            both_providers=agreed and found['sources'] == {'espn', 'fotmob'})
+        if window is not None:
+            output[mid]['kickoff_window'] = window
     return output

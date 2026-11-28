@@ -11,7 +11,7 @@ from unittest.mock import patch
 from capture_weekend import collect, fetch, fotmob_validation_view, plan
 from research.analysis_freeze import aware
 from result_evidence import retained, verify_results
-from settlement import load_window, locked_bindings, read
+from settlement import grade, load_window, locked_bindings, read
 from settlement_additions import verified_window_results
 from v2_test.data_contract import safe_content
 
@@ -114,5 +114,33 @@ def confirm(bundle):
             raise ValueError('individually retained receipts escaped the shared evidence root')
 
 
+def confirm_clock_window(bundle):
+    archive = bundle / 'final-frosinone'
+    fixtures = load_window(bundle, locked_bindings(bundle))
+    refs = read(archive / 'receipts.json')
+    at = aware(read(archive / 'review-freeze.json')['fixture']['cutoff_at'])
+    match_id = 'espn:401875081'
+    result = verified_window_results(fixtures, bundle, refs, at)[match_id]
+    bounds = result['kickoff_window']
+    if not result['both_providers'] or result['actual_kickoff_at'] is not None:
+        raise ValueError('the same event supports a range and a valid dual-source final')
+    fake_fotmob_time = (aware(bounds['earliest']) + timedelta(minutes=90)).isoformat()
+    early = [dict(row, captured_at=fake_fotmob_time) if row['provider'] == 'fotmob' else row
+             for row in result['final_receipts']]
+    with patch('settlement_additions.verify_results', return_value={
+            match_id: dict(result, final_receipts=early)}):
+        checked = verified_window_results(fixtures, bundle, refs, at)[match_id]
+    if checked['actual'] is not None or checked['both_providers']:
+        raise ValueError('final evidence at the earlier regulation boundary is still too early')
+    fixture = fixtures[match_id]
+    earlier = dict(fixture['first_issues']['R7'], recorded_at=bounds['earliest'])
+    scoped = {match_id: dict(fixture, first_issues=dict(fixture['first_issues'], R7=earlier))}
+    grading = grade(scoped, {match_id: result})
+    if grading['per_match'][match_id]['eligibility_exclusions'].get('R7') != 'FIRST_ISSUE_NOT_BEFORE_ACTUAL_START':
+        raise ValueError('a forecast must precede the earlier observed kickoff strictly')
+
+
 if __name__ == '__main__':
-    confirm(Path(__file__).resolve().parent)
+    bundle = Path(__file__).resolve().parent
+    confirm(bundle)
+    confirm_clock_window(bundle)

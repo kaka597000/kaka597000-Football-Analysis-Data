@@ -324,7 +324,7 @@ jobs:
             --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-serie-a-initial-review.json"
           jq -e '.registered == 5 and .registered_switches == 2 and .eligible_finals == 0' "$RUNNER_TEMP/big5-serie-a-initial-review.json"
-      - name: Replay the first dual-source weekend final
+      - name: Replay the first two dual-source weekend finals
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
           PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
@@ -333,6 +333,21 @@ jobs:
           jq -e '.registered == 31 and .verified_finals == 1 and
             .final_fixtures["espn:401882796"].actual == [0,1] and
             .local_evening_preview.local_verified_finals == 0' "$RUNNER_TEMP/big5-first-final.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-frosinone --out "$RUNNER_TEMP/big5-second-final.json"
+          cmp "$folder/final-frosinone/verified.json" "$RUNNER_TEMP/big5-second-final.json"
+          jq -e '.registered == 31 and .verified_finals == 2 and
+            .final_fixtures["espn:401875081"].actual == [3,0] and
+            .final_fixtures["espn:401875081"].actual_kickoff_at == null and
+            .final_fixtures["espn:401875081"].source_evidence.kickoff_window ==
+              {"earliest":"2026-11-28T14:02:07+00:00","latest":"2026-11-28T14:02:08+00:00","espn_event_id":"55778315"} and
+            .local_evening_preview.already_started_at_local_freeze == ["espn:401882796","espn:401875081"]' \
+            "$RUNNER_TEMP/big5-second-final.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-frosinone/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" \
+            --evidence-root "$folder" --receipts "$folder/final-frosinone/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-first-serie-a-forward.json"
+          cmp "$folder/final-frosinone/serie-a-forward.json" "$RUNNER_TEMP/big5-first-serie-a-forward.json"
       - name: Replay the fixed 0–1 coverage alternatives
         env:
           OPENBLAS_CORETYPE: Haswell

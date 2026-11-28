@@ -10,6 +10,7 @@ from research_program.goal_state_study import sha, write_new
 from research_program.paired_kpi_inference import compare
 
 from rank_diagnostics import directional_first
+from result_evidence import kickoff_bounds
 from settlement import load_window, locked_bindings, read
 from settlement_additions import verified_window_results
 
@@ -73,7 +74,7 @@ def settle(bundle, evidence, receipts, at):
     local = ZoneInfo('Asia/Shanghai')
     for mid, fixture in packet['fixtures'].items():
         result = outcomes[mid]
-        start = result['actual_kickoff_at']
+        start, _ = kickoff_bounds(result)
         reason = None
         if result['actual'] is None:
             reason = 'AWAITING_DUAL_REGULATION_FINAL'
@@ -86,7 +87,7 @@ def settle(bundle, evidence, receipts, at):
         rows.append({'id': mid, 'cohort': fixture['cohort'], 'line': None,
                      'date': aware(fixture['kickoff_at']).astimezone(local).date().isoformat(),
                      'actual': None if reason else result['actual'], 'forecast': scores})
-        details[mid] = {'actual': result['actual'], 'actual_kickoff_at': start,
+        details[mid] = {'actual': result['actual'], 'actual_kickoff_at': result['actual_kickoff_at'],
                         'exclusion': reason, 'evidence': result}
     switched = [row for row in rows if packet['fixtures'][row['id']]['switched']]
     return {'freeze_id': freeze_id, 'registered': len(rows), 'registered_switches': len(switched),

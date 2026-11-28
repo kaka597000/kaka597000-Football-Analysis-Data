@@ -9,6 +9,7 @@ from inter_first import archived
 from research.analysis_freeze import aware
 from research_program.goal_state_study import sha, write_new
 from research_program.paired_kpi_inference import compare
+from result_evidence import kickoff_bounds
 from settlement import DIRECTIONS, load_window, locked_bindings, read
 from settlement_additions import added_firsts, verified_window_results
 
@@ -81,8 +82,9 @@ def replay(bundle, evidence_root, receipts, at):
         source = matches[mid]
         actual = outcome[mid]
         clock = actual['actual_kickoff_at']
-        eligible = actual['actual'] is not None and clock is not None and recorded < aware(clock)
-        if clock and aware(clock) <= recorded:
+        earliest, latest = kickoff_bounds(actual)
+        eligible = actual['actual'] is not None and earliest is not None and recorded < aware(earliest)
+        if latest and aware(latest) <= recorded:
             excluded.append(mid)
         baseline = source['first_issues']['R7']['forecast']
         rows[mid] = {'id': mid, 'cohort': source['cohort'], 'line': None,
@@ -90,6 +92,8 @@ def replay(bundle, evidence_root, receipts, at):
                      'actual': actual['actual'] if eligible else None,
                      'forecast': {'r7': {k: baseline[k] for k in SCORE_FIELDS}, 'preview': selected}}
         fixtures[mid] = {'actual': actual['actual'], 'actual_kickoff_at': clock, 'eligible': eligible}
+        if 'kickoff_window' in actual:
+            fixtures[mid]['kickoff_window'] = actual['kickoff_window']
     group = {league: compare([row for row in rows.values() if row['cohort'] == league],
                              baseline='r7', candidate='preview')
              for league in sorted({row['cohort'] for row in rows.values()})}

@@ -12,7 +12,7 @@ from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
 from research_program.paired_kpi_inference import compare
 
-from result_evidence import verify_results
+from result_evidence import kickoff_bounds, verify_results
 
 
 MODEL_ARMS = ('Current', 'Test', '综合')
@@ -84,14 +84,15 @@ def grade(fixtures, results, additions=None):
         evidence = results.get(mid, {})
         actual = evidence.get('actual')
         kickoff = evidence.get('actual_kickoff_at')
+        earliest, _ = kickoff_bounds(evidence)
         frozen = dict(fixture.get('first_issues', {}), **additions.get(mid, {}))
         withheld, eligible = {}, {}
         for arm, item in frozen.items():
             if actual is not None:
-                if kickoff is None:
+                if earliest is None:
                     withheld[arm] = 'ACTUAL_KICKOFF_UNVERIFIED'
                     continue
-                if not aware(item['recorded_at']) < aware(kickoff):
+                if not aware(item['recorded_at']) < aware(earliest):
                     withheld[arm] = 'FIRST_ISSUE_NOT_BEFORE_ACTUAL_START'
                     continue
             eligible[arm] = {key: item['forecast'].get(key) for key in SCORE_KEYS}
@@ -105,7 +106,8 @@ def grade(fixtures, results, additions=None):
     for code, scope in rows.items():
         paired = {arm: compare(scope, baseline='R7', candidate=arm) for arm in ARMS if arm != 'R7'}
         reports[code] = {'registered': len(scope), 'verified_finals': sum(row['actual'] is not None for row in scope),
-            'verified_actual_starts': sum(per_match[row['id']]['actual_kickoff_at'] is not None for row in scope),
+            'verified_actual_starts': sum(kickoff_bounds(per_match[row['id']]['source_evidence'])[0] is not None
+                                          for row in scope),
             'two_source_finals': sum(per_match[row['id']]['source_evidence'].get('both_providers', False) for row in scope),
             'strict_market': {'verified_quote_coverage': 0, 'effective_nonpush': 0, 'full_wins': 0,
                               'rate': None, 'source': 'no independently timed bookmaker quotes in this frozen packet'},

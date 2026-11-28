@@ -12,14 +12,14 @@ from inter_first import INTER, inter_firsts
 from prematch_sources import verified_prematch, verify_espn_prematch
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
-from result_evidence import verify_results
+from result_evidence import kickoff_bounds, verify_results
 from settlement import DIRECTIONS, first_opening, grade, load_window, locked_bindings, read
 
 
 def verified_window_results(fixtures, root, receipts, at):
     outcomes = verify_results(fixtures, root, receipts, at)
     for outcome in outcomes.values():
-        start = outcome['actual_kickoff_at']
+        _, start = kickoff_bounds(outcome)
         if start:
             limit = aware(start) + timedelta(minutes=90)
             finals = outcome['final_receipts']
