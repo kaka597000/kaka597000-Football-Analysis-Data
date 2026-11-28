@@ -46,6 +46,8 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 
 弗罗西诺内–帕尔马实际开球为北京时间 **22:02:07**，晚于计划 2 分 7 秒。22:02:20 接收的 ESPN 摘要仍显示待赛，22:05:21 接收的摘要给出了第一节的实际开球事件。截至该次取证，周末原 31 场有 **2 场**核实实开，双源终场仍为 **0 场**。[意甲两次开球查询](opening-frosinone/verified.json) · [开球证据冻结](opening-frosinone/review-freeze.json)
 
+22:36 的 ESPN 批次核实了同一计划节点的德甲四场。帕德博恩–沙尔克实际 **22:30:10**，科隆–埃尔弗斯贝格 **22:30:08**，汉堡–拜仁 **22:30:09**，美因茨–柏林联合 **22:30:08**。截至该批次，原 31 场已核实实开 **6 场**，双源终场 **0 场**。[四场开球时钟与逐场回执](opening-bundesliga/verified.json) · [整批冻结](opening-bundesliga/review-freeze.json)
+
 22:00 的意甲与 22:30 的德甲另保留七场已核实的同场地顶级联赛过程原件。此前目标场摘要已列出相应历史比赛。各场的比赛 ID、主客队、计划开球、常规时间比分和全场 xG 均按原响应复核。这批取证时间晚于两场 20:39 的模型首版，供后续综合比较。
 
 | 球队与场地 | 样本 | xG 均值 | xGA 均值 |
@@ -74,6 +76,10 @@ PYTHONPATH=/path/to/source/runtime python -B capture_weekend.py \
 [三场赛前双模型原件与来源](native-coverage-germany/native-firsts.json) · [覆盖冻结](native-coverage-germany/native-firsts-freeze.json)
 
 汉堡–拜仁的综合首版在 **22:18** 冻结，首选 **1–2**，三选 **1–2／0–2／1–1**，倾向客胜，大小球观望。两源首发一致，拜仁锋线缺凯恩、奥利塞及穆西亚拉，迪亚斯列替补。汉堡有据主场 3–1 门兴的 xG 为 2.27 对 2.22；拜仁有据客场 2–1 美因茨的 xG 为 2.78 对 0.54。同场地联赛过程各仅一场，三选同时保留低产出的平局路径。[综合首版](comprehensive/hamburg-bayern/first.json.gz) · [首发收据](comprehensive/hamburg-bayern/receipts.json) · [两场过程原件](comprehensive/hamburg-bayern/process.json)
+
+## 22:26 晚间汇总与精选
+
+原表 11 月 28 日及 29 日凌晨至 04:00 的 **20 场**按展示顺序留档。贝蒂斯–巴列卡诺、弗罗西诺内–帕尔马在这次汇总冻结前已开球，原有更早的赛前首版继续按自己的时点复算。晚间精选依次是汉堡–拜仁、国际米兰–热那亚、美因茨–柏林联合。国际米兰–热那亚的 22:25 双模型均首选 2–0，22:26 综合选 **2–0／2–1／1–0**、倾向主胜，正式首发待核。数值模型输入绑定有真实请求和接收时刻的 FotMob 原件，ESPN 原件有接收时间供身份交叉核对。原 31 场本地双模型首版覆盖为 **16 场**。晚间汇总可用原比赛 ID 复核，独立渠道展示回执及机构报价时点仍待核。[原 20 场汇总](evening-display/batch.json.gz) · [原精选顺序](evening-display/top3.json.gz) · [国米赛前原件回执](evening-display/inter-genoa/receipts.json)
 
 ## 第一比分与三选的失误归因
 

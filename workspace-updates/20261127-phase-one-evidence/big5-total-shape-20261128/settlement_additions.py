@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from comprehensive_evidence import FOLDERS, comprehensive_first
+from inter_first import INTER, inter_firsts
 from prematch_sources import verified_prematch, verify_espn_prematch
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
@@ -127,6 +128,12 @@ def added_firsts(bundle, fixtures, *, at):
         comprehensive = comprehensive_first(bundle, fixtures[mid], additions[mid]['Current'], as_of=at)
         if comprehensive:
             additions[mid]['综合'] = comprehensive
+    if INTER in fixtures:
+        inter = inter_firsts(bundle, fixtures[INTER], at)
+        if inter:
+            if INTER in additions:
+                raise ValueError('Inter firsts would replace a previous pair')
+            additions[INTER] = inter
     return additions
 
 

@@ -15,6 +15,14 @@ from settlement_additions import verified_window_results
 OPENING_MATCH = 'espn:401882796'
 
 
+def espn_opening_status(fixture, ref, body):
+    endpoint(ref['source_url'], {'site.api.espn.com'}, f"/apis/site/v2/sports/soccer/{fixture['cohort']}/summary",
+             'event', fixture['match_id'].removeprefix('espn:'))
+    game = espn_event(fixture, body)
+    home_away(game['competitors'], fixture)
+    return game['status']['type']
+
+
 def opening(bundle, archive='opening-live', mid=OPENING_MATCH):
     root = (bundle / archive).resolve()
     receipts = sorted(read(root / 'receipts.json'), key=lambda ref: aware(ref['captured_at']))
@@ -29,11 +37,7 @@ def opening(bundle, archive='opening-live', mid=OPENING_MATCH):
         source, captured = retained(root, ref, at)
         body = json.loads(source)
         if provider == 'espn':
-            endpoint(ref['source_url'], {'site.api.espn.com'}, f"/apis/site/v2/sports/soccer/{fixture['cohort']}/summary",
-                     'event', mid.removeprefix('espn:'))
-            game = espn_event(fixture, body)
-            home_away(game['competitors'], fixture)
-            status = game['status']['type']
+            status = espn_opening_status(fixture, ref, body)
             label, state = status['name'], status['state']
             if state in ('in', 'post'):
                 admissible.append(ref)
