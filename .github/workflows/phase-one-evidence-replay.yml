@@ -237,7 +237,17 @@ jobs:
             ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 12 and
             ([.per_match[] | select(.cohort == "eng.1" and (.registered_firsts | contains(["Current","Test"])))] | length) == 8 and
             .per_match["espn:401876394"].score_and_direction.Current.top3 == ["1-1","0-1","1-2"] and
-            .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' "$RUNNER_TEMP/big5-native-coverage.json"
+            .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"] and
+            (.per_match["espn:401884723"].registered_firsts | index("综合") | not)' "$RUNNER_TEMP/big5-native-coverage.json"
+          at=$(gzip -dc "$folder/comprehensive/mainz-union/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-mainz-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884723"].score_and_direction["综合"].top3 == ["1-1","2-1","2-0"] and
+            .per_match["espn:401884723"].score_and_direction["综合"].wdl == "home" and
+            .per_match["espn:401884723"].score_and_direction.Current.primary == "2-1" and
+            .per_match["espn:401884723"].score_and_direction.Test.primary == "1-1"' "$RUNNER_TEMP/big5-mainz-comprehensive.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128

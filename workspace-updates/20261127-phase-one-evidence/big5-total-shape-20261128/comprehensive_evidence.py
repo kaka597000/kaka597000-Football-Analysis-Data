@@ -1,4 +1,4 @@
-"""Verify the separate Frosinone–Parma comprehensive first and its lineup sources."""
+"""Verify the separate comprehensive firsts and their lineup sources."""
 
 import gzip
 import json
@@ -11,7 +11,13 @@ from result_evidence import endpoint, espn_event, retained
 from settlement import DIRECTIONS, read
 
 
-MID = 'espn:401875081'
+FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union'}
+ALIASES = {
+    'espn:401884723': {
+        'home': ('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer'),
+        'away': ('1', 'Frederik Ronnow', 'Frederik Rønnow'),
+    },
+}
 SIDES = ('home', 'away')
 
 
@@ -24,8 +30,9 @@ def confirmed_lineups(fixture, root, receipts, at):
     if len(receipts) != 2 or set(sources) != {'espn', 'fotmob'}:
         raise ValueError('two distinct lineup sources are required')
     binding = fixture['fotmob']
+    mid, cohort = fixture['match_id'], fixture['cohort']
     endpoint(sources['espn']['source_url'], {'site.api.espn.com'},
-             '/apis/site/v2/sports/soccer/ita.1/summary', 'event', MID.removeprefix('espn:'))
+             f'/apis/site/v2/sports/soccer/{cohort}/summary', 'event', mid.removeprefix('espn:'))
     endpoint(sources['fotmob']['source_url'], {'www.fotmob.com'},
              '/api/data/matchDetails', 'matchId', binding['match_id'])
     espn, fotmob = (json.loads(retained(root, sources[provider], at)[0]) for provider in ('espn', 'fotmob'))
@@ -50,8 +57,20 @@ def confirmed_lineups(fixture, root, receipts, at):
     result = {}
     for side, side_id in zip(SIDES, ids):
         fm_team = lineup[side + 'Team']
-        espn_players = [p['athlete']['displayName'] for p in rosters[side]['roster'] if p['starter'] is True]
-        fm_players = [p['name'] for p in fm_team['starters']]
+        es = [p for p in rosters[side]['roster'] if p['starter'] is True]
+        fm = fm_team['starters']
+        espn_players = [p['athlete']['displayName'] for p in es]
+        fm_players = [p['name'] for p in fm]
+        alias = ALIASES.get(mid, {}).get(side)
+        if alias:
+            if sorted(p['jersey'] for p in es) != sorted(p['shirtNumber'] for p in fm):
+                raise ValueError('starting jersey lists differ across sources')
+            jersey, espn_name, fm_name = alias
+            if [(p['jersey'], p['athlete']['displayName']) for p in es if p['jersey'] == jersey] != [(jersey, espn_name)]:
+                raise ValueError('known lineup alias does not match ESPN name and jersey')
+            if [(p['shirtNumber'], p['name']) for p in fm if p['shirtNumber'] == jersey] != [(jersey, fm_name)]:
+                raise ValueError('known lineup alias does not match FotMob name and jersey')
+            fm_players[fm_players.index(fm_name)] = espn_name
         if (str(fm_team['id']) != side_id or len(espn_players) != 11 or len(fm_players) != 11
                 or len({name_key(name) for name in espn_players}) != 11
                 or sorted(map(name_key, espn_players)) != sorted(map(name_key, fm_players))
@@ -61,8 +80,9 @@ def confirmed_lineups(fixture, root, receipts, at):
     return result
 
 
-def frosinone_first(bundle, fixture, pair, *, as_of):
-    root = (bundle / 'comprehensive/frosinone-parma').resolve()
+def comprehensive_first(bundle, fixture, pair, *, as_of):
+    mid = fixture['match_id']
+    root = (bundle / 'comprehensive' / FOLDERS[mid]).resolve()
     if not root.exists():
         return None
     record = verify(json.loads(gzip.decompress((root / 'first.json.gz').read_bytes())))
@@ -72,7 +92,7 @@ def frosinone_first(bundle, fixture, pair, *, as_of):
     identity, payload = record['fixture'], record['payload']
     at, kickoff = map(aware, (identity['cutoff_at'], fixture['kickoff_at']))
     receipts = read(root / 'receipts.json')
-    if (record['match_id'] != MID or record['stage'] != 'prematch' or record['track'] != 'comprehensive'
+    if (record['match_id'] != mid or record['stage'] != 'prematch' or record['track'] != 'comprehensive'
             or record['revision'] != 1 or record['previous_sha256'] is not None
             or record['evaluation_slot'] != 'FIRST_PREMATCH'
             or any(identity[key] != fixture[key] for key in ('match_id', 'cohort', 'home', 'away'))

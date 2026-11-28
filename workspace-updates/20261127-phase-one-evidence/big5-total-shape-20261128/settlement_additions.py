@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from comprehensive_evidence import MID as FROSINONE_PARMA, frosinone_first
+from comprehensive_evidence import FOLDERS, comprehensive_first
 from prematch_sources import verified_prematch, verify_espn_prematch
 from research.analysis_freeze import aware, verify
 from research_program.goal_state_study import sha, write_new
@@ -106,11 +106,10 @@ def added_firsts(bundle, fixtures, *, at):
         if additions.keys() & native.keys():
             raise ValueError('an additional pair would overwrite a previous first issue')
         additions.update(native)
-    if FROSINONE_PARMA not in additions:
-        return additions
-    comprehensive = frosinone_first(bundle, fixtures[FROSINONE_PARMA], additions[FROSINONE_PARMA]['Current'], as_of=at)
-    if comprehensive:
-        additions[FROSINONE_PARMA]['综合'] = comprehensive
+    for mid in FOLDERS.keys() & additions.keys():
+        comprehensive = comprehensive_first(bundle, fixtures[mid], additions[mid]['Current'], as_of=at)
+        if comprehensive:
+            additions[mid]['综合'] = comprehensive
     return additions
 
 
