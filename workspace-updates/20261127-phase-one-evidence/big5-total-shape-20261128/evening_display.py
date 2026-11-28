@@ -103,12 +103,13 @@ def replay(bundle, evidence_root, receipts, at):
                 'three_hit': (('-'.join(map(str, rows[mid]['actual'])) in chosen[mid]['top3'])
                               if fixtures[mid]['eligible'] else None)}
            for mid in ids}
+    selected_comparison = compare([rows[mid] for mid in ids], baseline='r7', candidate='preview')
     return {'scope': 'LOCAL_PREVIEW_INDEPENDENT_DELIVERY_UNCERTIFIED', 'registered': len(chosen),
             'official_display_eligible': 0, 'local_frozen_at': recorded.isoformat(),
             'already_started_at_local_freeze': excluded,
             'local_verified_finals': sum(row['eligible'] for row in fixtures.values()),
             'strict_market_eligible': 0, 'by_league': group, 'selected_ids_in_order': ids,
-            'selected': top, 'fixtures': fixtures}
+            'selected': top, 'selected_comparison': selected_comparison, 'fixtures': fixtures}
 
 
 if __name__ == '__main__':

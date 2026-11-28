@@ -282,7 +282,9 @@ jobs:
             --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-evening-preview.json"
           jq -e '.registered == 20 and .official_display_eligible == 0 and .local_verified_finals == 0 and
-            .selected_ids_in_order == ["espn:401884722","espn:401874977","espn:401884723"]' "$RUNNER_TEMP/big5-evening-preview.json"
+            .selected_ids_in_order == ["espn:401884722","espn:401874977","espn:401884723"] and
+            .selected_comparison.population == 3 and .selected_comparison.tracks.preview.metrics.wdl.eligible == 0' \
+            "$RUNNER_TEMP/big5-evening-preview.json"
           PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
             --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
             --at "$at" --out "$RUNNER_TEMP/big5-inter-comprehensive.json"
@@ -312,6 +314,17 @@ jobs:
           jq -e '.registered == 31 and .verified_finals == 0 and
             .per_match["espn:401876394"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-2"],"wdl":"away"} and
             .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' "$RUNNER_TEMP/big5-angers-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-late-night/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-late-night-firsts.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 20 and
+            .per_match["espn:401874826"].score_and_direction.Current.top3 == ["1-1","0-1","1-0"] and
+            .per_match["espn:401874826"].score_and_direction.Test.top3 == ["1-1","0-1","1-0"] and
+            .per_match["espn:401882793"].score_and_direction.Current.top3 == ["1-1","1-2","2-1"] and
+            .per_match["espn:401884726"].score_and_direction.Current.top3 == ["2-1","1-1","3-1"] and
+            .per_match["espn:401884726"].score_and_direction.Test.top3 == ["2-1","3-1","1-1"]' "$RUNNER_TEMP/big5-late-night-firsts.json"
       - name: Replay Big Five score-rank attribution and the Serie A forward comparison
         run: |
           folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
