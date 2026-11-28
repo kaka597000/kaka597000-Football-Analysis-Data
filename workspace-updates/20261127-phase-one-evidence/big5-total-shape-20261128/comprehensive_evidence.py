@@ -16,9 +16,11 @@ from settlement import DIRECTIONS, read
 HAMBURG = 'espn:401884722'
 LEEDS = 'espn:401879227'
 MANCHESTER = 'espn:401879226'
+ANGERS = 'espn:401876394'
 FOLDERS = {'espn:401875081': 'frosinone-parma', 'espn:401884723': 'mainz-union',
-           HAMBURG: 'hamburg-bayern', LEEDS: 'leeds-coventry', MANCHESTER: 'manchester-brentford'}
-OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER}
+           HAMBURG: 'hamburg-bayern', LEEDS: 'leeds-coventry', MANCHESTER: 'manchester-brentford',
+           ANGERS: 'angers-lens'}
+OWN_VENUE_PACKETS = {HAMBURG, LEEDS, MANCHESTER, ANGERS}
 ALIASES = {
     'espn:401884723': {
         'home': [('11', 'Ransford-Yeboah Königsdörffer', 'Ransford Königsdörffer')],
@@ -28,6 +30,10 @@ ALIASES = {
         'home': [('11', 'Albert Grønbaek', 'Albert Grønbæk'),
                  ('38', 'Alexander Røssing-Lelesiit', 'Alexander Røssing')],
         'away': [('39', 'Bara Sapoko Ndiaye', 'Bara Ndiaye')],
+    },
+    ANGERS: {
+        'home': [('17', 'Joseph Kalulu Kyatengwa', 'Joseph Kalulu')],
+        'away': [('38', 'Mezian Soares', 'Mezian Mesloub')],
     },
 }
 SIDES = ('home', 'away')

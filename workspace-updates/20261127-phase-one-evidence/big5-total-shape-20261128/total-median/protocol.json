@@ -1,0 +1,24 @@
+{
+  "evidence": "DATED_DEVELOPMENT_WITH_PREVIOUSLY_SEEN_RESULTS",
+  "original_archive_protocol_sha256": "e792a75d747b7a89e727b9e2dd062ebe928804e1be3ba06583f70e7694f55bf7",
+  "original_window_protocol_sha256": "bea49f83022461a022376a4bec622eda607fe15f4e7bf6a2daee7a56da3424ef",
+  "windows": {
+    "selection": {
+      "from": "2025-07-01",
+      "before": "2026-01-01"
+    },
+    "same_season_check": {
+      "from": "2026-01-01",
+      "before": "2026-07-01"
+    },
+    "next_season_check": {
+      "from": "2026-07-01",
+      "before": "2026-11-23"
+    }
+  },
+  "scope": "The original five leagues and all original 2,252 completed regulation fixtures. The samples were previously studied by the project.",
+  "rule": "From the reconstructed R7 matrix compute the smallest nonnegative total at which the cumulative probability reaches 50%. If the original first score has a different total, move the earliest original backup whose total equals that median and whose result category (home/draw/away) matches the original first score. Keep the original relative order of the other two. If no backup qualifies, keep the original first.",
+  "fixed_outputs": "Keep the original three distinct members, separate original WDL and totals directions, the R7 distribution, and the full registered per-league denominators. Record exact cell masses, the two score totals, and per-fixture outcome and change.",
+  "screen": "For each league separately require no first-score net loss in either chronological check after the first period, and a positive first-score net in at least one. Use every original row and report changed rows, hits gained and hits lost. Do not tune the median or any other part of the fixed rule on these outcomes.",
+  "forward": "A passing rule must be independently frozen against a new still-unplayed league window. Use original frozen input and recipe hashes to reconstruct authenticated R7 probabilities, and exclude any fixture whose actual kickoff was before or equal to the new issue."
+}
