@@ -1,0 +1,92 @@
+{
+  "selection_lock_sha256": "d6029029d7c9656f976cd729dda0633d59a76727893b8f8eb178efac82007ad6",
+  "universe_sha256": "4447e03563e62cb1c3bf13f631cf899de83e2f22d129b0df26ce1c90dc0f2f23",
+  "plan_sha256": "892cbf2079c80a7a6bb4998b8d869da28ad9aa029aa9e9fa434fe673198cf79e",
+  "model_specs": {
+    "candidate": {
+      "version": "WCPP-LOCAL-MARKET-SHAPE-1",
+      "artifact_sha256": "b70779981a49cfed2de65afc3c8d7514068817cc5b2ee2dcb2fdc6f8d6a0e950"
+    },
+    "B0": {
+      "version": "WCPP-MARKET-ONLY-1",
+      "artifact_sha256": "dceae828e3acf705774fc53d06f445d3d4127d79fcab20d68360e7b43b39596a"
+    }
+  },
+  "artifact_file_sha256": "84ccd9a09ffbb555b82e4bb99207dc9aba770d965d1021abdd0ecfa2e50d3d51",
+  "protocol_sha256": "ae4f5d813d18ddec3a3cef1e7544acf33e963faba1eae5acd3f1f102b2a576b3",
+  "locked_code_sha256": {
+    "kpi_local_market_shape.py": "c22cebfdb1966c6b65cc7817b1a53c05d343115e7cd0731c6364dab1c319cab6",
+    "kpi_sharp_replay.py": "4e2756761f11c5f3c2083015c0a861af78cd0926d6bb4e2ccf1fd658cba00d6a",
+    "market_baseline.py": "7d510c9133a2954f0a08266fc2cd471b3a5d630b5d573e554fc0878dce9b7ec3",
+    "sharp_consensus_kernel.py": "61f2a48af7aa9c73b1015036fa5994a41974d96368a093c8e95ceaac52693750",
+    "three_arm_model.py": "ce27142d7c6031e5df22a95b0367d5bf8424e2ca3fbdf15c1b9807045761ea0d"
+  },
+  "issuance_code_sha256": {
+    "issue_kpi_local_market.py": "191f438f7690544a05acb7d8eba2a4c8a9763dba840a4c48bce3e0b8cc579ce4",
+    "kpi_coherent_capture.py": "ba270987b898d40acaa00c96fd4afdfd2d1fd7238911f848bcdf3f218f04d1c1",
+    "kpi_validation.py": "9dbec056eb72f0ffdf6079cd5287015a72071dcd86816bd04a2f449d610e98ae"
+  },
+  "schema": "WCPP-KPI-LOCAL-MARKET-ATTEMPT-1",
+  "fixture": {
+    "match_id": "espn:401879221",
+    "cohort": "eng.1",
+    "stage": "regular",
+    "kickoff_at": "2026-12-01T20:00:00+00:00",
+    "home": "espn:388",
+    "away": "espn:373",
+    "score_basis": "regulation_90",
+    "identity_verified": true,
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:17.339024+00:00",
+        "file": "raw/espn-scoreboard-eng.1-20261201.json",
+        "receipt": "raw/espn-scoreboard-eng.1-20261201.receipt.json",
+        "requested_at": "2026-11-29T13:55:17.035947+00:00",
+        "sha256": "23d3815e15f1fda47eef41c9c528893ce3a6e2a76085ea7fb214353e8a85a3b2",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201"
+      },
+      "event_id": "evt_QND7K2CS",
+      "events": {
+        "captured_at": "2026-11-29T13:58:01.673667+00:00",
+        "file": "raw/infer-events-eng.1-2026-12-01.json",
+        "receipt": "raw/infer-events-eng.1-2026-12-01.receipt.json",
+        "requested_at": "2026-11-29T13:58:01.332440+00:00",
+        "sha256": "7126e656101e79d3f42bd51085e6034a9b60dbdcf7e916dae356442afa69b681",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_T9268DXK&date=2026-12-01&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:59:28.325815+00:00",
+        "file": "raw/infer-evt_QND7K2CS-odds.json",
+        "receipt": "raw/infer-evt_QND7K2CS-odds.receipt.json",
+        "requested_at": "2026-11-29T13:59:27.858671+00:00",
+        "sha256": "52b4a82cbd47524f9c20c62c2799c08e0dd78afebb7a8081a552f5caa68eb9ad",
+        "url": "https://api.infersports.dev/v1/events/evt_QND7K2CS/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "Ipswich Town",
+          "identity_binding": "ESPN shortDisplayName",
+          "provider_id": "tm_9A0NH2EV",
+          "provider_name": "Ipswich"
+        },
+        "home": {
+          "espn_name": "Coventry City",
+          "identity_binding": "ESPN shortDisplayName",
+          "provider_id": "tm_XRBDH4FC",
+          "provider_name": "Coventry"
+        }
+      }
+    },
+    "market_snapshots": [],
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "game_date": "2026-12-01",
+    "cutoff_at": "2026-11-29T14:11:27.833809+00:00"
+  },
+  "status": "WAITING_FOR_MARKET",
+  "reasons": [
+    "NO_REAL_TOTAL_QUOTE",
+    "NO_FRESH_ASIAN_TOTAL"
+  ],
+  "attempt_sha256": "ddbfd5532580383e49b3023892b3a2ec1b9888200b5af6214308080952e7f740"
+}

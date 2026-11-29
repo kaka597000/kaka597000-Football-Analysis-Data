@@ -1,0 +1,26 @@
+{
+  "authorization_present": false,
+  "failure_kind": "HTTP_ERROR",
+  "http_status": 400,
+  "provider": "Hong Kong Jockey Club",
+  "query_url": "https://info.cld.hkjc.com/graphql/base-get/?query=query+matchList%28%24startIndex%3A+Int%2C+%24endIndex%3A+Int%2C+%24startDate%3A+String%2C+%24endDate%3A+String%2C%0A++++%24fbOddsTypes%3A+%5BFBOddsType%5D%21%2C+%24fbOddsTypesM%3A+%5BFBOddsType%5D%21%2C+%24showAllMatch%3A+Boolean%29+%7B%0A++matches%28startIndex%3A+%24startIndex%2C+endIndex%3A+%24endIndex%2C+startDate%3A+%24startDate%2C+endDate%3A+%24endDate%2C%0A++++++fbOddsTypes%3A+%24fbOddsTypesM%2C+showAllMatch%3A+%24showAllMatch%29+%7B%0A++++id+frontEndId+matchDate+kickOffTime+status+updateAt%0A++++homeTeam+%7B+id+name_en+name_ch+%7D%0A++++awayTeam+%7B+id+name_en+name_ch+%7D%0A++++tournament+%7B+id+code+name_en+name_ch+%7D%0A++++foPools%28fbOddsTypes%3A+%24fbOddsTypes%29+%7B%0A++++++id+status+oddsType+instNo+inplay+name_en+name_ch+updateAt+expectedSuspendDateTime%0A++++++lines+%7B+lineId+status+condition+main+combinations+%7B+combId+str+status+currentOdds+selections+%7B+selId+str+name_en+name_ch+%7D+%7D+%7D%0A++++%7D%0A++%7D%0A%7D&variables=%7B%22startIndex%22%3A0%2C%22endIndex%22%3A100%2C%22startDate%22%3A%222026-12-01%22%2C%22endDate%22%3A%222026-12-02%22%2C%22fbOddsTypes%22%3A%5B%22HAD%22%2C%22HIL%22%5D%2C%22fbOddsTypesM%22%3A%5B%22HAD%22%2C%22HIL%22%5D%2C%22showAllMatch%22%3Atrue%7D",
+  "request_query_sha256": "9877ebfb1b1bfe436de316fbf2ff09015b55f7b9c3027665dbf6fd46450310a4",
+  "request_started_at_utc": "2026-11-29T14:00:30.269651+00:00",
+  "requested_variables": {
+    "endDate": "2026-12-02",
+    "endIndex": 100,
+    "fbOddsTypes": [
+      "HAD",
+      "HIL"
+    ],
+    "fbOddsTypesM": [
+      "HAD",
+      "HIL"
+    ],
+    "showAllMatch": true,
+    "startDate": "2026-12-01",
+    "startIndex": 0
+  },
+  "retrieved_at_utc": "2026-11-29T14:00:30.822018+00:00",
+  "source_url": "https://info.cld.hkjc.com/graphql/base-get/"
+}
