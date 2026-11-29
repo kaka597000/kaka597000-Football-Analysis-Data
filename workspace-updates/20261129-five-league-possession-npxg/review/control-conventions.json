@@ -1,0 +1,920 @@
+{
+  "schema": "WCPP-POSSESSION-CONTROL-CONVENTIONS-1",
+  "provenance": {
+    "panel_manifest_sha256": "c5308d094cb059fe4a25d89972c84e5bce57d2b02eb0542fd88875708e63b5c1",
+    "sealed_manifest_sha256": "69f56b0abee1db073bc5b122c061ae5e92e9c4e824d00ce1a6d4246b841d8ff4",
+    "label_policy": "Issue all predictions on one day before releasing its regulation results to subsequent days; score only after the five forecast files are sealed."
+  },
+  "b0_wdl": {
+    "frozen_replay_field": "wdl",
+    "lowest_price_field": "issued_wdl",
+    "lowest_price_rule": "unique minimum of the same named book 1X2 decimals",
+    "groups": {
+      "selection": {
+        "planned": 1752,
+        "resolved": 1752,
+        "frozen_replay": {
+          "hits": 962,
+          "effective_n": 1752,
+          "rate_pct": 54.90867579908676,
+          "target_pct": 65.0,
+          "delta_target_pp": -10.091324200913242,
+          "issued": 1752,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 1752,
+          "resolved_gate_rate_pct": 54.90867579908676,
+          "delta_resolved_gate_target_pp": -10.091324200913242
+        },
+        "lowest_price": {
+          "hits": 956,
+          "effective_n": 1745,
+          "rate_pct": 54.78510028653295,
+          "target_pct": 65.0,
+          "delta_target_pp": -10.214899713467048,
+          "issued": 1745,
+          "issued_coverage_pct": 99.60045662100457,
+          "coverage_pct": 99.60045662100457,
+          "unscorable": 7,
+          "unscorable_reasons": {
+            "missing_wdl": 7
+          },
+          "whole_pushes": 0,
+          "resolved_gate_n": 1752,
+          "resolved_gate_rate_pct": 54.5662100456621,
+          "delta_resolved_gate_target_pp": -10.433789954337897
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 1745,
+          "common_coverage_pct": 99.60045662100457,
+          "candidate_hits": 956,
+          "baseline_hits": 956,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 1745,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 185,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 7,
+        "tied_prices_with_resolved_result": 7,
+        "price_ties": [
+          {
+            "match_id": "football-data:1a140fef4d83685dec864962",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:c7376574b8e6618284b796b7",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:374bb46182e953c0abdf786b",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:a165121c00e7937ce279c35b",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:0962577d32724abf46c9c8e5",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:34288e0d1d931a13d850b3f4",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:88fd6f0c396784aa9bf835a9",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          }
+        ],
+        "missing_issued_wdl_field": []
+      },
+      "2025-26": {
+        "planned": 1752,
+        "resolved": 1752,
+        "frozen_replay": {
+          "hits": 934,
+          "effective_n": 1752,
+          "rate_pct": 53.31050228310502,
+          "target_pct": 65.0,
+          "delta_target_pp": -11.689497716894977,
+          "issued": 1752,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 1752,
+          "resolved_gate_rate_pct": 53.31050228310502,
+          "delta_resolved_gate_target_pp": -11.689497716894977
+        },
+        "lowest_price": {
+          "hits": 928,
+          "effective_n": 1732,
+          "rate_pct": 53.5796766743649,
+          "target_pct": 65.0,
+          "delta_target_pp": -11.420323325635103,
+          "issued": 1732,
+          "issued_coverage_pct": 98.85844748858447,
+          "coverage_pct": 98.85844748858447,
+          "unscorable": 20,
+          "unscorable_reasons": {
+            "missing_wdl": 20
+          },
+          "whole_pushes": 0,
+          "resolved_gate_n": 1752,
+          "resolved_gate_rate_pct": 52.96803652968037,
+          "delta_resolved_gate_target_pp": -12.031963470319631
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 1732,
+          "common_coverage_pct": 98.85844748858447,
+          "candidate_hits": 928,
+          "baseline_hits": 928,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 1732,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 178,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 20,
+        "tied_prices_with_resolved_result": 20,
+        "price_ties": [
+          {
+            "match_id": "football-data:b0fa87369a2ca0374abdbf3a",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:521e845cb97df7b3b63bfbb9",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:9b5a4ee3ed5af0c7918d851f",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:581dbd652fc4f4dd6fc9cb33",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:89aa691341cf035713f1fdf7",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:f6b2a1878b608fe1e84fe767",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:5820c80438edf07dd3d248e7",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:dc5808f8cee177cacb8110b4",
+            "lowest_sides": [
+              "draw",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:a57855433540ded7bbba7208",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:8e2306ee3370a4e48e0dbbae",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:83b7917692b8ec005841d467",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:f40274563602c192e4044b79",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:5efb7cac91a67f9199e5edf0",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:579ec32b36897606e1401551",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:04387833fba1dc4561f5d78c",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:79aec814f6cfbdeb4db80051",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:79b6997af10954ce9266a6ee",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:f8dec87665d258d7c3db1b8c",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:9b11b16c9b8a7a6c11f221be",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:143f677391b7dc6746871aff",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          }
+        ],
+        "missing_issued_wdl_field": []
+      },
+      "2026-27": {
+        "planned": 500,
+        "resolved": 500,
+        "frozen_replay": {
+          "hits": 281,
+          "effective_n": 500,
+          "rate_pct": 56.2,
+          "target_pct": 65.0,
+          "delta_target_pp": -8.799999999999997,
+          "issued": 500,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 500,
+          "resolved_gate_rate_pct": 56.2,
+          "delta_resolved_gate_target_pp": -8.799999999999997
+        },
+        "lowest_price": {
+          "hits": 280,
+          "effective_n": 495,
+          "rate_pct": 56.56565656565657,
+          "target_pct": 65.0,
+          "delta_target_pp": -8.434343434343432,
+          "issued": 495,
+          "issued_coverage_pct": 99.0,
+          "coverage_pct": 99.0,
+          "unscorable": 5,
+          "unscorable_reasons": {
+            "missing_wdl": 5
+          },
+          "whole_pushes": 0,
+          "resolved_gate_n": 500,
+          "resolved_gate_rate_pct": 56.0,
+          "delta_resolved_gate_target_pp": -9.0
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 495,
+          "common_coverage_pct": 99.0,
+          "candidate_hits": 280,
+          "baseline_hits": 280,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 495,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 54,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 5,
+        "tied_prices_with_resolved_result": 5,
+        "price_ties": [
+          {
+            "match_id": "football-data:38f7d132c80409d6f0bbaa4c",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:b28ac53b00c70e4b0bd18805",
+            "lowest_sides": [
+              "draw",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:ed35e6806c2d512b588b36c9",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:470dabf303e035a6a3ea3a82",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          },
+          {
+            "match_id": "football-data:0d14ba9d325056918f319585",
+            "lowest_sides": [
+              "away",
+              "home"
+            ]
+          }
+        ],
+        "missing_issued_wdl_field": []
+      },
+      "certified_archive": {
+        "planned": 86,
+        "resolved": 86,
+        "frozen_replay": {
+          "hits": 42,
+          "effective_n": 86,
+          "rate_pct": 48.83720930232558,
+          "target_pct": 65.0,
+          "delta_target_pp": -16.162790697674417,
+          "issued": 86,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 86,
+          "resolved_gate_rate_pct": 48.83720930232558,
+          "delta_resolved_gate_target_pp": -16.162790697674417
+        },
+        "lowest_price": {
+          "hits": 42,
+          "effective_n": 86,
+          "rate_pct": 48.83720930232558,
+          "target_pct": 65.0,
+          "delta_target_pp": -16.162790697674417,
+          "issued": 86,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 86,
+          "resolved_gate_rate_pct": 48.83720930232558,
+          "delta_resolved_gate_target_pp": -16.162790697674417
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 86,
+          "common_coverage_pct": 100.0,
+          "candidate_hits": 42,
+          "baseline_hits": 42,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 86,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 4,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 0,
+        "tied_prices_with_resolved_result": 0,
+        "price_ties": [],
+        "missing_issued_wdl_field": []
+      },
+      "certified_big_five": {
+        "planned": 45,
+        "resolved": 45,
+        "frozen_replay": {
+          "hits": 25,
+          "effective_n": 45,
+          "rate_pct": 55.55555555555556,
+          "target_pct": 65.0,
+          "delta_target_pp": -9.444444444444443,
+          "issued": 45,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 45,
+          "resolved_gate_rate_pct": 55.55555555555556,
+          "delta_resolved_gate_target_pp": -9.444444444444443
+        },
+        "lowest_price": {
+          "hits": 25,
+          "effective_n": 45,
+          "rate_pct": 55.55555555555556,
+          "target_pct": 65.0,
+          "delta_target_pp": -9.444444444444443,
+          "issued": 45,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 45,
+          "resolved_gate_rate_pct": 55.55555555555556,
+          "delta_resolved_gate_target_pp": -9.444444444444443
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 45,
+          "common_coverage_pct": 100.0,
+          "candidate_hits": 25,
+          "baseline_hits": 25,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 45,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 3,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 0,
+        "tied_prices_with_resolved_result": 0,
+        "price_ties": [],
+        "missing_issued_wdl_field": []
+      },
+      "certified_quarter_lines": {
+        "planned": 47,
+        "resolved": 47,
+        "frozen_replay": {
+          "hits": 23,
+          "effective_n": 47,
+          "rate_pct": 48.93617021276596,
+          "target_pct": 65.0,
+          "delta_target_pp": -16.06382978723404,
+          "issued": 47,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 47,
+          "resolved_gate_rate_pct": 48.93617021276596,
+          "delta_resolved_gate_target_pp": -16.06382978723404
+        },
+        "lowest_price": {
+          "hits": 23,
+          "effective_n": 47,
+          "rate_pct": 48.93617021276596,
+          "target_pct": 65.0,
+          "delta_target_pp": -16.06382978723404,
+          "issued": 47,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 47,
+          "resolved_gate_rate_pct": 48.93617021276596,
+          "delta_resolved_gate_target_pp": -16.06382978723404
+        },
+        "paired_lowest_price_minus_frozen_replay": {
+          "common_n": 47,
+          "common_coverage_pct": 100.0,
+          "candidate_hits": 23,
+          "baseline_hits": 23,
+          "corrected": 0,
+          "lost": 0,
+          "tied": 47,
+          "net": 0,
+          "delta_pp": 0.0,
+          "match_dates": 4,
+          "date_block_ci_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "changed_directions_where_both_issued": 0,
+        "direction_changes": {},
+        "tied_minimum_prices": 0,
+        "tied_prices_with_resolved_result": 0,
+        "price_ties": [],
+        "missing_issued_wdl_field": []
+      }
+    }
+  },
+  "sharp_quarter_lines": {
+    "strict_field": "total_direction",
+    "legacy_field": "legacy_total_direction",
+    "planned": 47,
+    "common_directions": 47,
+    "direction_flips": 19,
+    "flips": [
+      {
+        "match_id": "espn:401841175",
+        "game_date": "2026-11-14",
+        "line": 2.75,
+        "result": [
+          0,
+          2
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401879233",
+        "game_date": "2026-11-21",
+        "line": 3.25,
+        "result": [
+          1,
+          1
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401882806",
+        "game_date": "2026-11-21",
+        "line": 2.25,
+        "result": [
+          3,
+          1
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401842886",
+        "game_date": "2026-11-21",
+        "line": 2.75,
+        "result": [
+          1,
+          1
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401875056",
+        "game_date": "2026-11-21",
+        "line": 3.25,
+        "result": [
+          2,
+          0
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401884731",
+        "game_date": "2026-11-21",
+        "line": 3.25,
+        "result": [
+          0,
+          1
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401843489",
+        "game_date": "2026-11-21",
+        "line": 2.75,
+        "result": [
+          0,
+          0
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401875541",
+        "game_date": "2026-11-21",
+        "line": 3.75,
+        "result": [
+          1,
+          4
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401884729",
+        "game_date": "2026-11-21",
+        "line": 3.25,
+        "result": [
+          0,
+          0
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401875067",
+        "game_date": "2026-11-21",
+        "line": 2.75,
+        "result": [
+          1,
+          0
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401876399",
+        "game_date": "2026-11-21",
+        "line": 2.75,
+        "result": [
+          1,
+          1
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401892134",
+        "game_date": "2026-11-22",
+        "line": 2.75,
+        "result": [
+          1,
+          2
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "HALF_LOSS",
+        "legacy_settlement": "HALF_WIN"
+      },
+      {
+        "match_id": "espn:401875547",
+        "game_date": "2026-11-22",
+        "line": 3.75,
+        "result": [
+          3,
+          0
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401842883",
+        "game_date": "2026-11-22",
+        "line": 2.75,
+        "result": [
+          0,
+          3
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "HALF_LOSS",
+        "legacy_settlement": "HALF_WIN"
+      },
+      {
+        "match_id": "espn:401843487",
+        "game_date": "2026-11-22",
+        "line": 3.25,
+        "result": [
+          2,
+          2
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401843488",
+        "game_date": "2026-11-22",
+        "line": 3.25,
+        "result": [
+          3,
+          4
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401878755",
+        "game_date": "2026-11-22",
+        "line": 3.25,
+        "result": [
+          4,
+          0
+        ],
+        "strict_side": "over",
+        "legacy_side": "under",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      },
+      {
+        "match_id": "espn:401841318",
+        "game_date": "2026-11-22",
+        "line": 2.75,
+        "result": [
+          4,
+          2
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_LOSS",
+        "legacy_settlement": "FULL_WIN"
+      },
+      {
+        "match_id": "espn:401841321",
+        "game_date": "2026-11-22",
+        "line": 2.75,
+        "result": [
+          1,
+          0
+        ],
+        "strict_side": "under",
+        "legacy_side": "over",
+        "strict_settlement": "FULL_WIN",
+        "legacy_settlement": "FULL_LOSS"
+      }
+    ],
+    "tracks": {
+      "strict_full_win": {
+        "strict_full_win_metric": {
+          "hits": 31,
+          "effective_n": 47,
+          "rate_pct": 65.95744680851064,
+          "target_pct": 70.0,
+          "delta_target_pp": -4.042553191489361,
+          "issued": 47,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 47,
+          "resolved_gate_rate_pct": 65.95744680851064,
+          "delta_resolved_gate_target_pp": -4.042553191489361
+        },
+        "settlements": {
+          "FULL_WIN": 31,
+          "HALF_WIN": 0,
+          "PUSH": 0,
+          "HALF_LOSS": 5,
+          "FULL_LOSS": 11
+        }
+      },
+      "legacy_unit_net": {
+        "strict_full_win_metric": {
+          "hits": 26,
+          "effective_n": 47,
+          "rate_pct": 55.319148936170215,
+          "target_pct": 70.0,
+          "delta_target_pp": -14.680851063829785,
+          "issued": 47,
+          "issued_coverage_pct": 100.0,
+          "coverage_pct": 100.0,
+          "unscorable": 0,
+          "unscorable_reasons": {},
+          "whole_pushes": 0,
+          "resolved_gate_n": 47,
+          "resolved_gate_rate_pct": 55.319148936170215,
+          "delta_resolved_gate_target_pp": -14.680851063829785
+        },
+        "settlements": {
+          "FULL_WIN": 26,
+          "HALF_WIN": 2,
+          "PUSH": 0,
+          "HALF_LOSS": 3,
+          "FULL_LOSS": 16
+        }
+      }
+    },
+    "paired_strict_minus_legacy": {
+      "common_n": 47,
+      "common_coverage_pct": 100.0,
+      "candidate_hits": 31,
+      "baseline_hits": 26,
+      "corrected": 11,
+      "lost": 6,
+      "tied": 30,
+      "net": 5,
+      "delta_pp": 10.638297872340425,
+      "match_dates": 4,
+      "date_block_ci_95_pp": [
+        0.0,
+        50.0
+      ]
+    }
+  }
+}

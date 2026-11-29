@@ -1,0 +1,39 @@
+{
+  "version": "WCPP-POSSESSION-NPXG-1",
+  "source_parent": "a3269a3e4c758a4a0d3bd801623cfb9b9c0f1e74",
+  "data_parent": "4b3464f687ad7508d35ae9fd6f50aed2e9545d5a",
+  "status": "PREREGISTERED_BEFORE_ARM_EVALUATION",
+  "question": "For the same teams, past games, shot probabilities, penalties and team model, does combining nonpenalty shots by actual possession improve the first and displayed three scorelines?",
+  "scope": ["eng.1", "esp.1", "ger.1", "ita.1", "fra.1"],
+  "modern": {
+    "fit_seasons": ["1920","2021","2122","2223","2324"],
+    "fit_n": 8955, "select_season": "2425", "select_n": 1752,
+    "holdouts": {"2526":1752, "2627_through_20261108":500, "certified_20261114_22":86},
+    "certified_big_five_n":45
+  },
+  "early": {
+    "fit_seasons": ["1011","1112","1213","1314"],
+    "select_season":"1415",
+    "holdout":"1516", "holdout_n":1826,
+    "population":"All 380 English, 380 Spanish, 306 German, 380 Italian and 380 French regular domestic matches regardless of event coverage"
+  },
+  "feature_source": {
+    "statsbomb_public_commit":"4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+    "scope":"Historical public match event data with regulation periods, full game coverage, team identity, ordered shot, nonpenalty indicator, native possession ID and per-shot native xG. Only permit an additional verified public source with the same complete contract; declare it independently. Never infer a possession by time proximity.",
+    "arms":"SUM adds the same team's nonpenalty shot xG. POS sums 1 - product(1-p) within the actual (match,period,team,possession) groups. Penalty shots are excluded from both NP features; return their recorded expected values as a common additive team-rate term in both arms. A subsequent nonpenalty shot belongs to its actual possession. Ignore shootouts, extra time and own-goal administrative events. A usable zero requires a complete match event stream.",
+    "invalid":"A missing/invalid shot value, conflicted native team-possession pair or incomplete identity/period for a side makes the required side's offensive or defensive record unavailable for both arms. Log actual affected rows. Distinct feeds are not mixed within a team’s six-game window.",
+    "identity":"Require league, season, regulation chronology, ordered verified team identities and unique match-day fixture. Alias-based names or a separately verified scheduling discrepancy are recorded explicitly. Never use final score to select a join."
+  },
+  "model": {
+    "window":6,
+    "history":"Use the last six completed same-season domestic fixtures of the team strictly on earlier UTC/source match dates, selected from the complete league schedule before looking up events. Missing source observations cannot be substituted with older covered games. A side activates only when all six support the paired experiment.",
+    "fit":"Estimate the league's regulation home/away scoring means on the earlier fit years. Choose one shared shrinkage K from [3,6,12] on the separate selection year using the goals-only common team model, rank by Top1 hits, then Top3 hits, then lower K. Early and modern eras have independent chronologically valid artifacts. Never select arm-specific coefficients.",
+    "formula":"Attack or defensive ratio = (K*m + prior observed sum)/(K*m + sum of expected scoring means at prior venues), m=(league home mean+league away mean)/2. Eligible side uses paired NP chance totals plus identical expected penalties, ineligible side uses the goals in its true previous fixtures. Home lambda=league_home*home_attack*away_defence and away mirrors it. Clip both to [0.08,6]. Use the independent Poisson matrix and common deterministic ranking and Asian full-win direction. The SUM/POS difference includes its overall rate-level shift.",
+    "fallback":"When neither team's recent six is eligible, both arms take the same contemporaneously admissible Sharp forecast if available, otherwise B0, otherwise the common goal-form team model. For out-of-scope certified games use the same market fallback. Sharp trained through 2023/24 is inadmissible on 2015/16. With one eligible side, both arms use that side and identical common goal form for the other. Record activation and fallback counts; evaluate all rows under that rule."
+  },
+  "markets":"Use exactly the pre-existing pinned B0 and WCPP-SHARP-KERNEL-1 on the same regulation fixture, book prices and line in the modern panels. The 86 archived clocks are The Odds API's per-book/per-market quote update times. Closing prices without original clocks are labelled historical proxies. Absent a named comparable real line, publish no strict actual-market score or synthetic B0/Sharp. Separately, if a genuine line with two-sided aggregate prices is documented, settle team directions on that line as a clearly labelled supplementary diagnostic, not a certified quote.",
+  "targets_pct":{"score_top1":20,"score_top3":40,"wdl":65,"actual_ou":70},
+  "scoring":"Register complete leagues and full input counts. Freeze both arms before target results are passed to scoring. Report effective and full denominators, pushes/halves/whole wins, common gains and losses and date-block 95% intervals. Report both arms versus B0 and original Sharp where each is valid; publish the 45 certified Big Five as a subset and full denominators otherwise. Report 0/1/2 active sides, changed score/direction decisions and mean lambda movement. No post-evaluation tuning or cohort substitutions.",
+  "future":{"start_utc":"2026-11-30T12:00:00Z","end_exclusive_utc":"2026-12-02T12:00:00Z","all_ids":["espn:401875095","espn:401875019","espn:401882792","espn:401879221"],"rule":"Separate, append-only research track on the whole predeclared window. Use real source receipts available by actual issuance, require planned identities and pregame status, show fallback or abstention. No historical freeze is altered."},
+  "decision":"The two historical benchmark seasons and the 86 were previously examined by the project. Archived event extracts without true historical first-known evidence support date-isolated retrospective diagnostics. No activation solely on old-season subgroup results or market fallback hits."
+}
