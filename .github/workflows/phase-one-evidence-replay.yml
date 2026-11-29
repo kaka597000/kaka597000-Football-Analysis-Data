@@ -625,3 +625,38 @@ jobs:
           cmp "$folder/goal-rate-calibration/pending.json" "$out"
           jq -e '.registered == 31 and .eligible == 17 and .strict_market_eligible == 0 and
             all(.fixture_results[]; .eligible_final == false)' "$out"
+      - name: Replay the complete November 28 evening and both original shortlists
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          folder="$bundle/big5-total-shape-20261128"
+          archive="$folder/final-evening-20"
+          out="$RUNNER_TEMP/nov28-all"
+          mkdir -p "$out"
+          export PYTHONPATH=r13-source/runtime
+          python -B "$folder/final_snapshot.py" --archive final-evening-20 --out "$out/verified.json"
+          python -B "$folder/evening_review.py" --archive final-evening-20 --out "$out/matchday.json"
+          at=$(jq -r .fixture.cutoff_at "$archive/review-freeze.json")
+          args=(--receipts "$archive/receipts.json" --at "$at")
+          python -B "$folder/latest_selection.py" --evidence-root "$folder" "${args[@]}" --out "$out/later-shortlist.json"
+          python -B "$folder/rank_forward.py" --evidence-root "$folder" "${args[@]}" --out "$out/serie-a-forward.json"
+          python -B "$folder/total_median_forward.py" --data-root inputs --evidence-root "$folder" "${args[@]}" --out "$out/total-median-forward.json"
+          python -B "$folder/paired_first_agreement.py" "${args[@]}" --out "$out/paired-agreement.json"
+          python -B "$folder/overnight_market.py" --data-root inputs "${args[@]}" --out "$out/overnight-market.json"
+          python -B "$folder/goal_rate_forward.py" --data-root inputs "${args[@]}" --out "$out/goal-rate-forward.json"
+          for file in "$out"/*.json; do cmp "$archive/$(basename "$file")" "$file"; done
+          python -B "$bundle/matchday-review-20261128/verify_other.py" --out "$out/other-results.json"
+          cmp "$bundle/matchday-review-20261128/other-results.json" "$out/other-results.json"
+      - name: Replay all ten original J1 fixtures after the last regulation final
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          sat="$bundle/j1-weekend-results/20261128"
+          sun="$bundle/j1-weekend-results/20261129"
+          waves="$RUNNER_TEMP/j1-sat-sun"
+          out="$RUNNER_TEMP/j1-all-ten"
+          mkdir -p "$waves/captures"
+          cp -R "$sat/captures/." "$waves/captures"
+          cp -R "$sun/captures/." "$waves/captures"
+          at=$(jq -r .at "$sun/review.json")
+          PYTHONPATH=source/runtime python -B "$sat/replay.py" --original-data inputs --wave-bundle "$waves" \
+            --checkpoint-bundle "$bundle" --out "$out" --at "$at"
+          for file in review.json first-window.json normalized-results.jsonl; do cmp "$sun/$file" "$out/$file"; done

@@ -70,7 +70,9 @@ def fotmob_validation_view(value, path=()):
                              and (item is None or isinstance(item, str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}', item)))
             is_var_label = (name == 'key' and path == FOTMOB_VAR_DECISION and isinstance(item, list)
                             and 1 <= len(item) <= 4
-                            and all(isinstance(label, str) and re.fullmatch(r'var_[a-z_]{1,48}', label) for label in item))
+                            and (item == ['var_goal_cancelled', 'offside']
+                                 or all(isinstance(label, str) and re.fullmatch(r'var_[a-z_]{1,48}', label)
+                                        for label in item)))
             if is_stat_label or is_var_label:
                 safe_content(item)
                 continue

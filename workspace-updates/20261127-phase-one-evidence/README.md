@@ -1,5 +1,7 @@
 # 第一阶段证据接入与 PR 收敛
 
+11 月 29 日已核对 28 日晚间五大联赛总表全部 20 场、两版精选、日职联原登记十场及挪超临场分析。五大联赛 22:26 总表的有效赛前 18 场中首选 1/18、三选 4/18。日职联周末十场的综合首选 1/10、三选 4/10。[逐场复盘及赛果](matchday-review-20261128/README.md)
+
 本轮按建议优先核查正式首版、实盘时间和两仓依赖，并将日职联的结算与盘口采集单独提交到当前 main 的审核线上。第一阶段逐赛事使用原登记目标与覆盖门槛。[源码 PR](https://github.com/kaka597000/Football-Analysis/pull/131) · [四阶段目标](https://github.com/kaka597000/Football-Analysis/blob/baac2b8342f557ac7913e0c45ad3ea2ed4861e5b/project-goals.json)
 
 按最新优先级，五大联赛的 31 场周末待赛已绑定六组研究原首版，并复算总进球分布调整及首场 Current／Test。[五大联赛](big5-total-shape-20261128/README.md)
