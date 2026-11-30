@@ -1,0 +1,58 @@
+{
+  "strict_rejection": {
+    "artifact_created": false,
+    "error": "ValueError: xG training requires strictly greater than 50% bilateral prior xG coverage (0/8955 fit fixtures)",
+    "file_sha256": "7a080b466d1497cab59d5ec7510f02d0c58ec8cfafefe75302b9d8e490abb88b",
+    "fit_n": 8955,
+    "input_sha256": "b371dc38bbfd215ded0bef628c6caf415f947442cf9756cc43adb3a6164f2179"
+  },
+  "train-goals-only": {
+    "artifact_file_sha256": "6e9837007c31e6c83f7104d100fd562726bd3bcd8c8cf5bfa7aa1faed1d286bd",
+    "artifact_id": "6143f955f14c6a807a840130fdd04d4f3a0e6d9a0a8ed2f61186da020e6a3038",
+    "periods": {
+      "final": {
+        "fallback_reasons": {},
+        "n": 500,
+        "predictions_sha256": "ff51839a21fd24b254d5dd82f82d8a0b7adeae991efce9be4abf64b54c0ce78e",
+        "xg_triggered": 0
+      },
+      "known_holdout": {
+        "fallback_reasons": {},
+        "n": 1752,
+        "predictions_sha256": "e3fd64b1948e016cff1a23b94a50fa9629c0d99c9d274ca9bc0b9142484cac94",
+        "xg_triggered": 0
+      }
+    },
+    "protocol_sha256": "005d3ec890ba3fa22acf82e04e64e976aa1af3505efad51226b663de4e633f15",
+    "report_sha256": "3bfa188fbb2f3992f4386684acd6b04a76ccb39bf20b24d58f3cecf8d2967b32",
+    "selected_recipe": "market",
+    "source_data_sha256": "b371dc38bbfd215ded0bef628c6caf415f947442cf9756cc43adb3a6164f2179"
+  },
+  "train-with-xg": {
+    "artifact_file_sha256": "27af085e9a20a6af1db4128c475fbcb2bcafb085a0874076fe29cb967e734a0a",
+    "artifact_id": "1910ce26fd78c5bdae38e6e5b4ebf1d5795e355b3743f8763a3b320054f6fb7c",
+    "periods": {
+      "final": {
+        "fallback_reasons": {
+          "insufficient_prior_matches": 7,
+          "missing_paired_prior_xg": 1
+        },
+        "n": 500,
+        "predictions_sha256": "847b1a1ed1e2d847971046e8cd5b0f8fc61db98ec3c77c46fabaa495769f5dd2",
+        "xg_triggered": 492
+      },
+      "known_holdout": {
+        "fallback_reasons": {
+          "insufficient_prior_matches": 5
+        },
+        "n": 1752,
+        "predictions_sha256": "8247d9e95d5bd96c88a454690e03ddbf57f665cd4879d9f85bdb7cb7e3d91852",
+        "xg_triggered": 1747
+      }
+    },
+    "protocol_sha256": "005d3ec890ba3fa22acf82e04e64e976aa1af3505efad51226b663de4e633f15",
+    "report_sha256": "efef2cfe26d043130bb6857c4bb359ed869cc07ea1ce6321c0f4e8268f26f262",
+    "selected_recipe": "market",
+    "source_data_sha256": "b356cdbf5cc1aeeec7bcfbad6990d9a0686608eff376e2ea65ff002792b147d5"
+  }
+}

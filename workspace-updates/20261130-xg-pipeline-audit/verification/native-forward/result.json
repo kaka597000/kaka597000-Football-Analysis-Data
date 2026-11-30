@@ -1,0 +1,287 @@
+{
+  "schema": "POS_NATIVE_INPUT_VERIFICATION_V1",
+  "scope": "Present-time offline wiring checks; no historical as-of certification or new issuance.",
+  "source_files_sha256": {
+    "scripts/issue_kpi_possession.py": "842a6e241f7a337b13f375468204a1486b02d43ced65c00d47969c7c9948f2bd",
+    "scripts/kpi_possession_native_input.py": "6ff462ab7d36c53687f21ee8e5d2b03c4d9c095560cf57e6a80c7bea30d5e668",
+    "scripts/kpi_possession_statsbomb.py": "c195663ea5731d0aa449bd6f4124a21fa6cd0b17a812f7eb50ca38899e1ad01e",
+    "scripts/kpi_possession_experiment.py": "dbf2d72286083b410111bfb7173eb73da5cde30b279dcf6f8d96aebc863d3e36"
+  },
+  "registered_file_sha256": {
+    "artifact.json": "ef301083c0dbab185bde0a0ac0261592b04fd6390398898484e755fdd07cc97c",
+    "protocol.json": "23342617d58c17037b8b575a97f83455debff4859ee0214091012ddc191d1db8",
+    "selection-lock.json": "df78a54d64f0802997ed514a305b70e91f338491065bebaffed5080266b10e15",
+    "forecasts/supplementary.jsonl.gz": "9d5b55812ffc9a75a4237f70d4f186ce54e78ca4c753fb873f20e4a2313f8b2b"
+  },
+  "positive": {
+    "match_id": "football-data:a74d4474914ece3a5e970458",
+    "cohort": "fra.1",
+    "game_date": "2015-09-22",
+    "active_sides": 1,
+    "route": "native",
+    "lambda_delta": {
+      "home": -0.0017527491896158764,
+      "away": -0.0007619436793467882
+    },
+    "sealed_lambda_delta": {
+      "away": -0.0007619436793467882,
+      "home": -0.0017527491896158764
+    },
+    "native_input": {
+      "snapshot": {
+        "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "tree_fingerprint_sha256": "2457a42e25de4e4b23c585d524160de3bb79650c17a6c5a8f723da220848cf97"
+      },
+      "catalog": {
+        "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+        "source_git_blob": "bd6defcc115c97094e12d07fea152da42e999151",
+        "source_bytes": 34887,
+        "source_sha256": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa"
+      },
+      "match_catalogs": [
+        {
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/7/27.json",
+          "source_git_blob": "e3ba9eb4c6edea15d261995c2f7dd6f6bc1fb0ad",
+          "source_bytes": 667360,
+          "source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464"
+        }
+      ],
+      "reason_by_match": {
+        "football-data:9c101f0d5e650cad6690f407": "NATIVE_EVENTS_UNVERIFIED",
+        "football-data:a4623e1f3735206fcd97350e": "NATIVE_EVENTS_UNVERIFIED",
+        "football-data:d93232ea704bc35fc5402cc4": "NATIVE_EVENTS_UNVERIFIED",
+        "football-data:c92fe9a7f0fb8e02cb13f9ff": "NATIVE_EVENTS_UNVERIFIED"
+      },
+      "verified": {
+        "football-data:440c29a3d8bce8a955cca9ea": {
+          "source_match_id": "3829413",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829413.json",
+          "source_git_blob": "361604e17452df817e249c967b5b5afa6167d339",
+          "source_sha256": "55198d52173cf0c4f1fc01db1faf42644d91a8ca823b8beba80772340922e864",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3351
+        },
+        "football-data:ed7b6554ad200bfee5017f41": {
+          "source_match_id": "3829465",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829465.json",
+          "source_git_blob": "13f512a73a911ce185398d15686adbd434d173bc",
+          "source_sha256": "c979a45df772cde921269b482f1b71034074f8476488f77f788b1132dcb93218",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3806
+        },
+        "football-data:77cf23b1e7a6e9d76bd0c114": {
+          "source_match_id": "3829418",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829418.json",
+          "source_git_blob": "7c9e632585bf51f939b32c00697fd2e97cec9a33",
+          "source_sha256": "985926092f0c4c59e63952fb70b9314450a66800045a2f42e219366db2bceb39",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3560
+        },
+        "football-data:23c562d60f4d9b4292b3923f": {
+          "source_match_id": "3829426",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829426.json",
+          "source_git_blob": "aeaabf203ac290ac555bbc28a4e56df1732b823b",
+          "source_sha256": "caab21726298cdeb2006cc5dc1073d54fdc57dc6ed1d21209a747c4a93dc871d",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3103
+        },
+        "football-data:823a13a1c44065f1dfcae533": {
+          "source_match_id": "3829434",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829434.json",
+          "source_git_blob": "878f851f4aa584e77ec1fb1637ceb6135fdc93b2",
+          "source_sha256": "ea1a0051e16e2ae57073dc474a746bad6e6eb9260323559b384e750a4e434225",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3189
+        },
+        "football-data:f00481968dc07305cf6cf342": {
+          "source_match_id": "3829443",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829443.json",
+          "source_git_blob": "d321da50f7d9e265fdceceae6143c0c225f6685d",
+          "source_sha256": "1f441517434224747ae8ae429dfcffb30a115e14582267e5ea9b823711066140",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3202
+        },
+        "football-data:e5632fcfba376aa8cbd14ef3": {
+          "source_match_id": "3829459",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829459.json",
+          "source_git_blob": "fa94814cf6a67c1e15de05c442487f58ce86eccd",
+          "source_sha256": "4b397d392c9aee7434dc009af8a9dbeefe8da8768b89e0bd280f66b6561523be",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3957
+        },
+        "football-data:2599ef10843c370dc6b6f844": {
+          "source_match_id": "3829468",
+          "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3829468.json",
+          "source_git_blob": "50f412d308317bd349789fff04cea074a1a1006b",
+          "source_sha256": "e018ef81d8ee0de50302e8e44bbe45bcb34f545e96a75d7632932d522d4ce5d1",
+          "metadata_source_sha256": "733c7cf47bd7a19d9acae5add722c32b404664d949377057a280bd0b0f0d2464",
+          "event_count": 3351
+        }
+      },
+      "native_issues": {
+        "football-data:9c101f0d5e650cad6690f407": {
+          "home": [],
+          "away": [
+            "shooter_is_not_native_possession_team"
+          ]
+        },
+        "football-data:a4623e1f3735206fcd97350e": {
+          "home": [
+            "shooter_is_not_native_possession_team"
+          ],
+          "away": []
+        },
+        "football-data:d93232ea704bc35fc5402cc4": {
+          "home": [
+            "shooter_is_not_native_possession_team"
+          ],
+          "away": []
+        },
+        "football-data:c92fe9a7f0fb8e02cb13f9ff": {
+          "home": [],
+          "away": [
+            "shooter_is_not_native_possession_team"
+          ]
+        }
+      },
+      "observed_at": "2026-11-30T04:11:07.674421+00:00",
+      "window_match_ids": [
+        "football-data:440c29a3d8bce8a955cca9ea",
+        "football-data:9c101f0d5e650cad6690f407",
+        "football-data:a4623e1f3735206fcd97350e",
+        "football-data:d93232ea704bc35fc5402cc4",
+        "football-data:c92fe9a7f0fb8e02cb13f9ff",
+        "football-data:ed7b6554ad200bfee5017f41",
+        "football-data:77cf23b1e7a6e9d76bd0c114",
+        "football-data:23c562d60f4d9b4292b3923f",
+        "football-data:823a13a1c44065f1dfcae533",
+        "football-data:f00481968dc07305cf6cf342",
+        "football-data:e5632fcfba376aa8cbd14ef3",
+        "football-data:2599ef10843c370dc6b6f844"
+      ],
+      "loader_sha256": "6ff462ab7d36c53687f21ee8e5d2b03c4d9c095560cf57e6a80c7bea30d5e668"
+    }
+  },
+  "negative": [
+    {
+      "match_id": "espn:401875095",
+      "active_sides": 0,
+      "reason_by_match": {
+        "espn:401874771": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874772": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874976": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874968": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874811": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874981": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874978": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874972": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874969": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874971": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874800": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401875001": "NO_NATIVE_SEASON_IN_SNAPSHOT"
+      },
+      "observed_at": "2026-11-30T04:11:07.740795+00:00"
+    },
+    {
+      "match_id": "espn:401875019",
+      "active_sides": 0,
+      "reason_by_match": {
+        "espn:401874762": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874958": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874780": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874983": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874791": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401875056": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874978": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874779": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874993": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874795": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401875018": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401874989": "NO_NATIVE_SEASON_IN_SNAPSHOT"
+      },
+      "observed_at": "2026-11-30T04:11:07.742201+00:00"
+    },
+    {
+      "match_id": "espn:401882792",
+      "active_sides": 0,
+      "reason_by_match": {
+        "espn:401882851": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882843": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882831": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882817": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882813": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882805": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882853": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882842": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882835": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882821": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882807": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401882803": "NO_NATIVE_SEASON_IN_SNAPSHOT"
+      },
+      "observed_at": "2026-11-30T04:11:07.743526+00:00"
+    },
+    {
+      "match_id": "espn:401879221",
+      "active_sides": 0,
+      "reason_by_match": {
+        "espn:401879257": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879255": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879247": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879242": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879235": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879227": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879259": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401879253": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401878763": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401878759": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401878754": "NO_NATIVE_SEASON_IN_SNAPSHOT",
+        "espn:401878752": "NO_NATIVE_SEASON_IN_SNAPSHOT"
+      },
+      "observed_at": "2026-11-30T04:11:07.744710+00:00"
+    }
+  ],
+  "existing_first_issues": [
+    {
+      "match_id": "espn:401875095",
+      "record_file": "freeze/0a6e9f1fbf52999dcaff158c9984780f8dc95cf225208c03787f39ba8fc5524f/000001.json",
+      "recorded_at": "2026-11-29T23:06:56.751196+08:00",
+      "record_sha256": "89f3b5ce23c870d9de152b84192e5be3a9cff6fdfa37842795bdc5f28a330389",
+      "file_sha256": "ff149e646f996ca93c165f5a181b75c8f0fde1c565d7ca4764d4cf73db3179ab",
+      "byte_identical": true
+    },
+    {
+      "match_id": "espn:401875019",
+      "record_file": "freeze/a60b5606f345c018de664a274434a5e30c7db6c33a967d135a1b995a5e507c39/000001.json",
+      "recorded_at": "2026-11-29T23:06:56.754551+08:00",
+      "record_sha256": "3603a1259865815f333bf7fa74e867f73051cc459e70553fafb39711e14cb5f7",
+      "file_sha256": "db57bb5792f516ed70747d99940317ef0ef7dcdfcb5562db71e710e7815616c0",
+      "byte_identical": true
+    },
+    {
+      "match_id": "espn:401882792",
+      "record_file": "freeze/97fde253945a77d597dc6deb9a4c28d4bef5829063d4dccdff1f95aac196da97/000001.json",
+      "recorded_at": "2026-11-29T23:06:56.757344+08:00",
+      "record_sha256": "9f5ce413141d3fad5d154f7db2d77165454098d4387bd2a052e7829f5416033f",
+      "file_sha256": "9d034b33b24d19ec6a672e718f3999199c17fc3f702f393bb3ec7c197b903104",
+      "byte_identical": true
+    },
+    {
+      "match_id": "espn:401879221",
+      "record_file": "freeze/946c66a3b921a2ebc46a719bf89862a0fcfe3dd62d270c58123e723350e90360/000001.json",
+      "recorded_at": "2026-11-29T23:06:56.769535+08:00",
+      "record_sha256": "33182b02ea5c07eab7bd70a9432d9b2a1d2aceaf3fe1623d4cb05eacc1e4d534",
+      "file_sha256": "c7d5d948619b49a910bb7c0d2307be85af588f8467ef6ba808dee1c8d813d95e",
+      "byte_identical": true
+    }
+  ],
+  "negative_summary": {
+    "fixtures": 4,
+    "distinct_prior_matches": 47,
+    "prior_match_reasons": {
+      "NO_NATIVE_SEASON_IN_SNAPSHOT": 48
+    },
+    "history_sha256": "7acc02322c05eff6dfe0722598da2cb6a243aeb80573608ebdd899d0d507a414"
+  },
+  "original_plan_sha256": "f97b259c952e5da9f47ea772454bb81edb63ecea63200bae8b8264395174d5d1",
+  "verification_completed_at": "2026-11-30T04:11:07.758669+00:00"
+}

@@ -1,0 +1,2761 @@
+{
+  "scope": "Five adult men's domestic regular leagues; score basis regulation_90",
+  "registry": {
+    "path": "WCPP/runtime/active-model.json",
+    "sha256": "923e34fc44cda33fe965498a24a2435abb37a01a80c539108d8ec20d490bf013",
+    "version": "WCPP-DUAL-4",
+    "route_count": 19
+  },
+  "source": {
+    "verified_source_head": "5f685fa609f73be7b9566d113e29aafc803d15ec",
+    "earliest_recovered_source_checkpoint": "4566742fa0933c22e09c245a7d9ec8848f7c3f3c",
+    "files": {
+      "runtime/prediction_engine.py": "d58181a698b3331137ec344de0b5cbd5eade59c8a0b0a31f2ef9349a886bfd2f",
+      "runtime/v5/cli.py": "514e4308567b09f8b9511c398a22be251fd0956de07ebed1dabcc6a46d516b52",
+      "runtime/v5/weighted_model.py": "552754351f1b1a149f5a46111d129bb57e50992bf25f9ba262fc3973e540174d",
+      "runtime/v4/main_model.py": "6a8f9b36c4cbb27240e9a2e3c067c9dc36d009e990f556910d35f8357fafcb2f",
+      "runtime/v6/train_registered.py": "0e700fdc47d924abdce2a77dfd83b814082c26f051e28efd040901c646eb088f",
+      "runtime/data_sources/history_process.py": "5db7e092a60b39b02f327ad8922bccce3e3c18441fd481e97f08adde5e5d9677",
+      "runtime/v6/ml_model.py": "9ebbc3594ac96edd57ea58672eb48cea2d59892de45cb63a27a56bf68b4fda98",
+      "runtime/database/cli.py": "8630b4c867b85ac802b572fc4ef070df0b43c644b73debedbe60f2bc09960635",
+      "runtime/database/store.py": "ae568c7a4806d860fd3ac35f6ca3da25f7ee08b6b6ee6ead31b95b865e704edb",
+      "runtime/v7/export_training.py": "e165d689d788189cd7b122fdae75eae35fd762bd881f265b998d5673e8f32b01",
+      "runtime/optimization/dataset.py": "6e40e512459cd70f960a3da62bbf12fa7d9adbcdec72adcb2002873420bc585f"
+    },
+    "lightgbm_version": "4.6.0",
+    "source_compatibility_manifest": "runtime/ml-source-compatibility.json"
+  },
+  "read_only_sqlite": {
+    "current_snapshot": "WCPP/data/unified/WCPP_统一赛事库.sqlite",
+    "capture_before_5dollar_import": "WCPP/reports/5dollar-history-20261010/database-before.sqlite",
+    "current_snapshot_sha256": "8ef89cd7ebeadd90a639ca1dd0b96d9d0e480e130ec9e988ad0766023e8b0e68",
+    "capture_before_5dollar_import_sha256": "4d43bdc27a7214ddb62cf9db7ac5d2cfc47a9c997ce08b50f51705a152f45305",
+    "training_90_view": "CREATE VIEW training_90 AS SELECT m.*,h.name home,a.name away FROM matches m JOIN teams h ON h.team_id=m.home_id JOIN teams a ON a.team_id=m.away_id WHERE training_eligible=1",
+    "audit_training_query": "SELECT * FROM training_90\nWHERE competition = ? AND date BETWEEN ? AND ? ORDER BY date, match_id",
+    "audit_observation_query": "SELECT o.obs_id, o.source_key, o.competition, o.date, o.home_id,\no.away_id, o.h90, o.a90, o.score_scope, o.provider, o.observed_at,\no.first_known_at, CASE WHEN o.provider = 'football-data' THEN o.raw_json END AS fd_raw_json,\ns.path, s.url, s.sha256, s.observed_at AS source_observed_at\nFROM match_evidence e\nCROSS JOIN observations o ON o.obs_id = e.obs_id\nCROSS JOIN sources s ON s.source_id = o.source_id\nWHERE e.match_id = ?",
+    "research_fact_query": "SELECT f.match_id, f.date, f.home, f.away, l.home_goals, l.away_goals,\nx.first_known_at, x.payload\nFROM facts x JOIN fixtures f USING(match_id) JOIN labels l USING(match_id)\nWHERE x.provider = 'understat' AND x.kind = 'xg' AND f.cohort = ?",
+    "original_research_snapshots": {
+      "run-001": {
+        "path": "recovered-audit-history-20261102/WCPP/reports/systematic-optimization-20261015/datasets/run-001/research.sqlite",
+        "sha256": "1250c4abd6a4fd7448e4dfd3b2e675cd3daddaaf9f41ce5f8d70a6051af404ec",
+        "manifest_created_at_beijing": "2026-10-15T13:35:03.982098+08:00"
+      },
+      "run-002": {
+        "path": "recovered-audit-history-20261102/WCPP/reports/systematic-optimization-20261015/datasets/run-002/research.sqlite",
+        "sha256": "8f16e61ba42e6b89d46b765cfc23fa10596af354e9613403252b63693056e274",
+        "manifest_created_at_beijing": "2026-10-15T13:38:38.931134+08:00"
+      }
+    }
+  },
+  "understat_preserved_archive": {
+    "path": "football-xg-audit-data-20261130/workspace-updates/20261123-kpi-optimization/source-assets.tar.gz",
+    "sha256": "7c106ee66a816da84dbbfbf254633b55b7c25e610e7d0f31bf168d68f61d9659"
+  },
+  "old_dixon_coles_research_csv": {
+    "path": "WCPP/research/dixon-coles-reference-20261012-0956/source-snapshot/data/premier-league",
+    "csv_files": 9,
+    "rows": 3420,
+    "source_date_window": [
+      "2016-08-13",
+      "2025-05-25"
+    ],
+    "active_eng_1_overlap": 0
+  },
+  "totals": {
+    "unique_training_match_ids": 1675,
+    "real_archived_paired_outputs_verified": 18,
+    "active_test_xg_evidence_rows": 0,
+    "active_test_process_rows": 729,
+    "active_test_deployment_fit_team_side_rows": 2622,
+    "raw_understat_completed_all_seasons": 11031,
+    "raw_understat_completed_in_training_date_windows": 1678,
+    "raw_understat_exact_active_overlap": 1666,
+    "run_001_xg_exact_active_overlap": 1071,
+    "run_002_xg_exact_active_overlap": 1108,
+    "football_data_xg_same_match_before_active_build": 250,
+    "football_data_or_raw_understat_strict_overlap": 1667
+  },
+  "leagues": {
+    "eng.1": {
+      "history_n": 360,
+      "stored_training_date_window": [
+        "2025-10-18",
+        "2026-09-20"
+      ],
+      "current": {
+        "path": "WCPP/models/weighted-20261012/eng.1/artifact.json",
+        "verified_sha256": "ac5ef67c624da8913a2e3492b2fbae6b73776bf0f9e5157423c72e718dd72983",
+        "wrapper": "WCPP-WEIGHTED-0.1",
+        "runtime_version": "WCPP-MAIN-1.2",
+        "recipe": "baseline",
+        "context_xg": "UNTRAINED_NO_VERIFIED_HISTORY",
+        "built_at_beijing": "2026-10-12T09:10:28.768535+08:00",
+        "formal_promotion": false
+      },
+      "test": {
+        "path": "WCPP/models/ml-20261012/eng.1/artifact.json",
+        "verified_sha256": "9f78989414419514a23f669aa9648e341a4899890101f363cc47bff5057b03e0",
+        "runtime_version": "WCPP-ML-0.1",
+        "built_at_beijing": "2026-10-12T14:11:51.659740+08:00",
+        "deep_check": {
+          "lightgbm_load_passed": true,
+          "model_code_hash_verified": true,
+          "reported_xg_evidence_rows": 0,
+          "process_evidence_rows": 360,
+          "alpha": 0.5,
+          "feature_count": 38,
+          "tree_count": 70,
+          "zero_as_missing": false,
+          "deployment_fit_targets_by_fold": {
+            "fit": 136,
+            "selection": 78,
+            "test": 86
+          },
+          "deployment_fit_team_side_rows": 600,
+          "xg_columns": {
+            "own_recent_xg": {
+              "nan": 600,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_recent_xga": {
+              "nan": 600,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_xg_coverage": {
+              "nan": 0,
+              "zero": 600,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xg": {
+              "nan": 600,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xga": {
+              "nan": 600,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_xg_coverage": {
+              "nan": 0,
+              "zero": 600,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            }
+          }
+        }
+      },
+      "history": {
+        "seed_json": "WCPP/reports/europe-before23-20261010-1334/eng.1-history.json",
+        "seed_json_sha256": "a48eeffd6b23d42f29b0fd58dd684833bbbcf96be59c988dfc0a5a7ae74e5641",
+        "seed_rows": 360,
+        "test_only_extended_fields": [
+          "process",
+          "process_evidence"
+        ],
+        "history_rows_identical_except_reproduced_process": true,
+        "ordered_match_id_sha256": "118f564b8e72b2119bfeb54f8b6b5b9e8a5a5eb0e6e04ef33ab4fbd78b4ccae1",
+        "current_history_field_counts": {
+          "match_id": 360,
+          "cohort": 360,
+          "home": 360,
+          "away": 360,
+          "date": 360,
+          "home_goals": 360,
+          "away_goals": 360,
+          "score_basis": 360,
+          "neutral": 360,
+          "source_url": 360,
+          "observed_at": 360,
+          "first_known_at": 360,
+          "neutral_evidence": 360,
+          "api_evidence": 360,
+          "display_home": 360,
+          "display_away": 360
+        },
+        "test_history_field_counts": {
+          "match_id": 360,
+          "cohort": 360,
+          "home": 360,
+          "away": 360,
+          "date": 360,
+          "home_goals": 360,
+          "away_goals": 360,
+          "score_basis": 360,
+          "neutral": 360,
+          "source_url": 360,
+          "observed_at": 360,
+          "first_known_at": 360,
+          "neutral_evidence": 360,
+          "api_evidence": 360,
+          "display_home": 360,
+          "display_away": 360,
+          "process": 360,
+          "process_evidence": 360
+        },
+        "score_basis_counts": {
+          "regulation_90": 360
+        },
+        "observed_at_beijing": [
+          "2026-10-10T21:39:18.525480+08:00",
+          "2026-10-10T21:40:02.442728+08:00"
+        ],
+        "first_known_non_null": 0,
+        "process_replay": {
+          "matched_process_rows": 360,
+          "missing_process_rows": 0,
+          "total_rows": 360,
+          "historical_first_known_timestamps_available": false
+        },
+        "current_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        },
+        "test_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 360,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        }
+      },
+      "canonical_view": {
+        "all_window_rows": 371,
+        "history_exact_id_date_teams_score": 360
+      },
+      "retained_raw_provider_evidence": {
+        "score_source": "5dollar",
+        "counts": {
+          "score_event_id_date_90_minute_score": 360,
+          "score_event_canonical_teams": 360,
+          "sqlite_provider_id_path_time_and_score": 360,
+          "espn_venue_response_hash_and_observation": 360
+        },
+        "score_payload_xg_keys_and_match_counts": {},
+        "five_dollar_statistics_keys_and_match_counts": {
+          "attacks": 360,
+          "dangerous_attacks": 360,
+          "shots_on_target": 360,
+          "shots_off_target": 360,
+          "possession": 360,
+          "first_half": 360
+        },
+        "score_file_observed_at_beijing": [
+          "2026-10-10T20:55:32.692114+08:00",
+          "2026-10-10T20:55:55.093110+08:00"
+        ],
+        "score_files": [
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-1.json",
+            "sha256": "e89419a01d2756be6e6ee516df92e1c70c06445b0f9dcce7b96341e8db42e06e",
+            "observed_at_beijing": "2026-10-10T20:55:32.692114+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-2.json",
+            "sha256": "a1faca43ec63abdcb749a18c2b7f0c15573c54d94f7bf9c7c31f8c9c6bc680ae",
+            "observed_at_beijing": "2026-10-10T20:55:35.892015+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-3.json",
+            "sha256": "88f80959bbf85a0ffac3086b31592f8a3c25cec4192c1e2950595ee50124004d",
+            "observed_at_beijing": "2026-10-10T20:55:39.092121+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-4.json",
+            "sha256": "9adce3f8b34a47c978f1de74d3d04c7013c975acb82c8400d8d14003e921bae7",
+            "observed_at_beijing": "2026-10-10T20:55:42.292238+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-5.json",
+            "sha256": "fa081bd912e29f034222e6392b1090df9cc6dd490bed2abc312c6249fd052222",
+            "observed_at_beijing": "2026-10-10T20:55:45.492359+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-6.json",
+            "sha256": "5e71d9a93308bf69815be4ddf8cb4e8e3e23edd64a6ee7a011603b2a32acd187",
+            "observed_at_beijing": "2026-10-10T20:55:48.692477+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-7.json",
+            "sha256": "ed598579c1ebd526a70dc17c1402696c578431e984a6d42f6d5432aae2a22065",
+            "observed_at_beijing": "2026-10-10T20:55:51.893297+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/eng.1-page-8.json",
+            "sha256": "6caa70df715bd718d2873c48a5a93199946bbe38217eab875c069059f8297db3",
+            "observed_at_beijing": "2026-10-10T20:55:55.093110+08:00"
+          }
+        ],
+        "venue_evidence_dir": "WCPP/reports/europe-before23-20261010-1334/history-venue-evidence",
+        "example": {
+          "match_id": "1730c0474471e0b139bf75ba6c005ae9",
+          "date": "2025-10-18",
+          "home": "espn:384",
+          "away": "espn:349",
+          "goals": [
+            3,
+            3
+          ],
+          "neutral": false,
+          "source_key": "5dollar:459329627",
+          "source_path": "WCPP/reports/5dollar-history-20261010/eng.1-page-1.json",
+          "first_known_at": null
+        }
+      },
+      "understat_raw": {
+        "raw_completed_all_seasons": 2340,
+        "raw_completed_in_inclusive_training_date_window": 360,
+        "raw_provider_id_string_overlap": 0,
+        "strict_oriented_date_and_score_overlap": 360,
+        "diagnostic_alias_and_clock_counts_within_strict_overlap": {
+          "exact_display_names": 187,
+          "canonical_aliases_without_research_crosswalk": 360,
+          "exact_raw_clock_vs_canonical_utc": 323
+        },
+        "raw_first_known_non_null": 0,
+        "strict_matched_with_zero_on_either_side": 0,
+        "strict_matched_source_observed_at_beijing": [
+          "2026-10-15T09:17:01.730536+08:00",
+          "2026-10-15T09:17:03.853788+08:00"
+        ],
+        "unmatched": [],
+        "source_receipts": [
+          {
+            "starting_year": 2020,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2020/league-data.json",
+            "archive_member": "raw/understat/EPL/2020/league-data.json",
+            "sha256": "6ca30fc522aedc29d65b9d9f70eb517f5908e5de6ce3af7ff56915f704d88ca9",
+            "observed_at_beijing": "2026-10-15T09:16:48.685601+08:00"
+          },
+          {
+            "starting_year": 2021,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2021/league-data.json",
+            "archive_member": "raw/understat/EPL/2021/league-data.json",
+            "sha256": "278297ea4e27dcd7d4bf336b0228ada236c11d9de11c258f8f547d49848ff0d6",
+            "observed_at_beijing": "2026-10-15T09:16:51.644892+08:00"
+          },
+          {
+            "starting_year": 2022,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2022/league-data.json",
+            "archive_member": "raw/understat/EPL/2022/league-data.json",
+            "sha256": "0aadeaec4515c1b93fba3433c748b85b97df09f4fab66a374cad035309ba687b",
+            "observed_at_beijing": "2026-10-15T09:16:54.545257+08:00"
+          },
+          {
+            "starting_year": 2023,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2023/league-data.json",
+            "archive_member": "raw/understat/EPL/2023/league-data.json",
+            "sha256": "a6438fbf4b4aa539aa8d326b541f3b5546683c5f22b714a6625ddae062ef57d8",
+            "observed_at_beijing": "2026-10-15T09:16:56.681450+08:00"
+          },
+          {
+            "starting_year": 2024,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2024/league-data.json",
+            "archive_member": "raw/understat/EPL/2024/league-data.json",
+            "sha256": "5c90d05b8d0bec0cfd848d6393a51e1194225cf772eab2b40408c222aa3987d4",
+            "observed_at_beijing": "2026-10-15T09:16:59.373928+08:00"
+          },
+          {
+            "starting_year": 2025,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2025/league-data.json",
+            "archive_member": "raw/understat/EPL/2025/league-data.json",
+            "sha256": "d401b18a3386d8168f03727b43b1ab5dc9092e0469e77a1561136baf25151f42",
+            "observed_at_beijing": "2026-10-15T09:17:01.730536+08:00"
+          },
+          {
+            "starting_year": 2026,
+            "schedule_rows": 380,
+            "completed": 60,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/EPL/2026/league-data.json",
+            "archive_member": "raw/understat/EPL/2026/league-data.json",
+            "sha256": "3b480a58b323db06a15d78e31b4668a8557f05f46a82a4a227cda9de2fd56a4f",
+            "observed_at_beijing": "2026-10-15T09:17:03.853788+08:00"
+          }
+        ]
+      },
+      "understat_research_sqlite": {
+        "run-001": {
+          "xg_facts_all_seasons": 2330,
+          "xg_facts_in_inclusive_training_date_window": 360,
+          "exact_active_match_ids_and_labels_with_xg_facts": 360,
+          "active_ids_excluded_by_research_snapshot": {},
+          "matched_first_known_non_null": 0
+        },
+        "run-002": {
+          "xg_facts_all_seasons": 2330,
+          "xg_facts_in_inclusive_training_date_window": 360,
+          "exact_active_match_ids_and_labels_with_xg_facts": 360,
+          "active_ids_excluded_by_research_snapshot": {},
+          "matched_first_known_non_null": 0
+        }
+      },
+      "contemporary_football_data": {
+        "exact_active_history_overlap": 50,
+        "source_capture_at_beijing": [
+          "2026-10-10T08:39:45.626558+08:00",
+          "2026-10-10T08:39:45.626558+08:00"
+        ],
+        "xg_pair_with_numeric_zero_either_side": 0,
+        "files": [
+          {
+            "path": "WCPP/data/unified/raw/8e21d4821be776332f3504f55f85b4277f326f03513b2c7501fbdedf92b8b1a2.csv",
+            "source_url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+            "sha256": "8e21d4821be776332f3504f55f85b4277f326f03513b2c7501fbdedf92b8b1a2",
+            "observed_at_beijing": "2026-10-10T08:39:45.626558+08:00"
+          }
+        ],
+        "checks": {
+          "raw_numeric_pair_observations_in_sqlite": 100,
+          "identical_observation_id_in_pre_import_backup": 50,
+          "canonical_team_redirect_required_for_selected_observation": 25
+        },
+        "example": {
+          "match_id": "00bfc3e9e403f3123950ade9d7457a00",
+          "observation_id": "90d2c2489f6e531c0f3c1327aec850ff9b67da9fb1640154642fd4692a9a6c5f",
+          "xg": [
+            1.88,
+            0.2
+          ]
+        },
+        "stored_training_date_precedes_capture": 50,
+        "captured_before_both_active_builds": 50,
+        "share_of_active_history": 0.1388888888888889
+      },
+      "source_overlap_by_active_id": {
+        "football_data_and_raw_understat_strict": 50,
+        "football_data_and_run_002": 50,
+        "football_data_or_raw_understat_strict": 360
+      },
+      "existing_inactive_v7": {
+        "path": "WCPP/models/ml-continued-20261012/eng.1/artifact.json",
+        "verified_sha256": "9c25ffb820541d5a69b539e6d726a4e3f1eb76dcd06a5e112e6b43c74b6d8daf",
+        "version": "WCPP-ML-0.2",
+        "history_rows": 2330,
+        "xg_rows": 1950,
+        "initial_fit_targets_with_at_least_one_side_finite_xg": 1898,
+        "xg_tree_splits_in_final_refit": {
+          "own_recent_xg": 151,
+          "own_recent_xga": 100,
+          "own_xg_coverage": 1,
+          "opponent_recent_xg": 71,
+          "opponent_recent_xga": 132,
+          "opponent_xg_coverage": 0
+        },
+        "acceptance_vs_current": false,
+        "acceptance_vs_previous": false
+      },
+      "existing_inactive_understat_shadow": {
+        "path": "WCPP/models/systematic-20261015-xg-shadow-001/eng.1/artifact.json",
+        "verified_sha256": "a571a879a24719f52e6a8168b8588f222725553b8deb9b205dc28d71903e5098",
+        "built_at_beijing": "2026-10-15T14:23:50.008325+08:00",
+        "tree_xg_value_splits": 83,
+        "tree_xg_mask_splits": 0,
+        "out_of_fold_target_matches_with_at_least_three_prior_xg_on_each_side": 1339,
+        "artifact_xg_training_status": "TRAINED_RESEARCH_UNDERSTAT_PRIOR_ONLY"
+      },
+      "real_archived_paired_outputs_verified": [
+        "big5-prematch-20261129/models/401878753/pair.json",
+        "big5-prematch-20261129/models/401879224/pair.json",
+        "big5-prematch-20261129/models/401879228/pair.json",
+        "big5-prematch-20261129/models/401879230/pair.json",
+        "big5-prematch-20261129/models/401879231/pair.json"
+      ],
+      "prior_only_feature_preview": {
+        "archived_fixture_reference": "big5-prematch-20261129/models/401878753/pair.json",
+        "archived_cutoff_at_beijing": "2026-11-29T20:16:02.484384+08:00",
+        "original_xg_fields_in_runtime_output_verified_missing": true,
+        "separate_source_rehearsal_football_data": {
+          "eligible_prior_history_rows_at_archived_cutoff": 50,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 1.6979999999999997,
+              "own_recent_xga": 0.8039999999999999,
+              "own_xg_coverage": 0.8333333333333334
+            },
+            "away": {
+              "own_recent_xg": 2.1220000000000003,
+              "own_recent_xga": 1.4460000000000002,
+              "own_xg_coverage": 0.8333333333333334
+            }
+          }
+        },
+        "separate_source_rehearsal_understat_run_002": {
+          "eligible_prior_history_rows_at_archived_cutoff": 360,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.219915,
+              "own_recent_xga": 1.0764498333333334,
+              "own_xg_coverage": 1.0
+            },
+            "away": {
+              "own_recent_xg": 2.0702633333333336,
+              "own_recent_xga": 1.6028235000000002,
+              "own_xg_coverage": 1.0
+            }
+          }
+        },
+        "mode": "FEATURE_ONLY_REHEARSAL_NO_PREDICTION_NO_PERFORMANCE_CLAIM"
+      }
+    },
+    "esp.1": {
+      "history_n": 369,
+      "stored_training_date_window": [
+        "2025-10-17",
+        "2026-10-09"
+      ],
+      "current": {
+        "path": "WCPP/models/weighted-20261012/esp.1/artifact.json",
+        "verified_sha256": "3d4da662d2b671c368860f7786ce7d2b22ddab4f60efc1b61470230ce57234ec",
+        "wrapper": "WCPP-WEIGHTED-0.1",
+        "runtime_version": "WCPP-MAIN-1.2",
+        "recipe": "baseline",
+        "context_xg": "UNTRAINED_NO_VERIFIED_HISTORY",
+        "built_at_beijing": "2026-10-12T09:10:28.898869+08:00",
+        "formal_promotion": false
+      },
+      "test": {
+        "path": "WCPP/models/ml-20261012/esp.1/artifact.json",
+        "verified_sha256": "dc1c4071478cabd7de2861e31edfe9decad328ebdf174c3c8cf639dbc4fd5682",
+        "runtime_version": "WCPP-ML-0.1",
+        "built_at_beijing": "2026-10-12T14:11:56.838315+08:00",
+        "deep_check": {
+          "lightgbm_load_passed": true,
+          "model_code_hash_verified": true,
+          "reported_xg_evidence_rows": 0,
+          "process_evidence_rows": 369,
+          "alpha": 0.25,
+          "feature_count": 38,
+          "tree_count": 70,
+          "zero_as_missing": false,
+          "deployment_fit_targets_by_fold": {
+            "fit": 87,
+            "selection": 94,
+            "test": 97
+          },
+          "deployment_fit_team_side_rows": 556,
+          "xg_columns": {
+            "own_recent_xg": {
+              "nan": 556,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_recent_xga": {
+              "nan": 556,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_xg_coverage": {
+              "nan": 0,
+              "zero": 556,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xg": {
+              "nan": 556,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xga": {
+              "nan": 556,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_xg_coverage": {
+              "nan": 0,
+              "zero": 556,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            }
+          }
+        }
+      },
+      "history": {
+        "seed_json": "WCPP/reports/europe-before23-20261010-1334/esp.1-history.json",
+        "seed_json_sha256": "e3658e625cc70d6d8603e169303e4d9b59e453ae330992b370fad09c6e5f7501",
+        "seed_rows": 369,
+        "test_only_extended_fields": [
+          "process",
+          "process_evidence"
+        ],
+        "history_rows_identical_except_reproduced_process": true,
+        "ordered_match_id_sha256": "c5b2749df87f2273b44a634022cbf4c1d24f7ab717fac5208baec3b612cffa2d",
+        "current_history_field_counts": {
+          "match_id": 369,
+          "cohort": 369,
+          "home": 369,
+          "away": 369,
+          "date": 369,
+          "home_goals": 369,
+          "away_goals": 369,
+          "score_basis": 369,
+          "neutral": 369,
+          "source_url": 369,
+          "observed_at": 369,
+          "first_known_at": 369,
+          "neutral_evidence": 369,
+          "api_evidence": 369,
+          "display_home": 369,
+          "display_away": 369
+        },
+        "test_history_field_counts": {
+          "match_id": 369,
+          "cohort": 369,
+          "home": 369,
+          "away": 369,
+          "date": 369,
+          "home_goals": 369,
+          "away_goals": 369,
+          "score_basis": 369,
+          "neutral": 369,
+          "source_url": 369,
+          "observed_at": 369,
+          "first_known_at": 369,
+          "neutral_evidence": 369,
+          "api_evidence": 369,
+          "display_home": 369,
+          "display_away": 369,
+          "process": 369,
+          "process_evidence": 369
+        },
+        "score_basis_counts": {
+          "regulation_90": 369
+        },
+        "observed_at_beijing": [
+          "2026-10-10T21:40:02.846613+08:00",
+          "2026-10-10T21:40:39.469107+08:00"
+        ],
+        "first_known_non_null": 0,
+        "process_replay": {
+          "matched_process_rows": 369,
+          "missing_process_rows": 0,
+          "total_rows": 369,
+          "historical_first_known_timestamps_available": false
+        },
+        "current_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        },
+        "test_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 369,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        }
+      },
+      "canonical_view": {
+        "all_window_rows": 382,
+        "history_exact_id_date_teams_score": 369
+      },
+      "retained_raw_provider_evidence": {
+        "score_source": "5dollar",
+        "counts": {
+          "score_event_id_date_90_minute_score": 369,
+          "score_event_canonical_teams": 369,
+          "sqlite_provider_id_path_time_and_score": 369,
+          "espn_venue_response_hash_and_observation": 369
+        },
+        "score_payload_xg_keys_and_match_counts": {},
+        "five_dollar_statistics_keys_and_match_counts": {
+          "attacks": 369,
+          "dangerous_attacks": 369,
+          "shots_on_target": 369,
+          "shots_off_target": 369,
+          "possession": 369,
+          "first_half": 369
+        },
+        "score_file_observed_at_beijing": [
+          "2026-10-10T20:56:04.693631+08:00",
+          "2026-10-10T20:56:27.095271+08:00"
+        ],
+        "score_files": [
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-1.json",
+            "sha256": "f7dde0ab8072330dad84f2f42cc68ef2aac46e96ef26ee8673c4aa745cb73ccd",
+            "observed_at_beijing": "2026-10-10T20:56:04.693631+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-2.json",
+            "sha256": "46d77af8b56f7f68162f4c50aa0486af2f04e4a9f06e1dd1971afccca2289c19",
+            "observed_at_beijing": "2026-10-10T20:56:07.894325+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-3.json",
+            "sha256": "e9de1438977c83e34b1c85e3024178c2d594e01688c628442b694e980e5c446d",
+            "observed_at_beijing": "2026-10-10T20:56:11.094392+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-4.json",
+            "sha256": "3cef9327b03acf75662ef5918d88fe81956f53f0ca703f22fe41c9ef4c8690f6",
+            "observed_at_beijing": "2026-10-10T20:56:14.294661+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-5.json",
+            "sha256": "21d6d2dcc8d914f30473d22764da9a7af53996ab80cb4a478568d474767a24a6",
+            "observed_at_beijing": "2026-10-10T20:56:17.494930+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-6.json",
+            "sha256": "923de8873a028b3351dfde9f9320c56257e25b59927a194f2670fe71a0973eff",
+            "observed_at_beijing": "2026-10-10T20:56:20.694979+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-7.json",
+            "sha256": "18b85188c3a3349765649a3dbabf747e113e1d3e7591994b29af3916ae4ea0e4",
+            "observed_at_beijing": "2026-10-10T20:56:23.895336+08:00"
+          },
+          {
+            "path": "WCPP/reports/5dollar-history-20261010/esp.1-page-8.json",
+            "sha256": "bf83b955c738cb8366d8bae2df960bf803710b95ab4307b215d174e00d0c2b14",
+            "observed_at_beijing": "2026-10-10T20:56:27.095271+08:00"
+          }
+        ],
+        "venue_evidence_dir": "WCPP/reports/europe-before23-20261010-1334/history-venue-evidence",
+        "example": {
+          "match_id": "ab618a85654eb117c7c4f22a4842c0dd",
+          "date": "2025-10-17",
+          "home": "espn:92",
+          "away": "espn:88",
+          "goals": [
+            0,
+            2
+          ],
+          "neutral": false,
+          "source_key": "5dollar:6308686",
+          "source_path": "WCPP/reports/5dollar-history-20261010/esp.1-page-1.json",
+          "first_known_at": null
+        }
+      },
+      "understat_raw": {
+        "raw_completed_all_seasons": 2358,
+        "raw_completed_in_inclusive_training_date_window": 370,
+        "raw_provider_id_string_overlap": 0,
+        "strict_oriented_date_and_score_overlap": 369,
+        "diagnostic_alias_and_clock_counts_within_strict_overlap": {
+          "exact_display_names": 283,
+          "canonical_aliases_without_research_crosswalk": 369,
+          "exact_raw_clock_vs_canonical_utc": 364
+        },
+        "raw_first_known_non_null": 0,
+        "strict_matched_with_zero_on_either_side": 0,
+        "strict_matched_source_observed_at_beijing": [
+          "2026-10-15T09:17:49.485810+08:00",
+          "2026-10-15T09:17:57.349380+08:00"
+        ],
+        "unmatched": [],
+        "source_receipts": [
+          {
+            "starting_year": 2020,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2020/league-data.json",
+            "archive_member": "raw/understat/La_liga/2020/league-data.json",
+            "sha256": "e2122b4ff2c1fd68aed81fadeb04470a6c495b5138a03b13e1f3d3b0abf01baa",
+            "observed_at_beijing": "2026-10-15T09:17:07.960287+08:00"
+          },
+          {
+            "starting_year": 2021,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2021/league-data.json",
+            "archive_member": "raw/understat/La_liga/2021/league-data.json",
+            "sha256": "8654cb413cd75e8833a6b7c858729b774d0adf940111b2948b50d9f0ddc2f628",
+            "observed_at_beijing": "2026-10-15T09:17:17.336065+08:00"
+          },
+          {
+            "starting_year": 2022,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2022/league-data.json",
+            "archive_member": "raw/understat/La_liga/2022/league-data.json",
+            "sha256": "93ad8ee7b256949a86487143222acb2f94c82c2f07cc0b1be9afc6379c07e208",
+            "observed_at_beijing": "2026-10-15T09:17:25.983673+08:00"
+          },
+          {
+            "starting_year": 2023,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2023/league-data.json",
+            "archive_member": "raw/understat/La_liga/2023/league-data.json",
+            "sha256": "7fe374ef9f8309fc1ba9ca8cc23e09fd5bdf5cc553cc6e1e62f90e0a0b64f8af",
+            "observed_at_beijing": "2026-10-15T09:17:34.488423+08:00"
+          },
+          {
+            "starting_year": 2024,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2024/league-data.json",
+            "archive_member": "raw/understat/La_liga/2024/league-data.json",
+            "sha256": "38d89176eee51237e48ccd7169a0f8ebf90183d658b6474f3ea52d48c8441232",
+            "observed_at_beijing": "2026-10-15T09:17:42.035657+08:00"
+          },
+          {
+            "starting_year": 2025,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2025/league-data.json",
+            "archive_member": "raw/understat/La_liga/2025/league-data.json",
+            "sha256": "0b69d5d2750e92565cee12b02833e8ac78b2b03815f53e1d4ff0ea27331e7fac",
+            "observed_at_beijing": "2026-10-15T09:17:49.485810+08:00"
+          },
+          {
+            "starting_year": 2026,
+            "schedule_rows": 380,
+            "completed": 78,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/La_liga/2026/league-data.json",
+            "archive_member": "raw/understat/La_liga/2026/league-data.json",
+            "sha256": "1c4a1e1ed5d2eba283d74485534b212fb5c774330a54f568367dced1263cbd9b",
+            "observed_at_beijing": "2026-10-15T09:17:57.349380+08:00"
+          }
+        ]
+      },
+      "understat_research_sqlite": {
+        "run-001": {
+          "xg_facts_all_seasons": 1926,
+          "xg_facts_in_inclusive_training_date_window": 66,
+          "exact_active_match_ids_and_labels_with_xg_facts": 66,
+          "active_ids_excluded_by_research_snapshot": {
+            "SEASON_CARDINALITY_ABOVE_EXPECTED_QUARANTINED": 299,
+            "REPEATED_ORIENTED_PAIR_QUARANTINED": 4
+          },
+          "matched_first_known_non_null": 0
+        },
+        "run-002": {
+          "xg_facts_all_seasons": 1964,
+          "xg_facts_in_inclusive_training_date_window": 66,
+          "exact_active_match_ids_and_labels_with_xg_facts": 66,
+          "active_ids_excluded_by_research_snapshot": {
+            "SEASON_CARDINALITY_ABOVE_EXPECTED_QUARANTINED": 299,
+            "REPEATED_ORIENTED_PAIR_QUARANTINED": 4
+          },
+          "matched_first_known_non_null": 0
+        }
+      },
+      "contemporary_football_data": {
+        "exact_active_history_overlap": 69,
+        "source_capture_at_beijing": [
+          "2026-10-10T08:39:49.195805+08:00",
+          "2026-10-10T08:39:49.195805+08:00"
+        ],
+        "xg_pair_with_numeric_zero_either_side": 0,
+        "files": [
+          {
+            "path": "WCPP/data/unified/raw/cd180e04621abee4aeb9725d984882d719ec5f943d2874b8d2215a05cac88dfa.csv",
+            "source_url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "sha256": "cd180e04621abee4aeb9725d984882d719ec5f943d2874b8d2215a05cac88dfa",
+            "observed_at_beijing": "2026-10-10T08:39:49.195805+08:00"
+          }
+        ],
+        "checks": {
+          "raw_numeric_pair_observations_in_sqlite": 138,
+          "identical_observation_id_in_pre_import_backup": 69,
+          "canonical_team_redirect_required_for_selected_observation": 31
+        },
+        "example": {
+          "match_id": "12a0a90e9f4a00712355f7458f65d722",
+          "observation_id": "e66ff869a447b528798f3f5e98c5065f7f3022876869420e1e0eaa8fbf77ea34",
+          "xg": [
+            2.19,
+            1.89
+          ]
+        },
+        "stored_training_date_precedes_capture": 69,
+        "captured_before_both_active_builds": 69,
+        "share_of_active_history": 0.18699186991869918
+      },
+      "source_overlap_by_active_id": {
+        "football_data_and_raw_understat_strict": 69,
+        "football_data_and_run_002": 65,
+        "football_data_or_raw_understat_strict": 369
+      },
+      "existing_inactive_v7": {
+        "path": "WCPP/models/ml-continued-20261012/esp.1/artifact.json",
+        "verified_sha256": "f0c8aa183cc816470167188dd5ec2493699bd24143b0a5fc25fbb07b22aa04c6",
+        "version": "WCPP-ML-0.2",
+        "history_rows": 369,
+        "xg_rows": 69,
+        "initial_fit_targets_with_at_least_one_side_finite_xg": 0,
+        "xg_tree_splits_in_final_refit": {
+          "own_recent_xg": 4,
+          "own_recent_xga": 0,
+          "own_xg_coverage": 0,
+          "opponent_recent_xg": 10,
+          "opponent_recent_xga": 42,
+          "opponent_xg_coverage": 0
+        },
+        "acceptance_vs_current": false,
+        "acceptance_vs_previous": false
+      },
+      "existing_inactive_understat_shadow": {
+        "path": "WCPP/models/systematic-20261015-xg-shadow-001/esp.1/artifact.json",
+        "verified_sha256": "dbd187ef6578b8e9bdcabe0c702be197e41ef79cade613951fdd2825277fdd9b",
+        "built_at_beijing": "2026-10-15T14:23:58.222559+08:00",
+        "tree_xg_value_splits": 108,
+        "tree_xg_mask_splits": 0,
+        "out_of_fold_target_matches_with_at_least_three_prior_xg_on_each_side": 1126,
+        "artifact_xg_training_status": "TRAINED_RESEARCH_UNDERSTAT_PRIOR_ONLY"
+      },
+      "real_archived_paired_outputs_verified": [
+        "big5-prematch-20261129/models/401882787/pair.json",
+        "big5-prematch-20261129/models/401882788/pair.json",
+        "big5-prematch-20261129/models/401882794/pair.json",
+        "big5-prematch-20261129/models/401882795/pair.json"
+      ],
+      "prior_only_feature_preview": {
+        "archived_fixture_reference": "big5-prematch-20261129/models/401882787/pair.json",
+        "archived_cutoff_at_beijing": "2026-11-29T20:12:54.327621+08:00",
+        "original_xg_fields_in_runtime_output_verified_missing": true,
+        "separate_source_rehearsal_football_data": {
+          "eligible_prior_history_rows_at_archived_cutoff": 69,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 0.9016666666666667,
+              "own_recent_xga": 1.8066666666666666,
+              "own_xg_coverage": 1.0
+            },
+            "away": {
+              "own_recent_xg": 1.3399999999999999,
+              "own_recent_xga": 1.4000000000000001,
+              "own_xg_coverage": 1.0
+            }
+          }
+        },
+        "separate_source_rehearsal_understat_run_002": {
+          "eligible_prior_history_rows_at_archived_cutoff": 66,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 0.79649616,
+              "own_recent_xga": 2.23508,
+              "own_xg_coverage": 0.8333333333333334
+            },
+            "away": {
+              "own_recent_xg": 1.2194160000000003,
+              "own_recent_xga": 2.1201999999999996,
+              "own_xg_coverage": 0.8333333333333334
+            }
+          }
+        },
+        "mode": "FEATURE_ONLY_REHEARSAL_NO_PREDICTION_NO_PERFORMANCE_CLAIM"
+      }
+    },
+    "ger.1": {
+      "history_n": 289,
+      "stored_training_date_window": [
+        "2025-10-17",
+        "2026-10-09"
+      ],
+      "current": {
+        "path": "WCPP/models/weighted-20261012/ger.1/artifact.json",
+        "verified_sha256": "d8e4e8edeb3b1be5bb3567496c5ff3f90de31de8bdf2e5ec00e68c38990c7691",
+        "wrapper": "WCPP-WEIGHTED-0.1",
+        "runtime_version": "WCPP-MAIN-1.2",
+        "recipe": "baseline",
+        "context_xg": "UNTRAINED_NO_VERIFIED_HISTORY",
+        "built_at_beijing": "2026-10-12T09:10:29.931657+08:00",
+        "formal_promotion": false
+      },
+      "test": {
+        "path": "WCPP/models/ml-20261012/ger.1/artifact.json",
+        "verified_sha256": "9d81229e3699c648596e4545e6670cf705ecfb92385c35f7f19444b641edc740",
+        "runtime_version": "WCPP-ML-0.1",
+        "built_at_beijing": "2026-10-12T14:12:00.872496+08:00",
+        "deep_check": {
+          "lightgbm_load_passed": true,
+          "model_code_hash_verified": true,
+          "reported_xg_evidence_rows": 0,
+          "process_evidence_rows": 0,
+          "alpha": 0.25,
+          "feature_count": 38,
+          "tree_count": 70,
+          "zero_as_missing": false,
+          "deployment_fit_targets_by_fold": {
+            "fit": 54,
+            "selection": 73,
+            "test": 81
+          },
+          "deployment_fit_team_side_rows": 416,
+          "xg_columns": {
+            "own_recent_xg": {
+              "nan": 416,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_recent_xga": {
+              "nan": 416,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_xg_coverage": {
+              "nan": 0,
+              "zero": 416,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xg": {
+              "nan": 416,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xga": {
+              "nan": 416,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_xg_coverage": {
+              "nan": 0,
+              "zero": 416,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            }
+          }
+        }
+      },
+      "history": {
+        "seed_json": "WCPP/reports/jingcai-remaining-20261010-1403/ger.1-history.json",
+        "seed_json_sha256": "524b3354951cdc18261143442893097d820eabe351a4da094c3fc7de498bbfb8",
+        "seed_rows": 289,
+        "test_only_extended_fields": [],
+        "history_rows_identical_except_reproduced_process": true,
+        "ordered_match_id_sha256": "47796194e16100fb2edf669b60fcb1c2a43a49d182c9aa942430344b4da08196",
+        "current_history_field_counts": {
+          "match_id": 289,
+          "competition": 289,
+          "cohort": 289,
+          "stage": 289,
+          "home": 289,
+          "away": 289,
+          "date": 289,
+          "home_goals": 289,
+          "away_goals": 289,
+          "score_basis": 289,
+          "neutral": 289,
+          "source_url": 289,
+          "observed_at": 289,
+          "first_known_at": 289,
+          "neutral_evidence": 289,
+          "score_evidence": 289,
+          "display_home": 289,
+          "display_away": 289
+        },
+        "test_history_field_counts": {
+          "match_id": 289,
+          "competition": 289,
+          "cohort": 289,
+          "stage": 289,
+          "home": 289,
+          "away": 289,
+          "date": 289,
+          "home_goals": 289,
+          "away_goals": 289,
+          "score_basis": 289,
+          "neutral": 289,
+          "source_url": 289,
+          "observed_at": 289,
+          "first_known_at": 289,
+          "neutral_evidence": 289,
+          "score_evidence": 289,
+          "display_home": 289,
+          "display_away": 289
+        },
+        "score_basis_counts": {
+          "regulation_90": 289
+        },
+        "observed_at_beijing": [
+          "2026-10-10T22:11:05.819221+08:00",
+          "2026-10-10T22:11:35.102370+08:00"
+        ],
+        "first_known_non_null": 0,
+        "process_replay": {
+          "matched_process_rows": 0,
+          "missing_process_rows": 289,
+          "total_rows": 289,
+          "historical_first_known_timestamps_available": false
+        },
+        "current_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        },
+        "test_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 289,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        }
+      },
+      "canonical_view": {
+        "all_window_rows": 301,
+        "history_exact_id_date_teams_score": 289
+      },
+      "retained_raw_provider_evidence": {
+        "score_source": "espn",
+        "counts": {
+          "score_event_id_date_90_minute_score": 289,
+          "score_event_canonical_teams": 289,
+          "sqlite_provider_id_path_time_and_score": 289,
+          "espn_venue_response_hash_and_observation": 289
+        },
+        "score_payload_xg_keys_and_match_counts": {},
+        "five_dollar_statistics_keys_and_match_counts": {},
+        "score_file_observed_at_beijing": [
+          "2026-10-09T18:41:09.205437+08:00",
+          "2026-10-10T08:39:47.874453+08:00"
+        ],
+        "score_files": [
+          {
+            "path": "WCPP/data/unified/raw/3c6e30edd0e9e900ff03920b233cc0108756d33f275b290285bfda7cd486bd48.json",
+            "sha256": "3c6e30edd0e9e900ff03920b233cc0108756d33f275b290285bfda7cd486bd48",
+            "observed_at_beijing": "2026-10-10T08:39:47.798581+08:00"
+          },
+          {
+            "path": "WCPP/data/unified/raw/984b53eaf4b21aeb58be8a31061f832b9e9adad3a55b604d90070144df202930.json",
+            "sha256": "984b53eaf4b21aeb58be8a31061f832b9e9adad3a55b604d90070144df202930",
+            "observed_at_beijing": "2026-10-10T08:39:47.874453+08:00"
+          },
+          {
+            "path": "WCPP/reports/jingcai-20261009-evening/ger.1-history.json",
+            "sha256": "e999b71d99cfcd7e04c1b27c4814ee51f7bd8ad75f9cda676146fb96d4fec1a7",
+            "observed_at_beijing": "2026-10-09T18:41:09.205437+08:00"
+          }
+        ],
+        "venue_evidence_dir": "WCPP/reports/jingcai-remaining-20261010-1403/history-venue-evidence",
+        "example": {
+          "match_id": "d2bb0c9109a7f4e1997f9931e63b8b48",
+          "date": "2025-10-17",
+          "home": "espn:598",
+          "away": "espn:268",
+          "goals": [
+            3,
+            1
+          ],
+          "neutral": false,
+          "source_key": "espn:746779",
+          "source_path": "WCPP/data/unified/raw/3c6e30edd0e9e900ff03920b233cc0108756d33f275b290285bfda7cd486bd48.json",
+          "first_known_at": null
+        }
+      },
+      "understat_raw": {
+        "raw_completed_all_seasons": 1881,
+        "raw_completed_in_inclusive_training_date_window": 289,
+        "raw_provider_id_string_overlap": 0,
+        "strict_oriented_date_and_score_overlap": 289,
+        "diagnostic_alias_and_clock_counts_within_strict_overlap": {
+          "exact_display_names": 52,
+          "canonical_aliases_without_research_crosswalk": 177,
+          "exact_raw_clock_vs_canonical_utc": 287
+        },
+        "raw_first_known_non_null": 0,
+        "strict_matched_with_zero_on_either_side": 0,
+        "strict_matched_source_observed_at_beijing": [
+          "2026-10-15T09:17:47.836068+08:00",
+          "2026-10-15T09:17:55.884301+08:00"
+        ],
+        "unmatched": [],
+        "source_receipts": [
+          {
+            "starting_year": 2020,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2020/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2020/league-data.json",
+            "sha256": "563c2387197f37df90ff2695f38445f16825cef9272c61840a37c96d51c4de69",
+            "observed_at_beijing": "2026-10-15T09:17:05.948972+08:00"
+          },
+          {
+            "starting_year": 2021,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2021/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2021/league-data.json",
+            "sha256": "69b04e84a7fda771d3aea525f8bc33f1239c3fc6a6ffca6a2367ab30deddaec3",
+            "observed_at_beijing": "2026-10-15T09:17:15.238276+08:00"
+          },
+          {
+            "starting_year": 2022,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2022/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2022/league-data.json",
+            "sha256": "b2b8bbf9bf58d19c2b4935cd19fae4d7e012be568525fdc17c4670dcdd52dd1f",
+            "observed_at_beijing": "2026-10-15T09:17:24.323372+08:00"
+          },
+          {
+            "starting_year": 2023,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2023/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2023/league-data.json",
+            "sha256": "25284b1ed5bc2c469a49af6d369a6a0f64859d0ebfe71c33a297d230b9f349f0",
+            "observed_at_beijing": "2026-10-15T09:17:32.246559+08:00"
+          },
+          {
+            "starting_year": 2024,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2024/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2024/league-data.json",
+            "sha256": "cf74ce4ced626e5f02a1472174a2cbcced499b19c465af519098d0a89c542717",
+            "observed_at_beijing": "2026-10-15T09:17:39.948092+08:00"
+          },
+          {
+            "starting_year": 2025,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2025/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2025/league-data.json",
+            "sha256": "c0a30b3e91fcfb780dee08947bd7dc925ddc1888f92b415b6ea75f22908c465b",
+            "observed_at_beijing": "2026-10-15T09:17:47.836068+08:00"
+          },
+          {
+            "starting_year": 2026,
+            "schedule_rows": 306,
+            "completed": 45,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Bundesliga/2026/league-data.json",
+            "archive_member": "raw/understat/Bundesliga/2026/league-data.json",
+            "sha256": "d4bf23a7d55e3962f89cd2b1efceb98f208d3fc3dd44d2b490d76f60ca91643e",
+            "observed_at_beijing": "2026-10-15T09:17:55.884301+08:00"
+          }
+        ]
+      },
+      "understat_research_sqlite": {
+        "run-001": {
+          "xg_facts_all_seasons": 991,
+          "xg_facts_in_inclusive_training_date_window": 27,
+          "exact_active_match_ids_and_labels_with_xg_facts": 27,
+          "active_ids_excluded_by_research_snapshot": {
+            "SEASON_CARDINALITY_ABOVE_EXPECTED_QUARANTINED": 252
+          },
+          "matched_first_known_non_null": 0
+        },
+        "run-002": {
+          "xg_facts_all_seasons": 1565,
+          "xg_facts_in_inclusive_training_date_window": 37,
+          "exact_active_match_ids_and_labels_with_xg_facts": 37,
+          "active_ids_excluded_by_research_snapshot": {
+            "SEASON_CARDINALITY_ABOVE_EXPECTED_QUARANTINED": 252
+          },
+          "matched_first_known_non_null": 0
+        }
+      },
+      "contemporary_football_data": {
+        "exact_active_history_overlap": 36,
+        "source_capture_at_beijing": [
+          "2026-10-10T08:39:47.793363+08:00",
+          "2026-10-10T08:39:47.793363+08:00"
+        ],
+        "xg_pair_with_numeric_zero_either_side": 0,
+        "files": [
+          {
+            "path": "WCPP/data/unified/raw/49dbabf8d7fdae44a2ecad46676b81e4c5684a89729f283a37a415ca391f590a.csv",
+            "source_url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "sha256": "49dbabf8d7fdae44a2ecad46676b81e4c5684a89729f283a37a415ca391f590a",
+            "observed_at_beijing": "2026-10-10T08:39:47.793363+08:00"
+          }
+        ],
+        "checks": {
+          "raw_numeric_pair_observations_in_sqlite": 72,
+          "identical_observation_id_in_pre_import_backup": 36,
+          "canonical_team_redirect_required_for_selected_observation": 6
+        },
+        "example": {
+          "match_id": "ec14bc00fcebbbf24cc69c479373959c",
+          "observation_id": "f7f72a1ec91dfb7d0f69d24e66d838107f48a3ecd759ffd03541f6b30d533c2a",
+          "xg": [
+            4.06,
+            0.78
+          ]
+        },
+        "stored_training_date_precedes_capture": 36,
+        "captured_before_both_active_builds": 36,
+        "share_of_active_history": 0.1245674740484429
+      },
+      "source_overlap_by_active_id": {
+        "football_data_and_raw_understat_strict": 36,
+        "football_data_and_run_002": 36,
+        "football_data_or_raw_understat_strict": 289
+      },
+      "existing_inactive_v7": {
+        "path": "WCPP/models/ml-continued-20261012/ger.1/artifact.json",
+        "verified_sha256": "872993cfa3da70e7614b57df6060076826e00760d2c0cf949bd1eff1f099308e",
+        "version": "WCPP-ML-0.2",
+        "history_rows": 289,
+        "xg_rows": 36,
+        "initial_fit_targets_with_at_least_one_side_finite_xg": 0,
+        "xg_tree_splits_in_final_refit": {
+          "own_recent_xg": 0,
+          "own_recent_xga": 0,
+          "own_xg_coverage": 0,
+          "opponent_recent_xg": 0,
+          "opponent_recent_xga": 10,
+          "opponent_xg_coverage": 0
+        },
+        "acceptance_vs_current": false,
+        "acceptance_vs_previous": false
+      },
+      "existing_inactive_understat_shadow": {
+        "path": "WCPP/models/systematic-20261015-xg-shadow-001/ger.1/artifact.json",
+        "verified_sha256": "4f9a60799df34daf6fee4ebdfc9ceb6e37c8528042cfe5666f28ce7550752257",
+        "built_at_beijing": "2026-10-15T14:24:06.941484+08:00",
+        "tree_xg_value_splits": 144,
+        "tree_xg_mask_splits": 0,
+        "out_of_fold_target_matches_with_at_least_three_prior_xg_on_each_side": 800,
+        "artifact_xg_training_status": "TRAINED_RESEARCH_UNDERSTAT_PRIOR_ONLY"
+      },
+      "real_archived_paired_outputs_verified": [
+        "big5-prematch-20261129/models/401884724/pair.json",
+        "big5-prematch-20261129/models/401884725/pair.json",
+        "big5-prematch-20261129/models/401884727/pair.json"
+      ],
+      "prior_only_feature_preview": {
+        "archived_fixture_reference": "big5-prematch-20261129/models/401884724/pair.json",
+        "archived_cutoff_at_beijing": "2026-11-29T20:15:40.354366+08:00",
+        "original_xg_fields_in_runtime_output_verified_missing": true,
+        "separate_source_rehearsal_football_data": {
+          "eligible_prior_history_rows_at_archived_cutoff": 36,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.2175,
+              "own_recent_xga": 0.905,
+              "own_xg_coverage": 0.6666666666666666
+            },
+            "away": {
+              "own_recent_xg": 2.2150000000000003,
+              "own_recent_xga": 1.3525,
+              "own_xg_coverage": 0.6666666666666666
+            }
+          }
+        },
+        "separate_source_rehearsal_understat_run_002": {
+          "eligible_prior_history_rows_at_archived_cutoff": 37,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.1592525,
+              "own_recent_xga": 1.00832675,
+              "own_xg_coverage": 0.6666666666666666
+            },
+            "away": {
+              "own_recent_xg": 2.1861919999999997,
+              "own_recent_xga": 1.28535275,
+              "own_xg_coverage": 0.6666666666666666
+            }
+          }
+        },
+        "mode": "FEATURE_ONLY_REHEARSAL_NO_PREDICTION_NO_PERFORMANCE_CLAIM"
+      }
+    },
+    "ita.1": {
+      "history_n": 370,
+      "stored_training_date_window": [
+        "2025-10-18",
+        "2026-09-20"
+      ],
+      "current": {
+        "path": "WCPP/models/weighted-20261012/ita.1/artifact.json",
+        "verified_sha256": "ca69b767362958577e22a4157c23613cb9b6e12604ffb20fcaa2b624413e6dbd",
+        "wrapper": "WCPP-WEIGHTED-0.1",
+        "runtime_version": "WCPP-MAIN-1.2",
+        "recipe": "baseline",
+        "context_xg": "UNTRAINED_NO_VERIFIED_HISTORY",
+        "built_at_beijing": "2026-10-12T09:10:30.046057+08:00",
+        "formal_promotion": false
+      },
+      "test": {
+        "path": "WCPP/models/ml-20261012/ita.1/artifact.json",
+        "verified_sha256": "f005920710f0124a37ab75e448a96c141bb9b3024d40b444a6445bc6dea34cb5",
+        "runtime_version": "WCPP-ML-0.1",
+        "built_at_beijing": "2026-10-12T14:12:05.529743+08:00",
+        "deep_check": {
+          "lightgbm_load_passed": true,
+          "model_code_hash_verified": true,
+          "reported_xg_evidence_rows": 0,
+          "process_evidence_rows": 0,
+          "alpha": 0.5,
+          "feature_count": 38,
+          "tree_count": 70,
+          "zero_as_missing": false,
+          "deployment_fit_targets_by_fold": {
+            "fit": 119,
+            "selection": 83,
+            "test": 99
+          },
+          "deployment_fit_team_side_rows": 602,
+          "xg_columns": {
+            "own_recent_xg": {
+              "nan": 602,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_recent_xga": {
+              "nan": 602,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_xg_coverage": {
+              "nan": 0,
+              "zero": 602,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xg": {
+              "nan": 602,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xga": {
+              "nan": 602,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_xg_coverage": {
+              "nan": 0,
+              "zero": 602,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            }
+          }
+        }
+      },
+      "history": {
+        "seed_json": "WCPP/reports/jingcai-remaining-20261010-1403/ita.1-history.json",
+        "seed_json_sha256": "f86faec6d0a5cd1b146b9e012ed8b1275ca5bcf5e3ed40daf3053e6eaf3909b5",
+        "seed_rows": 370,
+        "test_only_extended_fields": [],
+        "history_rows_identical_except_reproduced_process": true,
+        "ordered_match_id_sha256": "a76ee6e2113b08d39c8a3df520cb714e632f86ede97495b532313d3e0e6e3c11",
+        "current_history_field_counts": {
+          "match_id": 370,
+          "competition": 370,
+          "cohort": 370,
+          "stage": 370,
+          "home": 370,
+          "away": 370,
+          "date": 370,
+          "home_goals": 370,
+          "away_goals": 370,
+          "score_basis": 370,
+          "neutral": 370,
+          "source_url": 370,
+          "observed_at": 370,
+          "first_known_at": 370,
+          "neutral_evidence": 370,
+          "score_evidence": 370,
+          "display_home": 370,
+          "display_away": 370
+        },
+        "test_history_field_counts": {
+          "match_id": 370,
+          "competition": 370,
+          "cohort": 370,
+          "stage": 370,
+          "home": 370,
+          "away": 370,
+          "date": 370,
+          "home_goals": 370,
+          "away_goals": 370,
+          "score_basis": 370,
+          "neutral": 370,
+          "source_url": 370,
+          "observed_at": 370,
+          "first_known_at": 370,
+          "neutral_evidence": 370,
+          "score_evidence": 370,
+          "display_home": 370,
+          "display_away": 370
+        },
+        "score_basis_counts": {
+          "regulation_90": 370
+        },
+        "observed_at_beijing": [
+          "2026-10-10T22:11:35.288058+08:00",
+          "2026-10-10T22:12:15.117938+08:00"
+        ],
+        "first_known_non_null": 0,
+        "process_replay": {
+          "matched_process_rows": 0,
+          "missing_process_rows": 370,
+          "total_rows": 370,
+          "historical_first_known_timestamps_available": false
+        },
+        "current_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        },
+        "test_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 370,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        }
+      },
+      "canonical_view": {
+        "all_window_rows": 378,
+        "history_exact_id_date_teams_score": 370
+      },
+      "retained_raw_provider_evidence": {
+        "score_source": "espn",
+        "counts": {
+          "score_event_id_date_90_minute_score": 370,
+          "score_event_canonical_teams": 370,
+          "sqlite_provider_id_path_time_and_score": 370,
+          "espn_venue_response_hash_and_observation": 370
+        },
+        "score_payload_xg_keys_and_match_counts": {},
+        "five_dollar_statistics_keys_and_match_counts": {},
+        "score_file_observed_at_beijing": [
+          "2026-10-10T08:39:49.850217+08:00",
+          "2026-10-10T08:39:49.959480+08:00"
+        ],
+        "score_files": [
+          {
+            "path": "WCPP/data/unified/raw/01538e7f7f9c82a3660148190cdc46ce77e6b81b510f985eecbafc8d7f528365.json",
+            "sha256": "01538e7f7f9c82a3660148190cdc46ce77e6b81b510f985eecbafc8d7f528365",
+            "observed_at_beijing": "2026-10-10T08:39:49.850217+08:00"
+          },
+          {
+            "path": "WCPP/data/unified/raw/bffc900185f849b29966438b4284431c6cedb2de5d800da0d7b948d49400aebf.json",
+            "sha256": "bffc900185f849b29966438b4284431c6cedb2de5d800da0d7b948d49400aebf",
+            "observed_at_beijing": "2026-10-10T08:39:49.959480+08:00"
+          }
+        ],
+        "venue_evidence_dir": "WCPP/reports/jingcai-remaining-20261010-1403/history-venue-evidence",
+        "example": {
+          "match_id": "64bd829d408b3de96c543c46a39acb1c",
+          "date": "2025-10-18",
+          "home": "espn:113",
+          "away": "espn:3997",
+          "goals": [
+            0,
+            0
+          ],
+          "neutral": false,
+          "source_key": "espn:736845",
+          "source_path": "WCPP/data/unified/raw/01538e7f7f9c82a3660148190cdc46ce77e6b81b510f985eecbafc8d7f528365.json",
+          "first_known_at": null
+        }
+      },
+      "understat_raw": {
+        "raw_completed_all_seasons": 2340,
+        "raw_completed_in_inclusive_training_date_window": 370,
+        "raw_provider_id_string_overlap": 0,
+        "strict_oriented_date_and_score_overlap": 370,
+        "diagnostic_alias_and_clock_counts_within_strict_overlap": {
+          "exact_display_names": 239,
+          "canonical_aliases_without_research_crosswalk": 370,
+          "exact_raw_clock_vs_canonical_utc": 349,
+          "canonical_kickoff_absent": 1
+        },
+        "raw_first_known_non_null": 0,
+        "strict_matched_with_zero_on_either_side": 1,
+        "strict_matched_source_observed_at_beijing": [
+          "2026-10-15T09:17:53.630277+08:00",
+          "2026-10-15T09:18:01.236915+08:00"
+        ],
+        "unmatched": [],
+        "source_receipts": [
+          {
+            "starting_year": 2020,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2020/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2020/league-data.json",
+            "sha256": "00828384f05817f514ed1bef4835c636347aed3f0e08f1d9ee0606faf72bd83a",
+            "observed_at_beijing": "2026-10-15T09:17:12.938913+08:00"
+          },
+          {
+            "starting_year": 2021,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2021/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2021/league-data.json",
+            "sha256": "51f3fde84c0a87188c96f352b78185005c9bf8ba40bc8d31a72a31c38022aa9c",
+            "observed_at_beijing": "2026-10-15T09:17:22.191575+08:00"
+          },
+          {
+            "starting_year": 2022,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2022/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2022/league-data.json",
+            "sha256": "3f46c1788dcf22deef2673bfd7d9547211ee0fdfec62b0eb3d18e922b2cbdb49",
+            "observed_at_beijing": "2026-10-15T09:17:30.387388+08:00"
+          },
+          {
+            "starting_year": 2023,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2023/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2023/league-data.json",
+            "sha256": "5c424c7a334d9bf43c15fb5f83f0eceec5cfdae8a5891b7b35a61d0b0794731f",
+            "observed_at_beijing": "2026-10-15T09:17:38.037502+08:00"
+          },
+          {
+            "starting_year": 2024,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2024/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2024/league-data.json",
+            "sha256": "56ae389329b7e5ff6b3c7954923bbdfd4b64f0e1ccc5fc091d9453792d084884",
+            "observed_at_beijing": "2026-10-15T09:17:45.987400+08:00"
+          },
+          {
+            "starting_year": 2025,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2025/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2025/league-data.json",
+            "sha256": "741bc56ed7f3e9c3a5bb7808cb1a3b2af33bff395e7c22df00aedd91740fd32a",
+            "observed_at_beijing": "2026-10-15T09:17:53.630277+08:00"
+          },
+          {
+            "starting_year": 2026,
+            "schedule_rows": 380,
+            "completed": 60,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Serie_A/2026/league-data.json",
+            "archive_member": "raw/understat/Serie_A/2026/league-data.json",
+            "sha256": "6f802707be5d97170e014afa9f0e363f8c75d4ac478e0f781338b91954c0d8bb",
+            "observed_at_beijing": "2026-10-15T09:18:01.236915+08:00"
+          }
+        ]
+      },
+      "understat_research_sqlite": {
+        "run-001": {
+          "xg_facts_all_seasons": 2327,
+          "xg_facts_in_inclusive_training_date_window": 370,
+          "exact_active_match_ids_and_labels_with_xg_facts": 370,
+          "active_ids_excluded_by_research_snapshot": {},
+          "matched_first_known_non_null": 0
+        },
+        "run-002": {
+          "xg_facts_all_seasons": 2327,
+          "xg_facts_in_inclusive_training_date_window": 370,
+          "exact_active_match_ids_and_labels_with_xg_facts": 370,
+          "active_ids_excluded_by_research_snapshot": {},
+          "matched_first_known_non_null": 0
+        }
+      },
+      "contemporary_football_data": {
+        "exact_active_history_overlap": 50,
+        "source_capture_at_beijing": [
+          "2026-10-10T08:39:49.864324+08:00",
+          "2026-10-10T08:39:49.864324+08:00"
+        ],
+        "xg_pair_with_numeric_zero_either_side": 0,
+        "files": [
+          {
+            "path": "WCPP/data/unified/raw/2a3948d226909991d95cc799a37ed9cc68ae1156b5f0a0fc658f57dae2a1d039.csv",
+            "source_url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "sha256": "2a3948d226909991d95cc799a37ed9cc68ae1156b5f0a0fc658f57dae2a1d039",
+            "observed_at_beijing": "2026-10-10T08:39:49.864324+08:00"
+          }
+        ],
+        "checks": {
+          "raw_numeric_pair_observations_in_sqlite": 100,
+          "identical_observation_id_in_pre_import_backup": 50,
+          "canonical_team_redirect_required_for_selected_observation": 22
+        },
+        "example": {
+          "match_id": "12f7d558513e218fc0c15d56ead10a1a",
+          "observation_id": "d7aa538a5bde27c9c15fe8b8f24eb2e5e684036c5976258bca98d01149e10d33",
+          "xg": [
+            1.05,
+            1.23
+          ]
+        },
+        "stored_training_date_precedes_capture": 50,
+        "captured_before_both_active_builds": 50,
+        "share_of_active_history": 0.13513513513513514
+      },
+      "source_overlap_by_active_id": {
+        "football_data_and_raw_understat_strict": 50,
+        "football_data_and_run_002": 50,
+        "football_data_or_raw_understat_strict": 370
+      },
+      "existing_inactive_v7": {
+        "path": "WCPP/models/ml-continued-20261012/ita.1/artifact.json",
+        "verified_sha256": "c79d1bbfe257e393c1ae4fd175964e2e434bc6664931fa2d8202897398d289cb",
+        "version": "WCPP-ML-0.2",
+        "history_rows": 370,
+        "xg_rows": 50,
+        "initial_fit_targets_with_at_least_one_side_finite_xg": 0,
+        "xg_tree_splits_in_final_refit": {
+          "own_recent_xg": 8,
+          "own_recent_xga": 0,
+          "own_xg_coverage": 0,
+          "opponent_recent_xg": 0,
+          "opponent_recent_xga": 0,
+          "opponent_xg_coverage": 0
+        },
+        "acceptance_vs_current": false,
+        "acceptance_vs_previous": false
+      },
+      "existing_inactive_understat_shadow": {
+        "path": "WCPP/models/systematic-20261015-xg-shadow-001/ita.1/artifact.json",
+        "verified_sha256": "216a32a470206d9daa1b0ff2e2ee95ca20a41f58385306bcf26e6ae0ad58aa88",
+        "built_at_beijing": "2026-10-15T14:24:13.417764+08:00",
+        "tree_xg_value_splits": 80,
+        "tree_xg_mask_splits": 0,
+        "out_of_fold_target_matches_with_at_least_three_prior_xg_on_each_side": 1223,
+        "artifact_xg_training_status": "TRAINED_RESEARCH_UNDERSTAT_PRIOR_ONLY"
+      },
+      "real_archived_paired_outputs_verified": [
+        "big5-prematch-20261129/models/401874769/pair.json",
+        "big5-prematch-20261129/models/401874992/pair.json",
+        "big5-prematch-20261129/models/401874994/pair.json"
+      ],
+      "prior_only_feature_preview": {
+        "archived_fixture_reference": "big5-prematch-20261129/models/401874769/pair.json",
+        "archived_cutoff_at_beijing": "2026-11-29T20:13:11.127342+08:00",
+        "original_xg_fields_in_runtime_output_verified_missing": true,
+        "separate_source_rehearsal_football_data": {
+          "eligible_prior_history_rows_at_archived_cutoff": 50,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.5300000000000002,
+              "own_recent_xga": 1.004,
+              "own_xg_coverage": 0.8333333333333334
+            },
+            "away": {
+              "own_recent_xg": 1.704,
+              "own_recent_xga": 1.064,
+              "own_xg_coverage": 1.0
+            }
+          }
+        },
+        "separate_source_rehearsal_understat_run_002": {
+          "eligible_prior_history_rows_at_archived_cutoff": 370,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 3.2754800000000004,
+              "own_recent_xga": 1.0257371666666668,
+              "own_xg_coverage": 1.0
+            },
+            "away": {
+              "own_recent_xg": 1.9829020000000004,
+              "own_recent_xga": 1.4801098,
+              "own_xg_coverage": 1.0
+            }
+          }
+        },
+        "mode": "FEATURE_ONLY_REHEARSAL_NO_PREDICTION_NO_PERFORMANCE_CLAIM"
+      }
+    },
+    "fra.1": {
+      "history_n": 287,
+      "stored_training_date_window": [
+        "2025-10-17",
+        "2026-10-09"
+      ],
+      "current": {
+        "path": "WCPP/models/weighted-20261012/fra.1/artifact.json",
+        "verified_sha256": "403b79855abfe75a6fc05dfe0e4ddaf52f2204e933daadae6335df2ba9b816b8",
+        "wrapper": "WCPP-WEIGHTED-0.1",
+        "runtime_version": "WCPP-MAIN-1.2",
+        "recipe": "baseline",
+        "context_xg": "UNTRAINED_NO_VERIFIED_HISTORY",
+        "built_at_beijing": "2026-10-12T09:10:30.883347+08:00",
+        "formal_promotion": false
+      },
+      "test": {
+        "path": "WCPP/models/ml-20261012/fra.1/artifact.json",
+        "verified_sha256": "1b6567b71fbbdb0f0e03669bf37c732b9f73ceda0bc66f30bf905d6a5298b9e9",
+        "runtime_version": "WCPP-ML-0.1",
+        "built_at_beijing": "2026-10-12T14:12:08.322027+08:00",
+        "deep_check": {
+          "lightgbm_load_passed": true,
+          "model_code_hash_verified": true,
+          "reported_xg_evidence_rows": 0,
+          "process_evidence_rows": 0,
+          "alpha": 1.0,
+          "feature_count": 38,
+          "tree_count": 70,
+          "zero_as_missing": false,
+          "deployment_fit_targets_by_fold": {
+            "fit": 81,
+            "selection": 64,
+            "test": 79
+          },
+          "deployment_fit_team_side_rows": 448,
+          "xg_columns": {
+            "own_recent_xg": {
+              "nan": 448,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_recent_xga": {
+              "nan": 448,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "own_xg_coverage": {
+              "nan": 0,
+              "zero": 448,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xg": {
+              "nan": 448,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_recent_xga": {
+              "nan": 448,
+              "zero": 0,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            },
+            "opponent_xg_coverage": {
+              "nan": 0,
+              "zero": 448,
+              "other": 0,
+              "tree_splits": 0,
+              "gain": 0.0
+            }
+          }
+        }
+      },
+      "history": {
+        "seed_json": "WCPP/reports/jingcai-remaining-20261010-1403/fra.1-history.json",
+        "seed_json_sha256": "0f8ff098b1e6ef6cb7f336870b94f51a712d692cb0a48b69d21c4a46e13baa4d",
+        "seed_rows": 287,
+        "test_only_extended_fields": [],
+        "history_rows_identical_except_reproduced_process": true,
+        "ordered_match_id_sha256": "26e3aa4f3461b2054a02529d9b0e8eb1c55db317056e0de3cf29312f86a83586",
+        "current_history_field_counts": {
+          "match_id": 287,
+          "competition": 287,
+          "cohort": 287,
+          "stage": 287,
+          "home": 287,
+          "away": 287,
+          "date": 287,
+          "home_goals": 287,
+          "away_goals": 287,
+          "score_basis": 287,
+          "neutral": 287,
+          "source_url": 287,
+          "observed_at": 287,
+          "first_known_at": 287,
+          "neutral_evidence": 287,
+          "score_evidence": 287,
+          "display_home": 287,
+          "display_away": 287
+        },
+        "test_history_field_counts": {
+          "match_id": 287,
+          "competition": 287,
+          "cohort": 287,
+          "stage": 287,
+          "home": 287,
+          "away": 287,
+          "date": 287,
+          "home_goals": 287,
+          "away_goals": 287,
+          "score_basis": 287,
+          "neutral": 287,
+          "source_url": 287,
+          "observed_at": 287,
+          "first_known_at": 287,
+          "neutral_evidence": 287,
+          "score_evidence": 287,
+          "display_home": 287,
+          "display_away": 287
+        },
+        "score_basis_counts": {
+          "regulation_90": 287
+        },
+        "observed_at_beijing": [
+          "2026-10-10T22:10:34.788886+08:00",
+          "2026-10-10T22:11:05.817861+08:00"
+        ],
+        "first_known_non_null": 0,
+        "process_replay": {
+          "matched_process_rows": 0,
+          "missing_process_rows": 287,
+          "total_rows": 287,
+          "historical_first_known_timestamps_available": false
+        },
+        "current_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        },
+        "test_xg_history_fields": {
+          "xg_evidence": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "home_xg": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          },
+          "away_xg": {
+            "absent": 287,
+            "null": 0,
+            "nan": 0,
+            "numeric_zero": 0,
+            "other_present": 0
+          }
+        }
+      },
+      "canonical_view": {
+        "all_window_rows": 293,
+        "history_exact_id_date_teams_score": 287
+      },
+      "retained_raw_provider_evidence": {
+        "score_source": "espn",
+        "counts": {
+          "score_event_id_date_90_minute_score": 287,
+          "score_event_canonical_teams": 287,
+          "sqlite_provider_id_path_time_and_score": 287,
+          "espn_venue_response_hash_and_observation": 287
+        },
+        "score_payload_xg_keys_and_match_counts": {},
+        "five_dollar_statistics_keys_and_match_counts": {},
+        "score_file_observed_at_beijing": [
+          "2026-10-09T18:41:09.269577+08:00",
+          "2026-10-10T08:39:50.927914+08:00"
+        ],
+        "score_files": [
+          {
+            "path": "WCPP/data/unified/raw/4fea1cafd11d59c1663e899a9869b7c7c6522012abbc3f134e66100d878b2d21.json",
+            "sha256": "4fea1cafd11d59c1663e899a9869b7c7c6522012abbc3f134e66100d878b2d21",
+            "observed_at_beijing": "2026-10-10T08:39:50.927914+08:00"
+          },
+          {
+            "path": "WCPP/data/unified/raw/9d4ed9e2077827bfb4c7b7e7988f90cd6dcd12f6458c68698088655870192bd8.json",
+            "sha256": "9d4ed9e2077827bfb4c7b7e7988f90cd6dcd12f6458c68698088655870192bd8",
+            "observed_at_beijing": "2026-10-10T08:39:50.596372+08:00"
+          },
+          {
+            "path": "WCPP/reports/jingcai-20261009-evening/fra.1-history.json",
+            "sha256": "ac5cbf607d626a89480b0b0c31d9b0c01ddb8388fbf24228fb7c2e3fbf4bfae4",
+            "observed_at_beijing": "2026-10-09T18:41:09.269577+08:00"
+          }
+        ],
+        "venue_evidence_dir": "WCPP/reports/jingcai-remaining-20261010-1403/history-venue-evidence",
+        "example": {
+          "match_id": "5a1ffa9557baa64d4a62d6405581aabf",
+          "date": "2025-10-17",
+          "home": "espn:160",
+          "away": "espn:180",
+          "goals": [
+            3,
+            3
+          ],
+          "neutral": false,
+          "source_key": "espn:746483",
+          "source_path": "WCPP/data/unified/raw/9d4ed9e2077827bfb4c7b7e7988f90cd6dcd12f6458c68698088655870192bd8.json",
+          "first_known_at": null
+        }
+      },
+      "understat_raw": {
+        "raw_completed_all_seasons": 2112,
+        "raw_completed_in_inclusive_training_date_window": 289,
+        "raw_provider_id_string_overlap": 0,
+        "strict_oriented_date_and_score_overlap": 278,
+        "diagnostic_alias_and_clock_counts_within_strict_overlap": {
+          "exact_display_names": 142,
+          "canonical_aliases_without_research_crosswalk": 249,
+          "exact_raw_clock_vs_canonical_utc": 261
+        },
+        "raw_first_known_non_null": 0,
+        "strict_matched_with_zero_on_either_side": 0,
+        "strict_matched_source_observed_at_beijing": [
+          "2026-10-15T09:17:51.948294+08:00",
+          "2026-10-15T09:17:59.008017+08:00"
+        ],
+        "unmatched": [
+          {
+            "match_id": "7d622e1e319e4f6111b77ea9c546c489",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-02-06",
+            "canonical_kickoff_at_beijing": "2026-02-07T03:45:00+08:00",
+            "canonical_display_teams": [
+              "Metz",
+              "Lille"
+            ],
+            "canonical_score": [
+              0,
+              0
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29723",
+                "source_date": "2026-02-08",
+                "source_time_with_timezone_undeclared": "2026-02-08 14:00:00",
+                "source_oriented_names": [
+                  "Metz",
+                  "Lille"
+                ],
+                "source_score": [
+                  0,
+                  0
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 42.25
+              }
+            ]
+          },
+          {
+            "match_id": "746d110a0d3f829f87a4bf3a2bf6b47d",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-02-07",
+            "canonical_kickoff_at_beijing": "2026-02-08T00:00:00+08:00",
+            "canonical_display_teams": [
+              "Lens",
+              "Stade Rennais"
+            ],
+            "canonical_score": [
+              3,
+              1
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29722",
+                "source_date": "2026-02-08",
+                "source_time_with_timezone_undeclared": "2026-02-08 14:00:00",
+                "source_oriented_names": [
+                  "Lens",
+                  "Rennes"
+                ],
+                "source_score": [
+                  3,
+                  1
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 22.0
+              }
+            ]
+          },
+          {
+            "match_id": "fe42ecfccce465b9e3bbb23246e6ffd9",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-02-07",
+            "canonical_kickoff_at_beijing": "2026-02-08T04:05:00+08:00",
+            "canonical_display_teams": [
+              "Nantes",
+              "Lyon"
+            ],
+            "canonical_score": [
+              0,
+              1
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29724",
+                "source_date": "2026-02-08",
+                "source_time_with_timezone_undeclared": "2026-02-08 14:00:00",
+                "source_oriented_names": [
+                  "Nantes",
+                  "Lyon"
+                ],
+                "source_score": [
+                  0,
+                  1
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 17.916667
+              }
+            ]
+          },
+          {
+            "match_id": "fee0c18e31d94fbcdd0ad2d588930fd0",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-02-07",
+            "canonical_kickoff_at_beijing": "2026-02-08T02:00:00+08:00",
+            "canonical_display_teams": [
+              "Brest",
+              "Lorient"
+            ],
+            "canonical_score": [
+              2,
+              0
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29720",
+                "source_date": "2026-02-08",
+                "source_time_with_timezone_undeclared": "2026-02-08 14:00:00",
+                "source_oriented_names": [
+                  "Brest",
+                  "Lorient"
+                ],
+                "source_score": [
+                  2,
+                  0
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 20.0
+              }
+            ]
+          },
+          {
+            "match_id": "28246a69f032e58d49d919802abf310e",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-05-02",
+            "canonical_kickoff_at_beijing": "2026-05-03T03:05:00+08:00",
+            "canonical_display_teams": [
+              "Nice",
+              "Lens"
+            ],
+            "canonical_score": [
+              1,
+              1
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29822",
+                "source_date": "2026-05-03",
+                "source_time_with_timezone_undeclared": "2026-05-03 13:00:00",
+                "source_oriented_names": [
+                  "Nice",
+                  "Lens"
+                ],
+                "source_score": [
+                  1,
+                  1
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 17.916667
+              }
+            ]
+          },
+          {
+            "match_id": "4cd0ac0e0a1497f497b85b2a63c2aa9a",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-05-02",
+            "canonical_kickoff_at_beijing": "2026-05-02T23:00:00+08:00",
+            "canonical_display_teams": [
+              "Paris Saint-Germain",
+              "Lorient"
+            ],
+            "canonical_score": [
+              2,
+              2
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29824",
+                "source_date": "2026-05-03",
+                "source_time_with_timezone_undeclared": "2026-05-03 13:00:00",
+                "source_oriented_names": [
+                  "Paris Saint Germain",
+                  "Lorient"
+                ],
+                "source_score": [
+                  2,
+                  2
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 22.0
+              }
+            ]
+          },
+          {
+            "match_id": "64500c74a21803fdf7e60e0e2071064c",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-05-02",
+            "canonical_kickoff_at_beijing": "2026-05-02T21:00:00+08:00",
+            "canonical_display_teams": [
+              "Nantes",
+              "Marseille"
+            ],
+            "canonical_score": [
+              3,
+              0
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29821",
+                "source_date": "2026-05-03",
+                "source_time_with_timezone_undeclared": "2026-05-03 13:00:00",
+                "source_oriented_names": [
+                  "Nantes",
+                  "Marseille"
+                ],
+                "source_score": [
+                  3,
+                  0
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 24.0
+              }
+            ]
+          },
+          {
+            "match_id": "7b206b257e9fa2382ebfa89f26a87404",
+            "reason": "UNIQUE_ORIENTED_SEASON_PAIR_WITH_DATE_CONFLICT",
+            "canonical_date": "2026-05-02",
+            "canonical_kickoff_at_beijing": "2026-05-03T01:00:00+08:00",
+            "canonical_display_teams": [
+              "Metz",
+              "AS Monaco"
+            ],
+            "canonical_score": [
+              1,
+              2
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "29820",
+                "source_date": "2026-05-03",
+                "source_time_with_timezone_undeclared": "2026-05-03 13:00:00",
+                "source_oriented_names": [
+                  "Metz",
+                  "Monaco"
+                ],
+                "source_score": [
+                  1,
+                  2
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:51.948294+08:00",
+                "raw_clock_minus_canonical_utc_hours": 20.0
+              }
+            ]
+          },
+          {
+            "match_id": "67d0fdc97029931b7bf6ed93bffe34d5",
+            "reason": "HOME_AWAY_CONFLICT",
+            "canonical_date": "2026-08-23",
+            "canonical_kickoff_at_beijing": "2026-08-24T02:45:00+08:00",
+            "canonical_display_teams": [
+              "Stade Rennais",
+              "Paris Saint-Germain"
+            ],
+            "canonical_score": [
+              2,
+              2
+            ],
+            "source_records": [
+              {
+                "provider_match_id": "31948",
+                "source_date": "2026-08-23",
+                "source_time_with_timezone_undeclared": "2026-08-23 18:45:00",
+                "source_oriented_names": [
+                  "Paris Saint Germain",
+                  "Rennes"
+                ],
+                "source_score": [
+                  2,
+                  2
+                ],
+                "source_observed_at_beijing": "2026-10-15T09:17:59.008017+08:00",
+                "raw_clock_minus_canonical_utc_hours": 0.0
+              }
+            ]
+          }
+        ],
+        "source_receipts": [
+          {
+            "starting_year": 2020,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2020/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2020/league-data.json",
+            "sha256": "73fcb50c98b15f29117bb0044b098a41af8c49d72f48e60dd714ef2736f05e3e",
+            "observed_at_beijing": "2026-10-15T09:17:10.421525+08:00"
+          },
+          {
+            "starting_year": 2021,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2021/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2021/league-data.json",
+            "sha256": "3bb3ded24ba5beab3f82376f7168d963a0451fce0784d146bedd90a9ee3c6621",
+            "observed_at_beijing": "2026-10-15T09:17:19.404275+08:00"
+          },
+          {
+            "starting_year": 2022,
+            "schedule_rows": 380,
+            "completed": 380,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2022/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2022/league-data.json",
+            "sha256": "0142c4fde4cef63a696f40452675940e8e900de2809681b9173dc33ef6ad08dc",
+            "observed_at_beijing": "2026-10-15T09:17:28.449096+08:00"
+          },
+          {
+            "starting_year": 2023,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2023/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2023/league-data.json",
+            "sha256": "5194c113a0f858d066bd7538b49bbdba9053a63b3cb6e7b7bc6e672ed737747f",
+            "observed_at_beijing": "2026-10-15T09:17:36.370190+08:00"
+          },
+          {
+            "starting_year": 2024,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2024/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2024/league-data.json",
+            "sha256": "a5349190f4b31fa23a9d94c39cdf6848fd2509ba520e6af97767f3168541c447",
+            "observed_at_beijing": "2026-10-15T09:17:44.095682+08:00"
+          },
+          {
+            "starting_year": 2025,
+            "schedule_rows": 306,
+            "completed": 306,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2025/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2025/league-data.json",
+            "sha256": "b21b639526e89731a7374cf878f82ca0f692264ef1184588f761e1f0aa8ed747",
+            "observed_at_beijing": "2026-10-15T09:17:51.948294+08:00"
+          },
+          {
+            "starting_year": 2026,
+            "schedule_rows": 306,
+            "completed": 54,
+            "workspace_path": "WCPP/data/staging/systematic-20261015/understat/Ligue_1/2026/league-data.json",
+            "archive_member": "raw/understat/Ligue_1/2026/league-data.json",
+            "sha256": "16033a5c95e7cd96c0e5fe6b9b63b7e6ff12248c4b666ba479ac663287a00e5d",
+            "observed_at_beijing": "2026-10-15T09:17:59.008017+08:00"
+          }
+        ]
+      },
+      "understat_research_sqlite": {
+        "run-001": {
+          "xg_facts_all_seasons": 1767,
+          "xg_facts_in_inclusive_training_date_window": 249,
+          "exact_active_match_ids_and_labels_with_xg_facts": 248,
+          "active_ids_excluded_by_research_snapshot": {
+            "REPEATED_ORIENTED_PAIR_QUARANTINED": 3
+          },
+          "matched_first_known_non_null": 0
+        },
+        "run-002": {
+          "xg_facts_all_seasons": 2087,
+          "xg_facts_in_inclusive_training_date_window": 276,
+          "exact_active_match_ids_and_labels_with_xg_facts": 275,
+          "active_ids_excluded_by_research_snapshot": {
+            "REPEATED_ORIENTED_PAIR_QUARANTINED": 3
+          },
+          "matched_first_known_non_null": 0
+        }
+      },
+      "contemporary_football_data": {
+        "exact_active_history_overlap": 45,
+        "source_capture_at_beijing": [
+          "2026-10-10T08:39:50.660091+08:00",
+          "2026-10-10T08:39:50.660091+08:00"
+        ],
+        "xg_pair_with_numeric_zero_either_side": 0,
+        "files": [
+          {
+            "path": "WCPP/data/unified/raw/bc57be01ab0acee3272362becd742646b785037802e0d6ce69a0971866a03a1a.csv",
+            "source_url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "sha256": "bc57be01ab0acee3272362becd742646b785037802e0d6ce69a0971866a03a1a",
+            "observed_at_beijing": "2026-10-10T08:39:50.660091+08:00"
+          }
+        ],
+        "checks": {
+          "raw_numeric_pair_observations_in_sqlite": 90,
+          "identical_observation_id_in_pre_import_backup": 45,
+          "canonical_team_redirect_required_for_selected_observation": 4
+        },
+        "example": {
+          "match_id": "db1890e5cc3cd2c96e0d11d0944dc3a4",
+          "observation_id": "beb464491f5428b99ed3e2f6b118e05cf1324eb6f4c5c2c25799cc055b379512",
+          "xg": [
+            1.86,
+            0.19
+          ]
+        },
+        "stored_training_date_precedes_capture": 45,
+        "captured_before_both_active_builds": 45,
+        "share_of_active_history": 0.156794425087108
+      },
+      "source_overlap_by_active_id": {
+        "football_data_and_raw_understat_strict": 44,
+        "football_data_and_run_002": 44,
+        "football_data_or_raw_understat_strict": 279
+      },
+      "existing_inactive_v7": {
+        "path": "WCPP/models/ml-continued-20261012/fra.1/artifact.json",
+        "verified_sha256": "ecda45ffd48d37840434c916938306e353e191c587fc0658f2691115ff81a112",
+        "version": "WCPP-ML-0.2",
+        "history_rows": 287,
+        "xg_rows": 45,
+        "initial_fit_targets_with_at_least_one_side_finite_xg": 0,
+        "xg_tree_splits_in_final_refit": {
+          "own_recent_xg": 0,
+          "own_recent_xga": 0,
+          "own_xg_coverage": 0,
+          "opponent_recent_xg": 0,
+          "opponent_recent_xga": 0,
+          "opponent_xg_coverage": 0
+        },
+        "acceptance_vs_current": false,
+        "acceptance_vs_previous": false
+      },
+      "existing_inactive_understat_shadow": {
+        "path": "WCPP/models/systematic-20261015-xg-shadow-001/fra.1/artifact.json",
+        "verified_sha256": "80587cce46bbaeef378ffd5ffd34dd95db9ce89384c2631df5ebd153056f2042",
+        "built_at_beijing": "2026-10-15T14:24:02.683828+08:00",
+        "tree_xg_value_splits": 170,
+        "tree_xg_mask_splits": 0,
+        "out_of_fold_target_matches_with_at_least_three_prior_xg_on_each_side": 1125,
+        "artifact_xg_training_status": "TRAINED_RESEARCH_UNDERSTAT_PRIOR_ONLY"
+      },
+      "real_archived_paired_outputs_verified": [
+        "big5-prematch-20261129/models/401876386/pair.json",
+        "big5-prematch-20261129/models/401876389/pair.json",
+        "big5-prematch-20261129/models/401876393/pair.json"
+      ],
+      "prior_only_feature_preview": {
+        "archived_fixture_reference": "big5-prematch-20261129/models/401876386/pair.json",
+        "archived_cutoff_at_beijing": "2026-11-29T20:13:28.017177+08:00",
+        "original_xg_fields_in_runtime_output_verified_missing": true,
+        "separate_source_rehearsal_football_data": {
+          "eligible_prior_history_rows_at_archived_cutoff": 45,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.174,
+              "own_recent_xga": 1.5559999999999998,
+              "own_xg_coverage": 0.8333333333333334
+            },
+            "away": {
+              "own_recent_xg": 1.67,
+              "own_recent_xga": 2.254,
+              "own_xg_coverage": 0.8333333333333334
+            }
+          }
+        },
+        "separate_source_rehearsal_understat_run_002": {
+          "eligible_prior_history_rows_at_archived_cutoff": 275,
+          "coverage_and_means": {
+            "home": {
+              "own_recent_xg": 2.07869,
+              "own_recent_xga": 1.6440138333333334,
+              "own_xg_coverage": 1.0
+            },
+            "away": {
+              "own_recent_xg": 2.339246,
+              "own_recent_xga": 2.680828,
+              "own_xg_coverage": 0.8333333333333334
+            }
+          }
+        },
+        "mode": "FEATURE_ONLY_REHEARSAL_NO_PREDICTION_NO_PERFORMANCE_CLAIM"
+      }
+    }
+  },
+  "xg_value_loading_probe": {
+    "fixture": "SYNTHETIC_FIELD_SEMANTICS_ONLY",
+    "with_provenance": [
+      0.0,
+      1.25
+    ],
+    "without_provenance": null
+  },
+  "candidate_entrypoints": {
+    "working_directory": "workspace root",
+    "v7_retrain_read_only_inputs_verified": {
+      "eng.1": {
+        "history_path": "WCPP/models/ml-continued-20261012/data-final/eng.1-history.json",
+        "history_sha256": "b2db5c9427c96c0356f2299deb1983fa67a7892a1c99584f677cb81d6fe4a79b",
+        "candidate_history_and_live_v7_model_code_match": true
+      },
+      "esp.1": {
+        "history_path": "WCPP/models/ml-continued-20261012/data-final/esp.1-history.json",
+        "history_sha256": "7609267f712e1fe5fcee3f7497cefd31c0bd0bc3085a1294c2dcf5f448649ab3",
+        "candidate_history_and_live_v7_model_code_match": true
+      },
+      "ger.1": {
+        "history_path": "WCPP/models/ml-continued-20261012/data-final/ger.1-history.json",
+        "history_sha256": "8c6cea5b277ce827ab466c3521f61300ecda40a53e87e7a6320eb1598982256c",
+        "candidate_history_and_live_v7_model_code_match": true
+      },
+      "ita.1": {
+        "history_path": "WCPP/models/ml-continued-20261012/data-final/ita.1-history.json",
+        "history_sha256": "a7a5dd80e4e50c5d863c593c66a08d99dd30e8c10464d3fe3e33331d0156d207",
+        "candidate_history_and_live_v7_model_code_match": true
+      },
+      "fra.1": {
+        "history_path": "WCPP/models/ml-continued-20261012/data-final/fra.1-history.json",
+        "history_sha256": "d3db2f94b29f4397a0edaba283196387ae7907a0b4d9cadf195828cde84a1c34",
+        "candidate_history_and_live_v7_model_code_match": true
+      }
+    },
+    "v7_historical_development_refit_argv": [
+      "football-venv/bin/python",
+      "football-xg-audit-source-20261130/runtime/v7/train.py",
+      "--registry",
+      "WCPP/models/ml-continued-20261012/active-registry-snapshot.json",
+      "--data",
+      "WCPP/models/ml-continued-20261012/data-final",
+      "--cohort",
+      "eng.1",
+      "--out",
+      "<new-research-directory>"
+    ],
+    "v7_explicit_future_research_argv": [
+      "football-venv/bin/python",
+      "football-xg-audit-source-20261130/runtime/v7/predict.py",
+      "WCPP/models/ml-continued-20261012/eng.1/artifact.json",
+      "<verified-genuine-future-fixture.json>",
+      "--out",
+      "<new-output.json>"
+    ],
+    "same_source_understat_shadow": {
+      "recipe": {
+        "name": "M3-xg-a0.5",
+        "half_life": 365,
+        "ridge": 30,
+        "group": "xg",
+        "alpha": 0.5
+      },
+      "active": false,
+      "retained_tool": "WCPP/runtime/retained-j1/source/runtime/optimization_tools/xg_shadow.py",
+      "expected_tool_sha256": "c6ebdb16f06c11f16ea5ee1f5aa85e7536857577847317171eb4786b1d6d6f59",
+      "current_tool_sha256": "f8e5117388195ce48e85d5f5cdcd7648bd4c59dfe055805a6f27b7980c00b7d6",
+      "retained_tool_sha256": "c6ebdb16f06c11f16ea5ee1f5aa85e7536857577847317171eb4786b1d6d6f59",
+      "expected_optimization_sha256": "111ee2301cb345844887865ff625eec5944fa74d06da0f359b97c95b38df9589",
+      "current_optimization_sha256": "426c9eb9d75687aef1e58d6cb3daf6284e1ab835c6c8b3ad83acce675e4a557d",
+      "retained_optimization_sha256": "111ee2301cb345844887865ff625eec5944fa74d06da0f359b97c95b38df9589",
+      "fixed_original_dataset_path": "WCPP/reports/systematic-optimization-20261015/datasets/run-002",
+      "original_dataset_path_drift": true,
+      "recovered_dataset": "recovered-audit-history-20261102/WCPP/reports/systematic-optimization-20261015/datasets/run-002",
+      "recovered_dataset_full_manifest_passed": true,
+      "default_live_tool_status": "BLOCKED_SOURCE_AND_DATASET_FINGERPRINT_MISMATCH",
+      "new_candidate_entrypoint": "football-xg-audit-source-20261130/runtime/optimization_tools/candidate.py finalize",
+      "new_candidate_inputs": "Use a separately locked run spec and the hash-verified recovered dataset at its actual path. Keep Understat in a single provider channel and retain its snapshot observation time. For a future fixture pin the newly verified artifact and use the independent predict/freeze entrypoint."
+    }
+  },
+  "interpretation": {
+    "documented_inputs": "Weighted v5 trains from the five retained, pre-audited history JSON files; Current executes its v4 baseline anchor. The retained v6 training entry reads weighted artifact history, enriches only 5Dollar shots on/off target and possession, and calls v6 train.",
+    "missing_stage": "Neither that score/venue JSON projection nor history_process.enrich copies a provider xG observation or performs an xG join. The stored report is a truthy-xg_evidence row count, and no fitted xG split exists. This is missing feature assembly, including contemporary HxG/AxG outside the selected score/venue rows.",
+    "original_reproduction": "Replaying active input assembly on the original weighted histories produces identical test rows, including zero xG-evidence matches. The active inference path only reads the registered immutable fitted history and cannot acquire training xG from the fixture or a newly acquired SQLite/CSV record.",
+    "unknown_old_command": "The training histories, summaries, providers, hashes and repeated enrichment survive. The exact bespoke October 10 history-selection SQL, original invocation arguments and upstream first publication times are unproven; the shown SQL is the audit query and source view.",
+    "feature_definition": "At each target date the six most recent strictly earlier matches of each team in that cohort are searched for complete paired xG with HTTPS provenance and query_time no later than row observed_at. Own xG/xGA are means over available pairs. Coverage is number of pairs divided by max(1, number of recent games). Missing means are NaN in memory and JSON null in archived output; numeric zero is a valid observed xG. Two team rows per target, 38 features including six xG columns.",
+    "archive_join": "Strict raw Understat linkage uses cohort, season, unambiguous registered team IDs and orientation, exact stored calendar date and the agreeing 90-minute result. Provider-native ID strings are not Canonical match IDs. Unzoned wall-clock comparisons are diagnostic. Unresolved date and orientation conflicts remain outside the strict count.",
+    "before_fit_vs_asof": "October 10 HxG/AxG was in the pre-import SQLite snapshot before October 12 model builds. All five training-date endpoints are earlier than October 10. October 15 Understat capture is later than the builds. Earlier targets all predate those captures. Earliest publication remains unknown.",
+    "candidate_input": "Use separate same-provider historical channels with match ID, home/away, 90-minute score, observation timestamp and raw hash. At a newly issued fixture only use completed prior rows captured by the cutoff. Keep missing masks. Refit a separately named candidate with a same-sample no-xG control and lock the evaluation splits; test on new frozen predictions. The preview above only checks feature input feasibility at an archived cutoff."
+  }
+}
