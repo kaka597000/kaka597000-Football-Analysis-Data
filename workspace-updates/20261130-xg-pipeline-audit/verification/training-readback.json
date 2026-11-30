@@ -1,0 +1,2238 @@
+{
+  "schema": "WCPP-XG-TRAINING-READBACK-1",
+  "retrospective_date_proxy": true,
+  "prospective_validation": false,
+  "source_files": {
+    "scripts/train_kpi_candidate.py": {
+      "sha256": "c0c1c299aab2842111731856f4ca3bc034f22a94cdebef086ceef8844e161aea",
+      "bytes": 22435
+    },
+    "scripts/train_market_score_ranker.py": {
+      "sha256": "9054d90cc1bf8e5fda4b29a4c53843b5bb2bd266bf965159bae48283e71680e2",
+      "bytes": 12286
+    },
+    "runtime/research_program/market_score_ranker.py": {
+      "sha256": "7b3482652d36e3b87f60295e19f040e87df100ca7b4ea6a8a88e1d641aef37c3",
+      "bytes": 10933
+    }
+  },
+  "archived_inputs": {
+    "source-assets.tar.gz": {
+      "sha256": "7c106ee66a816da84dbbfbf254633b55b7c25e610e7d0f31bf168d68f61d9659",
+      "bytes": 19196514
+    },
+    "candidate-and-forward.tar.gz": {
+      "sha256": "c4f48a083e9ca443788bf778a504533331f015ac4907aed8c0265b1a603e076b",
+      "bytes": 2184593
+    },
+    "round2-market-sources.tar.gz": {
+      "sha256": "4b6af80b5927a5b76f16ed0310e28b08d0b9ed2e141b15cb4f7aa32f388c6d65",
+      "bytes": 4463363
+    },
+    "models-and-replay.tar.gz": {
+      "sha256": "8a86d7537125ddd31819c9404a3482e60877046965a61b8e4d7e610fc86668ad",
+      "bytes": 7798220
+    }
+  },
+  "ordinary_xg": {
+    "use_xg": true,
+    "artifact_id": "1910ce26fd78c5bdae38e6e5b4ebf1d5795e355b3743f8763a3b320054f6fb7c",
+    "selected_recipe": "market",
+    "gate": {
+      "schema": "WCPP-XG-TRAINING-PREFLIGHT-1",
+      "use_xg": true,
+      "status": "PASSED",
+      "minimum_coverage_exclusive": 0.5,
+      "gated_partition": "fit",
+      "window_matches_per_team": 6,
+      "gate_population": "ALL_ELIGIBLE_FIT_FIXTURES",
+      "gated_fit": {
+        "eligible_matches": 8955,
+        "both_teams_prior_xg_matches": 7141,
+        "home_prior_xg_matches": 7168,
+        "away_prior_xg_matches": 7165,
+        "prior_xg_coverage": 0.7974316024567281,
+        "prior_xg_missing_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 84,
+            "fraction_of_population": 0.009380234505862646
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1730,
+            "fraction_of_population": 0.19318816303740927
+          }
+        },
+        "same_match_xg_pairs_postmatch_only": 7222
+      },
+      "coverage_definition": "Both teams have at least one complete finite nonnegative xG/xGA pair in their previous six league matches dated strictly before the target day. Each split covers every eligible fixture. The gate uses the actual fit population.",
+      "input_xg_fields": [
+        "xg_understat.home",
+        "xg_understat.away",
+        "xg.home",
+        "xg.away"
+      ],
+      "xg_measure": "EXPECTED_GOALS_INCLUDING_PENALTIES",
+      "availability_time_basis": "Explicit source data_available_at must be at or before the fixture cutoff, kickoff, or start of target date when a clock is absent. Null availability uses date-only retrospective history.",
+      "information_set": "STRICT_PRIOR_MATCH_DATE_HISTORICAL_PROXY",
+      "historical_asof_certified": false,
+      "splits": {
+        "fit": {
+          "eligible_matches": 8955,
+          "both_teams_prior_xg_matches": 7141,
+          "home_prior_xg_matches": 7168,
+          "away_prior_xg_matches": 7165,
+          "prior_xg_coverage": 0.7974316024567281,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 84,
+              "fraction_of_population": 0.009380234505862646
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1730,
+              "fraction_of_population": 0.19318816303740927
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 7222,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1502,
+              "home_prior_xg_matches": 1506,
+              "away_prior_xg_matches": 1508,
+              "prior_xg_coverage": 0.7905263157894736,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 16,
+                  "fraction_of_population": 0.008421052631578947
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 382,
+                  "fraction_of_population": 0.20105263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1520
+            },
+            "esp.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1501,
+              "home_prior_xg_matches": 1506,
+              "away_prior_xg_matches": 1508,
+              "prior_xg_coverage": 0.79,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.008947368421052631
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 382,
+                  "fraction_of_population": 0.20105263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1518
+            },
+            "fra.1": {
+              "eligible_matches": 1725,
+              "both_teams_prior_xg_matches": 1427,
+              "home_prior_xg_matches": 1434,
+              "away_prior_xg_matches": 1432,
+              "prior_xg_coverage": 0.8272463768115942,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.009855072463768115
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 281,
+                  "fraction_of_population": 0.1628985507246377
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1442
+            },
+            "ger.1": {
+              "eligible_matches": 1530,
+              "both_teams_prior_xg_matches": 1211,
+              "home_prior_xg_matches": 1215,
+              "away_prior_xg_matches": 1211,
+              "prior_xg_coverage": 0.7915032679738562,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 15,
+                  "fraction_of_population": 0.00980392156862745
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 304,
+                  "fraction_of_population": 0.19869281045751633
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1224
+            },
+            "ita.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1500,
+              "home_prior_xg_matches": 1507,
+              "away_prior_xg_matches": 1506,
+              "prior_xg_coverage": 0.7894736842105263,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 19,
+                  "fraction_of_population": 0.01
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 381,
+                  "fraction_of_population": 0.2005263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1518
+            }
+          }
+        },
+        "select": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 1747,
+          "home_prior_xg_matches": 1750,
+          "away_prior_xg_matches": 1749,
+          "prior_xg_coverage": 0.9971461187214612,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 4,
+              "fraction_of_population": 0.00228310502283105
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1,
+              "fraction_of_population": 0.0005707762557077625
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 1749,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 379,
+              "away_prior_xg_matches": 380,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 306,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 306,
+              "prior_xg_coverage": 1.0,
+              "prior_xg_missing_reasons": {},
+              "same_match_xg_pairs_postmatch_only": 306
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 304,
+              "home_prior_xg_matches": 305,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9934640522875817,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.006535947712418301
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 304
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 379
+            }
+          }
+        },
+        "known_holdout": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 1747,
+          "home_prior_xg_matches": 1751,
+          "away_prior_xg_matches": 1748,
+          "prior_xg_coverage": 0.9971461187214612,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 5,
+              "fraction_of_population": 0.0028538812785388126
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 1743,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 379,
+              "away_prior_xg_matches": 380,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 379
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 305,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9967320261437909,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 298
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 305,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9967320261437909,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 306
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            }
+          }
+        },
+        "final": {
+          "eligible_matches": 500,
+          "both_teams_prior_xg_matches": 492,
+          "home_prior_xg_matches": 495,
+          "away_prior_xg_matches": 497,
+          "prior_xg_coverage": 0.984,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 7,
+              "fraction_of_population": 0.014
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1,
+              "fraction_of_population": 0.002
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 500,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 100,
+              "both_teams_prior_xg_matches": 98,
+              "home_prior_xg_matches": 99,
+              "away_prior_xg_matches": 99,
+              "prior_xg_coverage": 0.98,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.02
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 100
+            },
+            "esp.1": {
+              "eligible_matches": 119,
+              "both_teams_prior_xg_matches": 116,
+              "home_prior_xg_matches": 117,
+              "away_prior_xg_matches": 118,
+              "prior_xg_coverage": 0.9747899159663865,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 3,
+                  "fraction_of_population": 0.025210084033613446
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 119
+            },
+            "fra.1": {
+              "eligible_matches": 90,
+              "both_teams_prior_xg_matches": 89,
+              "home_prior_xg_matches": 89,
+              "away_prior_xg_matches": 90,
+              "prior_xg_coverage": 0.9888888888888889,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.011111111111111112
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 90
+            },
+            "ger.1": {
+              "eligible_matches": 81,
+              "both_teams_prior_xg_matches": 79,
+              "home_prior_xg_matches": 80,
+              "away_prior_xg_matches": 80,
+              "prior_xg_coverage": 0.9753086419753086,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.012345679012345678
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1,
+                  "fraction_of_population": 0.012345679012345678
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 81
+            },
+            "ita.1": {
+              "eligible_matches": 110,
+              "both_teams_prior_xg_matches": 110,
+              "home_prior_xg_matches": 110,
+              "away_prior_xg_matches": 110,
+              "prior_xg_coverage": 1.0,
+              "prior_xg_missing_reasons": {},
+              "same_match_xg_pairs_postmatch_only": 110
+            }
+          }
+        }
+      },
+      "source_data_sha256": "b356cdbf5cc1aeeec7bcfbad6990d9a0686608eff376e2ea65ff002792b147d5"
+    },
+    "feature_activation": {
+      "fit": {
+        "priced_matches": 8955,
+        "form_xg_matches": 7141,
+        "form_goals_fallback_matches": 1814,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 84,
+            "fraction_of_population": 0.009380234505862646
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1730,
+            "fraction_of_population": 0.19318816303740927
+          }
+        },
+        "status": "XG_AVAILABLE"
+      },
+      "select": {
+        "priced_matches": 1752,
+        "form_xg_matches": 1747,
+        "form_goals_fallback_matches": 5,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 4,
+            "fraction_of_population": 0.00228310502283105
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1,
+            "fraction_of_population": 0.0005707762557077625
+          }
+        },
+        "status": "XG_AVAILABLE"
+      },
+      "known_holdout": {
+        "priced_matches": 1752,
+        "form_xg_matches": 1747,
+        "form_goals_fallback_matches": 5,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 5,
+            "fraction_of_population": 0.0028538812785388126
+          }
+        },
+        "status": "XG_AVAILABLE"
+      },
+      "final": {
+        "priced_matches": 500,
+        "form_xg_matches": 492,
+        "form_goals_fallback_matches": 8,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 7,
+            "fraction_of_population": 0.014
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1,
+            "fraction_of_population": 0.002
+          }
+        },
+        "status": "XG_AVAILABLE"
+      }
+    },
+    "files": {
+      "artifact.json": {
+        "sha256": "27af085e9a20a6af1db4128c475fbcb2bcafb085a0874076fe29cb967e734a0a",
+        "bytes": 396702
+      },
+      "evaluation.json": {
+        "sha256": "efef2cfe26d043130bb6857c4bb359ed869cc07ea1ce6321c0f4e8268f26f262",
+        "bytes": 26311
+      },
+      "final-predictions.jsonl": {
+        "sha256": "847b1a1ed1e2d847971046e8cd5b0f8fc61db98ec3c77c46fabaa495769f5dd2",
+        "bytes": 590373
+      },
+      "known_holdout-predictions.jsonl": {
+        "sha256": "8247d9e95d5bd96c88a454690e03ddbf57f665cd4879d9f85bdb7cb7e3d91852",
+        "bytes": 2067068
+      }
+    }
+  },
+  "ordinary_goals": {
+    "use_xg": false,
+    "artifact_id": "6143f955f14c6a807a840130fdd04d4f3a0e6d9a0a8ed2f61186da020e6a3038",
+    "selected_recipe": "market",
+    "gate": {
+      "schema": "WCPP-XG-TRAINING-PREFLIGHT-1",
+      "use_xg": false,
+      "status": "NOT_REQUIRED",
+      "minimum_coverage_exclusive": 0.5,
+      "gated_partition": "fit",
+      "window_matches_per_team": 6,
+      "gate_population": "ALL_ELIGIBLE_FIT_FIXTURES",
+      "gated_fit": {
+        "eligible_matches": 8955,
+        "both_teams_prior_xg_matches": 0,
+        "home_prior_xg_matches": 0,
+        "away_prior_xg_matches": 0,
+        "prior_xg_coverage": 0.0,
+        "prior_xg_missing_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 84,
+            "fraction_of_population": 0.009380234505862646
+          },
+          "missing_paired_prior_xg": {
+            "matches": 8871,
+            "fraction_of_population": 0.9906197654941373
+          }
+        },
+        "same_match_xg_pairs_postmatch_only": 0
+      },
+      "coverage_definition": "Both teams have at least one complete finite nonnegative xG/xGA pair in their previous six league matches dated strictly before the target day. Each split covers every eligible fixture. The gate uses the actual fit population.",
+      "input_xg_fields": [
+        "xg_understat.home",
+        "xg_understat.away",
+        "xg.home",
+        "xg.away"
+      ],
+      "xg_measure": "EXPECTED_GOALS_INCLUDING_PENALTIES",
+      "availability_time_basis": "Explicit source data_available_at must be at or before the fixture cutoff, kickoff, or start of target date when a clock is absent. Null availability uses date-only retrospective history.",
+      "information_set": "STRICT_PRIOR_MATCH_DATE_HISTORICAL_PROXY",
+      "historical_asof_certified": false,
+      "splits": {
+        "fit": {
+          "eligible_matches": 8955,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 84,
+              "fraction_of_population": 0.009380234505862646
+            },
+            "missing_paired_prior_xg": {
+              "matches": 8871,
+              "fraction_of_population": 0.9906197654941373
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 16,
+                  "fraction_of_population": 0.008421052631578947
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1884,
+                  "fraction_of_population": 0.991578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.008947368421052631
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1883,
+                  "fraction_of_population": 0.9910526315789474
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 1725,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.009855072463768115
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1708,
+                  "fraction_of_population": 0.9901449275362318
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 1530,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 15,
+                  "fraction_of_population": 0.00980392156862745
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1515,
+                  "fraction_of_population": 0.9901960784313726
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 19,
+                  "fraction_of_population": 0.01
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1881,
+                  "fraction_of_population": 0.99
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        },
+        "select": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 4,
+              "fraction_of_population": 0.00228310502283105
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1748,
+              "fraction_of_population": 0.997716894977169
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 380,
+                  "fraction_of_population": 1.0
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 306,
+                  "fraction_of_population": 1.0
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.006535947712418301
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 304,
+                  "fraction_of_population": 0.9934640522875817
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        },
+        "known_holdout": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 5,
+              "fraction_of_population": 0.0028538812785388126
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1747,
+              "fraction_of_population": 0.9971461187214612
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 305,
+                  "fraction_of_population": 0.9967320261437909
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 305,
+                  "fraction_of_population": 0.9967320261437909
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        },
+        "final": {
+          "eligible_matches": 500,
+          "both_teams_prior_xg_matches": 450,
+          "home_prior_xg_matches": 452,
+          "away_prior_xg_matches": 452,
+          "prior_xg_coverage": 0.9,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 7,
+              "fraction_of_population": 0.014
+            },
+            "missing_paired_prior_xg": {
+              "matches": 43,
+              "fraction_of_population": 0.086
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 500,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 100,
+              "both_teams_prior_xg_matches": 90,
+              "home_prior_xg_matches": 90,
+              "away_prior_xg_matches": 90,
+              "prior_xg_coverage": 0.9,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.02
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 8,
+                  "fraction_of_population": 0.08
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 100
+            },
+            "esp.1": {
+              "eligible_matches": 119,
+              "both_teams_prior_xg_matches": 107,
+              "home_prior_xg_matches": 109,
+              "away_prior_xg_matches": 109,
+              "prior_xg_coverage": 0.8991596638655462,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 3,
+                  "fraction_of_population": 0.025210084033613446
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 9,
+                  "fraction_of_population": 0.07563025210084033
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 119
+            },
+            "fra.1": {
+              "eligible_matches": 90,
+              "both_teams_prior_xg_matches": 81,
+              "home_prior_xg_matches": 81,
+              "away_prior_xg_matches": 81,
+              "prior_xg_coverage": 0.9,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.011111111111111112
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 8,
+                  "fraction_of_population": 0.08888888888888889
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 90
+            },
+            "ger.1": {
+              "eligible_matches": 81,
+              "both_teams_prior_xg_matches": 72,
+              "home_prior_xg_matches": 72,
+              "away_prior_xg_matches": 72,
+              "prior_xg_coverage": 0.8888888888888888,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.012345679012345678
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 8,
+                  "fraction_of_population": 0.09876543209876543
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 81
+            },
+            "ita.1": {
+              "eligible_matches": 110,
+              "both_teams_prior_xg_matches": 100,
+              "home_prior_xg_matches": 100,
+              "away_prior_xg_matches": 100,
+              "prior_xg_coverage": 0.9090909090909091,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 10,
+                  "fraction_of_population": 0.09090909090909091
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 110
+            }
+          }
+        }
+      },
+      "source_data_sha256": "b371dc38bbfd215ded0bef628c6caf415f947442cf9756cc43adb3a6164f2179"
+    },
+    "feature_activation": {
+      "fit": {
+        "priced_matches": 8955,
+        "form_xg_matches": 0,
+        "form_goals_fallback_matches": 0,
+        "fallback_reasons": {},
+        "status": "DISABLED"
+      },
+      "select": {
+        "priced_matches": 1752,
+        "form_xg_matches": 0,
+        "form_goals_fallback_matches": 0,
+        "fallback_reasons": {},
+        "status": "DISABLED"
+      },
+      "known_holdout": {
+        "priced_matches": 1752,
+        "form_xg_matches": 0,
+        "form_goals_fallback_matches": 0,
+        "fallback_reasons": {},
+        "status": "DISABLED"
+      },
+      "final": {
+        "priced_matches": 500,
+        "form_xg_matches": 0,
+        "form_goals_fallback_matches": 0,
+        "fallback_reasons": {},
+        "status": "DISABLED"
+      }
+    },
+    "files": {
+      "artifact.json": {
+        "sha256": "6e9837007c31e6c83f7104d100fd562726bd3bcd8c8cf5bfa7aa1faed1d286bd",
+        "bytes": 209473
+      },
+      "evaluation.json": {
+        "sha256": "3bfa188fbb2f3992f4386684acd6b04a76ccb39bf20b24d58f3cecf8d2967b32",
+        "bytes": 23322
+      },
+      "final-predictions.jsonl": {
+        "sha256": "ff51839a21fd24b254d5dd82f82d8a0b7adeae991efce9be4abf64b54c0ce78e",
+        "bytes": 352601
+      },
+      "known_holdout-predictions.jsonl": {
+        "sha256": "e3fd64b1948e016cff1a23b94a50fa9629c0d99c9d274ca9bc0b9142484cac94",
+        "bytes": 1235672
+      }
+    }
+  },
+  "modern_market_ranker": {
+    "use_xg": true,
+    "artifact_id": "7c597880a7cbff9541faf7558075c29fdb88809ed3885ba0828df6b01392c74e",
+    "selected_recipe": "market_rank_25",
+    "gate": {
+      "schema": "WCPP-XG-TRAINING-PREFLIGHT-1",
+      "use_xg": true,
+      "status": "PASSED",
+      "minimum_coverage_exclusive": 0.5,
+      "gated_partition": "fit",
+      "window_matches_per_team": 6,
+      "gate_population": "PRICED_FIT_FIXTURES",
+      "gated_fit": {
+        "eligible_matches": 8955,
+        "both_teams_prior_xg_matches": 7141,
+        "home_prior_xg_matches": 7168,
+        "away_prior_xg_matches": 7165,
+        "prior_xg_coverage": 0.7974316024567281,
+        "prior_xg_missing_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 84,
+            "fraction_of_population": 0.009380234505862646
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1730,
+            "fraction_of_population": 0.19318816303740927
+          }
+        },
+        "same_match_xg_pairs_postmatch_only": 7222
+      },
+      "coverage_definition": "Both teams have at least one complete finite nonnegative xG/xGA pair in their previous six league matches dated strictly before the target day. Each split covers every eligible fixture. The gate uses the actual fit population.",
+      "input_xg_fields": [
+        "xg_understat.home",
+        "xg_understat.away",
+        "xg.home",
+        "xg.away"
+      ],
+      "xg_measure": "EXPECTED_GOALS_INCLUDING_PENALTIES",
+      "availability_time_basis": "Explicit source data_available_at must be at or before the fixture cutoff, kickoff, or start of target date when a clock is absent. Null availability uses date-only retrospective history.",
+      "information_set": "STRICT_PRIOR_MATCH_DATE_HISTORICAL_PROXY",
+      "historical_asof_certified": false,
+      "splits": {
+        "fit": {
+          "eligible_matches": 8955,
+          "both_teams_prior_xg_matches": 7141,
+          "home_prior_xg_matches": 7168,
+          "away_prior_xg_matches": 7165,
+          "prior_xg_coverage": 0.7974316024567281,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 84,
+              "fraction_of_population": 0.009380234505862646
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1730,
+              "fraction_of_population": 0.19318816303740927
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 7222,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1502,
+              "home_prior_xg_matches": 1506,
+              "away_prior_xg_matches": 1508,
+              "prior_xg_coverage": 0.7905263157894736,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 16,
+                  "fraction_of_population": 0.008421052631578947
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 382,
+                  "fraction_of_population": 0.20105263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1520
+            },
+            "esp.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1501,
+              "home_prior_xg_matches": 1506,
+              "away_prior_xg_matches": 1508,
+              "prior_xg_coverage": 0.79,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.008947368421052631
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 382,
+                  "fraction_of_population": 0.20105263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1518
+            },
+            "fra.1": {
+              "eligible_matches": 1725,
+              "both_teams_prior_xg_matches": 1427,
+              "home_prior_xg_matches": 1434,
+              "away_prior_xg_matches": 1432,
+              "prior_xg_coverage": 0.8272463768115942,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 17,
+                  "fraction_of_population": 0.009855072463768115
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 281,
+                  "fraction_of_population": 0.1628985507246377
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1442
+            },
+            "ger.1": {
+              "eligible_matches": 1530,
+              "both_teams_prior_xg_matches": 1211,
+              "home_prior_xg_matches": 1215,
+              "away_prior_xg_matches": 1211,
+              "prior_xg_coverage": 0.7915032679738562,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 15,
+                  "fraction_of_population": 0.00980392156862745
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 304,
+                  "fraction_of_population": 0.19869281045751633
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1224
+            },
+            "ita.1": {
+              "eligible_matches": 1900,
+              "both_teams_prior_xg_matches": 1500,
+              "home_prior_xg_matches": 1507,
+              "away_prior_xg_matches": 1506,
+              "prior_xg_coverage": 0.7894736842105263,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 19,
+                  "fraction_of_population": 0.01
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 381,
+                  "fraction_of_population": 0.2005263157894737
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 1518
+            }
+          }
+        },
+        "select": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 1747,
+          "home_prior_xg_matches": 1750,
+          "away_prior_xg_matches": 1749,
+          "prior_xg_coverage": 0.9971461187214612,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 4,
+              "fraction_of_population": 0.00228310502283105
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1,
+              "fraction_of_population": 0.0005707762557077625
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 1749,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 379,
+              "away_prior_xg_matches": 380,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 306,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 306,
+              "prior_xg_coverage": 1.0,
+              "prior_xg_missing_reasons": {},
+              "same_match_xg_pairs_postmatch_only": 306
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 304,
+              "home_prior_xg_matches": 305,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9934640522875817,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.006535947712418301
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 304
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 379
+            }
+          }
+        },
+        "check_2526": {
+          "eligible_matches": 1752,
+          "both_teams_prior_xg_matches": 1747,
+          "home_prior_xg_matches": 1751,
+          "away_prior_xg_matches": 1748,
+          "prior_xg_coverage": 0.9971461187214612,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 5,
+              "fraction_of_population": 0.0028538812785388126
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 1743,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 379,
+              "away_prior_xg_matches": 380,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 379
+            },
+            "fra.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 305,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9967320261437909,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 298
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 305,
+              "home_prior_xg_matches": 306,
+              "away_prior_xg_matches": 305,
+              "prior_xg_coverage": 0.9967320261437909,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.0032679738562091504
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 306
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 379,
+              "home_prior_xg_matches": 380,
+              "away_prior_xg_matches": 379,
+              "prior_xg_coverage": 0.9973684210526316,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 380
+            }
+          }
+        },
+        "check_2627": {
+          "eligible_matches": 500,
+          "both_teams_prior_xg_matches": 492,
+          "home_prior_xg_matches": 495,
+          "away_prior_xg_matches": 497,
+          "prior_xg_coverage": 0.984,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 7,
+              "fraction_of_population": 0.014
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1,
+              "fraction_of_population": 0.002
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 500,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 100,
+              "both_teams_prior_xg_matches": 98,
+              "home_prior_xg_matches": 99,
+              "away_prior_xg_matches": 99,
+              "prior_xg_coverage": 0.98,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.02
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 100
+            },
+            "esp.1": {
+              "eligible_matches": 119,
+              "both_teams_prior_xg_matches": 116,
+              "home_prior_xg_matches": 117,
+              "away_prior_xg_matches": 118,
+              "prior_xg_coverage": 0.9747899159663865,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 3,
+                  "fraction_of_population": 0.025210084033613446
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 119
+            },
+            "fra.1": {
+              "eligible_matches": 90,
+              "both_teams_prior_xg_matches": 89,
+              "home_prior_xg_matches": 89,
+              "away_prior_xg_matches": 90,
+              "prior_xg_coverage": 0.9888888888888889,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.011111111111111112
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 90
+            },
+            "ger.1": {
+              "eligible_matches": 81,
+              "both_teams_prior_xg_matches": 79,
+              "home_prior_xg_matches": 80,
+              "away_prior_xg_matches": 80,
+              "prior_xg_coverage": 0.9753086419753086,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.012345679012345678
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 1,
+                  "fraction_of_population": 0.012345679012345678
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 81
+            },
+            "ita.1": {
+              "eligible_matches": 110,
+              "both_teams_prior_xg_matches": 110,
+              "home_prior_xg_matches": 110,
+              "away_prior_xg_matches": 110,
+              "prior_xg_coverage": 1.0,
+              "prior_xg_missing_reasons": {},
+              "same_match_xg_pairs_postmatch_only": 110
+            }
+          }
+        }
+      },
+      "source_data_sha256": "cc463e3e93e42a4e7796bc069dbdda263325f2b65c5d3a04dcf8c87fb98e6da5"
+    },
+    "feature_activation": {
+      "fit": {
+        "priced_matches": 8955,
+        "bilateral_xg_inputs": 7141,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 84,
+            "fraction_of_population": 0.009380234505862646
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1730,
+            "fraction_of_population": 0.19318816303740927
+          }
+        }
+      },
+      "select": {
+        "priced_matches": 1752,
+        "bilateral_xg_inputs": 1747,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 4,
+            "fraction_of_population": 0.00228310502283105
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1,
+            "fraction_of_population": 0.0005707762557077625
+          }
+        }
+      },
+      "check_2526": {
+        "priced_matches": 1752,
+        "bilateral_xg_inputs": 1747,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 5,
+            "fraction_of_population": 0.0028538812785388126
+          }
+        }
+      },
+      "check_2627": {
+        "priced_matches": 500,
+        "bilateral_xg_inputs": 492,
+        "fallback_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 7,
+            "fraction_of_population": 0.014
+          },
+          "missing_paired_prior_xg": {
+            "matches": 1,
+            "fraction_of_population": 0.002
+          }
+        }
+      }
+    },
+    "files": {
+      "artifact.json": {
+        "sha256": "6dac3ca6b2f1220d09220c5315f6cb549035a3a80d97e1674b485ad0e393ca8e",
+        "bytes": 5149341
+      },
+      "check_2526-paired.jsonl": {
+        "sha256": "d343de5928ee62472709d43f34159c8fad748cc1eb3a8c9c2ce4a93cb3fa3fe0",
+        "bytes": 4104750
+      },
+      "check_2627-paired.jsonl": {
+        "sha256": "7ff42520517d51949b76e4285f41872800a44c717661755f49e92d94a03b2b1c",
+        "bytes": 1172374
+      },
+      "path-model.json": {
+        "sha256": "318c4d3ec5ba979a6dd32bc2dc642200e3f2edb8fcb119b155f96a060adb29d6",
+        "bytes": 2562990
+      },
+      "summary.json": {
+        "sha256": "b8c95a36eeeadb116198c77aa2b983ea3b67d3acf7d0d2f7697b633e8e97bd9d",
+        "bytes": 32380
+      }
+    }
+  },
+  "legacy_market_ranker": {
+    "use_xg": false,
+    "artifact_id": "a92aa223a022ea975ba0966c13081c2f17a11e539103b58e009c2409e203b2c0",
+    "selected_recipe": "form_rank_50",
+    "gate": {
+      "schema": "WCPP-XG-TRAINING-PREFLIGHT-1",
+      "use_xg": false,
+      "status": "NOT_REQUIRED",
+      "minimum_coverage_exclusive": 0.5,
+      "gated_partition": "fit",
+      "window_matches_per_team": 6,
+      "gate_population": "PRICED_FIT_FIXTURES",
+      "gated_fit": {
+        "eligible_matches": 3652,
+        "both_teams_prior_xg_matches": 0,
+        "home_prior_xg_matches": 0,
+        "away_prior_xg_matches": 0,
+        "prior_xg_coverage": 0.0,
+        "prior_xg_missing_reasons": {
+          "insufficient_prior_matches": {
+            "matches": 63,
+            "fraction_of_population": 0.01725082146768894
+          },
+          "missing_paired_prior_xg": {
+            "matches": 3589,
+            "fraction_of_population": 0.982749178532311
+          }
+        },
+        "same_match_xg_pairs_postmatch_only": 0
+      },
+      "coverage_definition": "Both teams have at least one complete finite nonnegative xG/xGA pair in their previous six league matches dated strictly before the target day. Each split covers every eligible fixture. The gate uses the actual fit population.",
+      "input_xg_fields": [
+        "xg_understat.home",
+        "xg_understat.away",
+        "xg.home",
+        "xg.away"
+      ],
+      "xg_measure": "EXPECTED_GOALS_INCLUDING_PENALTIES",
+      "availability_time_basis": "Explicit source data_available_at must be at or before the fixture cutoff, kickoff, or start of target date when a clock is absent. Null availability uses date-only retrospective history.",
+      "information_set": "STRICT_PRIOR_MATCH_DATE_HISTORICAL_PROXY",
+      "historical_asof_certified": false,
+      "splits": {
+        "fit": {
+          "eligible_matches": 3652,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 63,
+              "fraction_of_population": 0.01725082146768894
+            },
+            "missing_paired_prior_xg": {
+              "matches": 3589,
+              "fraction_of_population": 0.982749178532311
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 760,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 13,
+                  "fraction_of_population": 0.017105263157894738
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 747,
+                  "fraction_of_population": 0.9828947368421053
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 760,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 13,
+                  "fraction_of_population": 0.017105263157894738
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 747,
+                  "fraction_of_population": 0.9828947368421053
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 760,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 13,
+                  "fraction_of_population": 0.017105263157894738
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 747,
+                  "fraction_of_population": 0.9828947368421053
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 612,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 11,
+                  "fraction_of_population": 0.017973856209150325
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 601,
+                  "fraction_of_population": 0.9820261437908496
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 760,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 13,
+                  "fraction_of_population": 0.017105263157894738
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 747,
+                  "fraction_of_population": 0.9828947368421053
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        },
+        "select": {
+          "eligible_matches": 1826,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 7,
+              "fraction_of_population": 0.0038335158817086527
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1819,
+              "fraction_of_population": 0.9961664841182913
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.005263157894736842
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 378,
+                  "fraction_of_population": 0.9947368421052631
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.005263157894736842
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 378,
+                  "fraction_of_population": 0.9947368421052631
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "missing_paired_prior_xg": {
+                  "matches": 306,
+                  "fraction_of_population": 1.0
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.005263157894736842
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 378,
+                  "fraction_of_population": 0.9947368421052631
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        },
+        "holdout_1819": {
+          "eligible_matches": 1826,
+          "both_teams_prior_xg_matches": 0,
+          "home_prior_xg_matches": 0,
+          "away_prior_xg_matches": 0,
+          "prior_xg_coverage": 0.0,
+          "prior_xg_missing_reasons": {
+            "insufficient_prior_matches": {
+              "matches": 9,
+              "fraction_of_population": 0.004928806133625411
+            },
+            "missing_paired_prior_xg": {
+              "matches": 1817,
+              "fraction_of_population": 0.9950711938663745
+            }
+          },
+          "same_match_xg_pairs_postmatch_only": 0,
+          "by_cohort": {
+            "eng.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 3,
+                  "fraction_of_population": 0.007894736842105263
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 377,
+                  "fraction_of_population": 0.9921052631578947
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "esp.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.005263157894736842
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 378,
+                  "fraction_of_population": 0.9947368421052631
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "fra.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ger.1": {
+              "eligible_matches": 306,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 2,
+                  "fraction_of_population": 0.006535947712418301
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 304,
+                  "fraction_of_population": 0.9934640522875817
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            },
+            "ita.1": {
+              "eligible_matches": 380,
+              "both_teams_prior_xg_matches": 0,
+              "home_prior_xg_matches": 0,
+              "away_prior_xg_matches": 0,
+              "prior_xg_coverage": 0.0,
+              "prior_xg_missing_reasons": {
+                "insufficient_prior_matches": {
+                  "matches": 1,
+                  "fraction_of_population": 0.002631578947368421
+                },
+                "missing_paired_prior_xg": {
+                  "matches": 379,
+                  "fraction_of_population": 0.9973684210526316
+                }
+              },
+              "same_match_xg_pairs_postmatch_only": 0
+            }
+          }
+        }
+      },
+      "source_data_sha256": "ebf7f80d6a985b8ba3cbb4f3052d1e08ffc78d962bb61b8a55794be3581930cf"
+    },
+    "feature_activation": {
+      "fit": {
+        "priced_matches": 3652,
+        "bilateral_xg_inputs": 0,
+        "fallback_reasons": {}
+      },
+      "select": {
+        "priced_matches": 1825,
+        "bilateral_xg_inputs": 0,
+        "fallback_reasons": {}
+      },
+      "holdout_1819": {
+        "priced_matches": 1825,
+        "bilateral_xg_inputs": 0,
+        "fallback_reasons": {}
+      }
+    },
+    "files": {
+      "artifact.json": {
+        "sha256": "317971a0f1c1d247eb91880a034f5c5520b43bc634b56c51e6b4e1c74934a47d",
+        "bytes": 5036353
+      },
+      "holdout_1819-paired.jsonl": {
+        "sha256": "079b9f9c2c43eec3ca99f2fdb6fb2fa345f6e4a239a7c1038b334e839dee2a01",
+        "bytes": 3711552
+      },
+      "summary.json": {
+        "sha256": "6d9542f3e49c70130fa01b08d42e548bebed26f952fc4d3c9b4bcdd0f8e317be",
+        "bytes": 22485
+      }
+    }
+  },
+  "xg_unavailable_fail_before_output": {
+    "receipt": {
+      "sha256": "7a080b466d1497cab59d5ec7510f02d0c58ec8cfafefe75302b9d8e490abb88b",
+      "bytes": 11047
+    },
+    "fit": {
+      "eligible_matches": 8955,
+      "both_teams_prior_xg_matches": 0,
+      "home_prior_xg_matches": 0,
+      "away_prior_xg_matches": 0,
+      "prior_xg_coverage": 0.0,
+      "prior_xg_missing_reasons": {
+        "insufficient_prior_matches": {
+          "matches": 84,
+          "fraction_of_population": 0.009380234505862646
+        },
+        "missing_paired_prior_xg": {
+          "matches": 8871,
+          "fraction_of_population": 0.9906197654941373
+        }
+      },
+      "same_match_xg_pairs_postmatch_only": 0
+    },
+    "output_exists": false
+  },
+  "incompatible_market_schema_fail_before_output": {
+    "receipt": {
+      "sha256": "17bd1f08492103a76067ab11a8683222914cd404ab008ecba0476fcc5824b4aa",
+      "bytes": 10480
+    },
+    "report": {
+      "training_input_preflight": {
+        "status": "MISSING_MARKET_PARTITIONS",
+        "priced_match_counts": {
+          "fit": 0,
+          "select": 0,
+          "known_holdout": 0,
+          "final": 0
+        },
+        "missing_partitions": [
+          "fit",
+          "select",
+          "known_holdout",
+          "final"
+        ]
+      }
+    },
+    "output_exists": false
+  },
+  "original_ranker_legacy_reproduced": {
+    "both_trees_exact": true,
+    "all_old_ledger_values_exact": true,
+    "matches": 1826
+  },
+  "ordinary_final_hit_count_delta": {
+    "blend_50_top3": -1,
+    "old_hits": 160,
+    "new_hits": 159,
+    "one_affected_fixture": "football-data:5b3b5a2251d5b98c6a5d5149",
+    "cause": "away team had no strictly prior history and the fit now applies goals fallback"
+  },
+  "active_ml_audit": {
+    "mex.1:apertura:regular": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 237,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "eng.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 360,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "esp.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 369,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "ger.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 289,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "ita.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 370,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "fra.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 287,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "ned.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 298,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "por.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 298,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "bra.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 405,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "swe.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 400,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "ksa.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 336,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "eng.2": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 540,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "nor.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 390,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "usa.1": {
+      "version": "WCPP-ML-0.1",
+      "history_matches": 426,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    },
+    "uefa.champions:NEW_FORMAT:league_phase": {
+      "version": "WCPP-ML-UCL-0.1",
+      "history_matches": 306,
+      "history_matches_with_xg_evidence": 0,
+      "xg_column_splits": {
+        "own_recent_xg": 0,
+        "own_recent_xga": 0,
+        "own_xg_coverage": 0,
+        "opponent_recent_xg": 0,
+        "opponent_recent_xga": 0,
+        "opponent_xg_coverage": 0
+      },
+      "registered_code_hash_matches": true,
+      "artifact_file_hash_matches": true
+    }
+  }
+}

@@ -1,0 +1,3035 @@
+{
+  "schema": "WCPP-POSSESSION-FUNNEL-AUDIT-1",
+  "scope": {
+    "modern_holdouts": [
+      "2025-26",
+      "2026-27"
+    ],
+    "modern_holdout_n": 2252,
+    "certified_market_n": 86,
+    "clock_range_timezone": "Asia/Shanghai for timestamp ranges. game_date preserves source date."
+  },
+  "verified_release": {
+    "source_commit": "5f685fa609f73be7b9566d113e29aafc803d15ec",
+    "protocol_sha256": "23342617d58c17037b8b575a97f83455debff4859ee0214091012ddc191d1db8",
+    "artifact_file_sha256": "ef301083c0dbab185bde0a0ac0261592b04fd6390398898484e755fdd07cc97c",
+    "canonical_history_sha256": "7acc02322c05eff6dfe0722598da2cb6a243aeb80573608ebdd899d0d507a414",
+    "sealed_forecasts_commit": "42a286e55250533da68113c033200e3a95686aa6",
+    "replayed_identical_files_sha256": {
+      "2025-26.jsonl.gz": "54425862fd743bfbb6ad9437ee68393abe1ba99cbc2e2dcbf794f39dc16c4370",
+      "2026-27.jsonl.gz": "00b81d39de37f68c8b706f09d4754b530d735c8b3c083da123989300459743f4",
+      "certified_archive.jsonl.gz": "ac4e904c2883e0ac7fac3c37dec582c63c324eca25c639b26f9c7fde840efd96",
+      "manifest.json": "69f56b0abee1db073bc5b122c061ae5e92e9c4e824d00ce1a6d4246b841d8ff4",
+      "selection.jsonl.gz": "175ae5513b5d15b56d338cc75015dcdfa2bbb60fc74c116589fed8098e8ba493",
+      "supplementary.jsonl.gz": "9d5b55812ffc9a75a4237f70d4f186ce54e78ca4c753fb873f20e4a2313f8b2b"
+    },
+    "native_output_sha256": {
+      "matches.jsonl": "975aab2373bfd00f8ba1a5d198b9f165fe1417aad9db99759cb1f3c360d00e27",
+      "shots.jsonl": "56e42faafb2ef96bf6b1d23525c946ece6ee2f10ffaff5d8b0d040722cd1f541",
+      "diagnostics.jsonl": "090efd161db08bf7441f8eb572920f1d32e3e325c8e1ff39a6dae6cdc866cf5f",
+      "rejections.jsonl": "6a9ecd738d646f4b056ff8561956f88fa12dc127638bdbc9fb39a39c711d8ab0"
+    },
+    "native_extract_rebuilt_and_compared": true
+  },
+  "pinned_statsbomb_snapshot": {
+    "provider": "statsbomb_open_data",
+    "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+    "tree_fingerprint_sha256": "2457a42e25de4e4b23c585d524160de3bb79650c17a6c5a8f723da220848cf97",
+    "catalog": {
+      "source_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+      "source_sha256": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+      "source_git_blob": "bd6defcc115c97094e12d07fea152da42e999151",
+      "source_bytes": 34887
+    },
+    "event_blobs_local": 2169,
+    "event_blob_bytes": 6678330107,
+    "historical_first_known_time_verified": false,
+    "catalog_competition_season_entries": {
+      "eng.1": {
+        "2015": 1,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "esp.1": {
+        "2015": 1,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "fra.1": {
+        "2015": 1,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "ger.1": {
+        "2015": 1,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      },
+      "ita.1": {
+        "2015": 1,
+        "2024": 0,
+        "2025": 0,
+        "2026": 0
+      }
+    },
+    "last_regular_fixture_date_by_league": {
+      "eng.1": "2016-05-17",
+      "esp.1": "2021-05-16",
+      "fra.1": "2023-06-03",
+      "ger.1": "2024-05-18",
+      "ita.1": "2016-05-15"
+    },
+    "archive_match_clocks": {
+      "game_date": {
+        "present": 2169,
+        "absent": 0,
+        "null": 0,
+        "invalid": 0,
+        "min": "1974-02-17",
+        "max": "2024-05-18"
+      },
+      "available_at": {
+        "present": 0,
+        "absent": 2169,
+        "null": 0,
+        "invalid": 0,
+        "min": null,
+        "max": null
+      },
+      "source_first_known_at": {
+        "present": 0,
+        "absent": 0,
+        "null": 2169,
+        "invalid": 0,
+        "min": null,
+        "max": null
+      }
+    },
+    "prior_registered_extraction_rechecked_beijing": "2026-11-29T22:54:10.984354+08:00"
+  },
+  "tested_modern_alternatives": {
+    "qualified_native_covered_matches": 0,
+    "understat_league_aggregate_responses": 35,
+    "understat_aggregate_fixture_rows": 12486,
+    "FotMob_five_league_detail_responses": 45,
+    "FotMob_five_league_shots_with_xg": 1295,
+    "FotMob_five_league_detail_with_native_chain_field": 0,
+    "ESPN_five_league_detail_responses": 45,
+    "ESPN_five_league_detail_with_shot_xg": 0,
+    "target_own_match_details_observation": {
+      "FotMob": {
+        "raw_verified": 45,
+        "observed_after_own_match_kickoff": 45,
+        "observation_clocks_beijing": {
+          "observed_at": {
+            "present": 45,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-21T13:27:32.917415+08:00",
+            "max": "2026-11-23T08:24:42.357742+08:00"
+          }
+        }
+      },
+      "ESPN": {
+        "raw_verified": 45,
+        "observed_after_own_match_kickoff": 45,
+        "observation_clocks_beijing": {
+          "observed_at": {
+            "present": 45,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-21T13:28:49.004840+08:00",
+            "max": "2026-11-23T08:24:42.300609+08:00"
+          }
+        }
+      }
+    },
+    "evidence_file": "proof/source-audit/modern/archived-source-schema-audit.json"
+  },
+  "registered_gates": {
+    "prior_window": 6,
+    "minimum_paired_native_matches_per_side": 6,
+    "minimum_active_sides_per_target": 1,
+    "required_numeric_values_in_each_prior_match": [
+      "home_sum_npxg",
+      "home_pos_npxg",
+      "home_penalty_xg",
+      "away_sum_npxg",
+      "away_pos_npxg",
+      "away_penalty_xg"
+    ],
+    "identity_key": [
+      "league",
+      "season_start_year",
+      "source_match_date",
+      "home_club_key",
+      "away_club_key"
+    ],
+    "match_dates_require_strictly_earlier_same_season_and_cohort": true,
+    "event_available_at_read_by_history_or_native_sample_filters": false,
+    "event_source_first_known_at_read_by_history_or_native_sample_filters": false,
+    "certified_target_cutoff_read_by_pos_history_filters": false,
+    "availability_during_2015_16_unverified": true,
+    "season_pool_before_date_filter_is_retrospective_only": true,
+    "fallback_precedence_when_no_active_side": [
+      "sharp",
+      "B0",
+      "goals in scope",
+      "unavailable out of scope"
+    ],
+    "first_reason_depends_on_newest_first_order": true,
+    "filenames": [
+      "scripts/kpi_possession_experiment.py",
+      "scripts/kpi_possession_statsbomb.py",
+      "runtime/research_program/kpi_possession_identity.py",
+      "runtime/research_program/kpi_possession_team.py",
+      "scripts/issue_kpi_possession.py"
+    ]
+  },
+  "panels": {
+    "selection": {
+      "role": "2024/25 selection-year replay, separate from holdouts",
+      "node_1_source": {
+        "catalog_matches": 0,
+        "raw_streams_read": 0,
+        "two_sided_feature_records": 0,
+        "extraction_issues_before_aggregation": {},
+        "incomplete_record_side_reasons": {},
+        "extracted_shot_primitives": 0,
+        "penalty_primitives": 0,
+        "shot_xg": {
+          "positive": 0,
+          "zero": 0,
+          "null": 0,
+          "nonfinite": 0,
+          "negative": 0,
+          "wrong_type": 0
+        },
+        "with_period_native_id_and_owner": 0,
+        "nonpenalty_shooter_owner_conflicts": 0,
+        "game_date_min_max": [
+          null,
+          null
+        ]
+      },
+      "node_2_schedule_join": {
+        "fixture_count": 1752,
+        "event_count": 0,
+        "matched": 0,
+        "matched_by_league": {},
+        "duplicate_fixture_ids": [],
+        "duplicate_event_ids": [],
+        "invalid_fixtures": [],
+        "invalid_events": [],
+        "unmatched_events": [],
+        "prior_refs_possible_for_in_scope_targets": 21024,
+        "target_own_archive_match": 0,
+        "target_own_paired_valid": 0,
+        "active_target_without_own_archive_match": 0,
+        "fallback_target_with_own_valid_record": 0,
+        "distinct_selected_prior_fixtures": 1704,
+        "distinct_selected_prior_fixtures_bound_to_events": 0
+      },
+      "completed_schedule_fixtures": 1752,
+      "target_matches": 1752,
+      "in_scope_target_matches": 1752,
+      "cohorts": {
+        "eng.1": 380,
+        "esp.1": 380,
+        "fra.1": 306,
+        "ger.1": 306,
+        "ita.1": 380
+      },
+      "node_3_time": {
+        "season_pool_refs": 128256,
+        "season_pool_refs_native": 0,
+        "season_pool_refs_paired_valid": 0,
+        "date_eligible_refs": 62376,
+        "date_eligible_refs_native": 0,
+        "date_eligible_refs_paired_valid": 0,
+        "selected_refs": 19008,
+        "selected_refs_native": 0,
+        "selected_refs_paired_valid": 0,
+        "team_side_date_checks": {
+          "later_day_candidates_excluded": 62376,
+          "same_day_candidates_excluded": 3504,
+          "selected_at_or_after_target_date": 0,
+          "selected_cohort_season_or_team_conflicts": 0
+        },
+        "target_clocks": {
+          "game_date": {
+            "present": 1752,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2024-08-15",
+            "max": "2025-05-25"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1752,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1752,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_schedule_clocks": {
+          "game_date": {
+            "present": 19008,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2024-08-15",
+            "max": "2025-05-20"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19008,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19008,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_event_record_clocks": {
+          "game_date": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "historical_cutoff_clock_checks": {}
+      },
+      "node_4_values_and_n": {
+        "numeric_field_states_by_distinct_bound_prior": {
+          "home_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          }
+        },
+        "selected_prior_ref_status": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 19008,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "prior_count_on_in_scope_team_sides": {
+          "0": 96,
+          "1": 96,
+          "2": 96,
+          "3": 96,
+          "4": 96,
+          "5": 96,
+          "6": 2928
+        },
+        "targets_with_two_six_fixture_sides": 1462,
+        "active_sides_per_target": {
+          "0": 1752,
+          "1": 0,
+          "2": 0
+        }
+      },
+      "node_5_fallback": {
+        "team_side_first_reason": {
+          "NO_PRIOR_FIXTURES": 96,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 480,
+          "MISSING_NATIVE_SHOT_RECORD": 2928,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "team_side_input_source": {
+          "goals": 3408,
+          "league_mean": 96,
+          "statsbomb_open_data": 0
+        },
+        "match_route": {
+          "sharp": 1751,
+          "B0": 1,
+          "goals": 0,
+          "native": 0,
+          "unavailable": 0
+        },
+        "B0_fallback_matches": [
+          {
+            "target": {
+              "match_id": "football-data:b28c4aa0a8c414101bc58e24",
+              "cohort": "ger.1",
+              "season_start": 2024,
+              "game_date": "2025-02-01",
+              "home": "Bayern Munich",
+              "away": "Holstein Kiel",
+              "home_key": "bayernmunich",
+              "away_key": "holsteinkiel"
+            },
+            "sharp_status": "ABSTAIN",
+            "sharp_reason": "MARKET_CONSTRAINTS_UNREPRESENTABLE",
+            "sharp_constraint_error": "material consensus probability outside 21x21 support"
+          }
+        ],
+        "unequal_arm_payloads": 0,
+        "different_primary_score_predictions": 0,
+        "nonzero_lambda_delta_matches": 0
+      }
+    },
+    "supplementary": {
+      "role": "2015/16 date-isolated positive control",
+      "node_1_source": {
+        "catalog_matches": 1551,
+        "raw_streams_read": 1551,
+        "two_sided_feature_records": 1153,
+        "extraction_issues_before_aggregation": {
+          "shooter_is_not_native_possession_team": 457
+        },
+        "incomplete_record_side_reasons": {
+          "shooter_is_not_native_possession_team": 423
+        },
+        "extracted_shot_primitives": 38728,
+        "penalty_primitives": 410,
+        "shot_xg": {
+          "positive": 38728,
+          "zero": 0,
+          "null": 0,
+          "nonfinite": 0,
+          "negative": 0,
+          "wrong_type": 0
+        },
+        "with_period_native_id_and_owner": 38728,
+        "nonpenalty_shooter_owner_conflicts": 457,
+        "game_date_min_max": [
+          "2015-08-07",
+          "2016-05-17"
+        ]
+      },
+      "node_2_schedule_join": {
+        "fixture_count": 1826,
+        "event_count": 1551,
+        "matched": 1551,
+        "matched_by_league": {
+          "eng.1": 380,
+          "esp.1": 380,
+          "fra.1": 377,
+          "ger.1": 34,
+          "ita.1": 380
+        },
+        "duplicate_fixture_ids": [],
+        "duplicate_event_ids": [],
+        "invalid_fixtures": [],
+        "invalid_events": [],
+        "unmatched_events": [],
+        "prior_refs_possible_for_in_scope_targets": 21912,
+        "target_own_archive_match": 1551,
+        "target_own_paired_valid": 1153,
+        "active_target_without_own_archive_match": 1,
+        "fallback_target_with_own_valid_record": 855,
+        "distinct_selected_prior_fixtures": 1777,
+        "distinct_selected_prior_fixtures_bound_to_events": 1510
+      },
+      "completed_schedule_fixtures": 1826,
+      "target_matches": 1826,
+      "in_scope_target_matches": 1826,
+      "cohorts": {
+        "eng.1": 380,
+        "esp.1": 380,
+        "fra.1": 380,
+        "ger.1": 306,
+        "ita.1": 380
+      },
+      "node_3_time": {
+        "season_pool_refs": 136328,
+        "season_pool_refs_native": 117604,
+        "season_pool_refs_paired_valid": 87380,
+        "date_eligible_refs": 66338,
+        "date_eligible_refs_native": 57279,
+        "date_eligible_refs_paired_valid": 42195,
+        "selected_refs": 19854,
+        "selected_refs_native": 16897,
+        "selected_refs_paired_valid": 12528,
+        "team_side_date_checks": {
+          "later_day_candidates_excluded": 66338,
+          "same_day_candidates_excluded": 3652,
+          "selected_at_or_after_target_date": 0,
+          "selected_cohort_season_or_team_conflicts": 0
+        },
+        "target_clocks": {
+          "game_date": {
+            "present": 1826,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2015-08-07",
+            "max": "2016-05-17"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 1826,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 1826,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1826,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 1826,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 1826,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-23T10:19:13.932724+08:00",
+            "max": "2026-11-23T10:19:14.623519+08:00"
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 1826,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1826,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 1826,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_schedule_clocks": {
+          "game_date": {
+            "present": 19854,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2015-08-07",
+            "max": "2016-05-11"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 19854,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 19854,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19854,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 19854,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 19854,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-23T10:19:13.932724+08:00",
+            "max": "2026-11-23T10:19:14.623519+08:00"
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 19854,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19854,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 19854,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_event_record_clocks": {
+          "game_date": {
+            "present": 1510,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2015-08-07",
+            "max": "2016-05-11"
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 1510,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1510,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "historical_cutoff_clock_checks": {}
+      },
+      "node_4_values_and_n": {
+        "numeric_field_states_by_distinct_bound_prior": {
+          "home_sum_npxg": {
+            "positive": 1298,
+            "zero": 0,
+            "null": 212,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_pos_npxg": {
+            "positive": 1298,
+            "zero": 0,
+            "null": 212,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_penalty_xg": {
+            "positive": 185,
+            "zero": 1113,
+            "null": 212,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_sum_npxg": {
+            "positive": 1311,
+            "zero": 1,
+            "null": 198,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_pos_npxg": {
+            "positive": 1311,
+            "zero": 1,
+            "null": 198,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_penalty_xg": {
+            "positive": 125,
+            "zero": 1187,
+            "null": 198,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          }
+        },
+        "selected_prior_ref_status": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 2957,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 4369,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 12528
+        },
+        "prior_count_on_in_scope_team_sides": {
+          "0": 98,
+          "1": 98,
+          "2": 98,
+          "3": 98,
+          "4": 98,
+          "5": 98,
+          "6": 3064
+        },
+        "targets_with_two_six_fixture_sides": 1532,
+        "active_sides_per_target": {
+          "0": 1417,
+          "1": 384,
+          "2": 25
+        }
+      },
+      "node_5_fallback": {
+        "team_side_first_reason": {
+          "NO_PRIOR_FIXTURES": 98,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 490,
+          "MISSING_NATIVE_SHOT_RECORD": 486,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 2144,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 434
+        },
+        "team_side_input_source": {
+          "goals": 3120,
+          "league_mean": 98,
+          "statsbomb_open_data": 434
+        },
+        "match_route": {
+          "sharp": 0,
+          "B0": 0,
+          "goals": 1417,
+          "native": 409,
+          "unavailable": 0
+        },
+        "B0_fallback_matches": [],
+        "unequal_arm_payloads": 409,
+        "different_primary_score_predictions": 7,
+        "nonzero_lambda_delta_matches": 409
+      }
+    },
+    "2025-26": {
+      "role": "2025/26 holdout, historical quote proxy",
+      "node_1_source": {
+        "catalog_matches": 0,
+        "raw_streams_read": 0,
+        "two_sided_feature_records": 0,
+        "extraction_issues_before_aggregation": {},
+        "incomplete_record_side_reasons": {},
+        "extracted_shot_primitives": 0,
+        "penalty_primitives": 0,
+        "shot_xg": {
+          "positive": 0,
+          "zero": 0,
+          "null": 0,
+          "nonfinite": 0,
+          "negative": 0,
+          "wrong_type": 0
+        },
+        "with_period_native_id_and_owner": 0,
+        "nonpenalty_shooter_owner_conflicts": 0,
+        "game_date_min_max": [
+          null,
+          null
+        ]
+      },
+      "node_2_schedule_join": {
+        "fixture_count": 1752,
+        "event_count": 0,
+        "matched": 0,
+        "matched_by_league": {},
+        "duplicate_fixture_ids": [],
+        "duplicate_event_ids": [],
+        "invalid_fixtures": [],
+        "invalid_events": [],
+        "unmatched_events": [],
+        "prior_refs_possible_for_in_scope_targets": 21024,
+        "target_own_archive_match": 0,
+        "target_own_paired_valid": 0,
+        "active_target_without_own_archive_match": 0,
+        "fallback_target_with_own_valid_record": 0,
+        "distinct_selected_prior_fixtures": 1704,
+        "distinct_selected_prior_fixtures_bound_to_events": 0
+      },
+      "completed_schedule_fixtures": 1752,
+      "target_matches": 1752,
+      "in_scope_target_matches": 1752,
+      "cohorts": {
+        "eng.1": 380,
+        "esp.1": 380,
+        "fra.1": 306,
+        "ger.1": 306,
+        "ita.1": 380
+      },
+      "node_3_time": {
+        "season_pool_refs": 128256,
+        "season_pool_refs_native": 0,
+        "season_pool_refs_paired_valid": 0,
+        "date_eligible_refs": 62376,
+        "date_eligible_refs_native": 0,
+        "date_eligible_refs_paired_valid": 0,
+        "selected_refs": 19008,
+        "selected_refs_native": 0,
+        "selected_refs_paired_valid": 0,
+        "team_side_date_checks": {
+          "later_day_candidates_excluded": 62376,
+          "same_day_candidates_excluded": 3504,
+          "selected_at_or_after_target_date": 0,
+          "selected_cohort_season_or_team_conflicts": 0
+        },
+        "target_clocks": {
+          "game_date": {
+            "present": 1752,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2025-08-15",
+            "max": "2026-05-24"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1752,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 1752,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 1752,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_schedule_clocks": {
+          "game_date": {
+            "present": 19008,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2025-08-15",
+            "max": "2026-05-19"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19008,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 19008,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 19008,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_event_record_clocks": {
+          "game_date": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "historical_cutoff_clock_checks": {}
+      },
+      "node_4_values_and_n": {
+        "numeric_field_states_by_distinct_bound_prior": {
+          "home_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          }
+        },
+        "selected_prior_ref_status": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 19008,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "prior_count_on_in_scope_team_sides": {
+          "0": 96,
+          "1": 96,
+          "2": 96,
+          "3": 96,
+          "4": 96,
+          "5": 96,
+          "6": 2928
+        },
+        "targets_with_two_six_fixture_sides": 1464,
+        "active_sides_per_target": {
+          "0": 1752,
+          "1": 0,
+          "2": 0
+        }
+      },
+      "node_5_fallback": {
+        "team_side_first_reason": {
+          "NO_PRIOR_FIXTURES": 96,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 480,
+          "MISSING_NATIVE_SHOT_RECORD": 2928,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "team_side_input_source": {
+          "goals": 3408,
+          "league_mean": 96,
+          "statsbomb_open_data": 0
+        },
+        "match_route": {
+          "sharp": 1752,
+          "B0": 0,
+          "goals": 0,
+          "native": 0,
+          "unavailable": 0
+        },
+        "B0_fallback_matches": [],
+        "unequal_arm_payloads": 0,
+        "different_primary_score_predictions": 0,
+        "nonzero_lambda_delta_matches": 0
+      }
+    },
+    "2026-27": {
+      "role": "2026/27 through 11/08 holdout, historical quote proxy",
+      "node_1_source": {
+        "catalog_matches": 0,
+        "raw_streams_read": 0,
+        "two_sided_feature_records": 0,
+        "extraction_issues_before_aggregation": {},
+        "incomplete_record_side_reasons": {},
+        "extracted_shot_primitives": 0,
+        "penalty_primitives": 0,
+        "shot_xg": {
+          "positive": 0,
+          "zero": 0,
+          "null": 0,
+          "nonfinite": 0,
+          "negative": 0,
+          "wrong_type": 0
+        },
+        "with_period_native_id_and_owner": 0,
+        "nonpenalty_shooter_owner_conflicts": 0,
+        "game_date_min_max": [
+          null,
+          null
+        ]
+      },
+      "node_2_schedule_join": {
+        "fixture_count": 500,
+        "event_count": 0,
+        "matched": 0,
+        "matched_by_league": {},
+        "duplicate_fixture_ids": [],
+        "duplicate_event_ids": [],
+        "invalid_fixtures": [],
+        "invalid_events": [],
+        "unmatched_events": [],
+        "prior_refs_possible_for_in_scope_targets": 6000,
+        "target_own_archive_match": 0,
+        "target_own_paired_valid": 0,
+        "active_target_without_own_archive_match": 0,
+        "fallback_target_with_own_valid_record": 0,
+        "distinct_selected_prior_fixtures": 452,
+        "distinct_selected_prior_fixtures_bound_to_events": 0
+      },
+      "completed_schedule_fixtures": 500,
+      "target_matches": 500,
+      "in_scope_target_matches": 500,
+      "cohorts": {
+        "eng.1": 100,
+        "esp.1": 119,
+        "fra.1": 90,
+        "ger.1": 81,
+        "ita.1": 110
+      },
+      "node_3_time": {
+        "season_pool_refs": 10512,
+        "season_pool_refs_native": 0,
+        "season_pool_refs_paired_valid": 0,
+        "date_eligible_refs": 4756,
+        "date_eligible_refs_native": 0,
+        "date_eligible_refs_paired_valid": 0,
+        "selected_refs": 3984,
+        "selected_refs_native": 0,
+        "selected_refs_paired_valid": 0,
+        "team_side_date_checks": {
+          "later_day_candidates_excluded": 4756,
+          "same_day_candidates_excluded": 1000,
+          "selected_at_or_after_target_date": 0,
+          "selected_cohort_season_or_team_conflicts": 0
+        },
+        "target_clocks": {
+          "game_date": {
+            "present": 500,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-08-15",
+            "max": "2026-11-08"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 500,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 500,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 500,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_schedule_clocks": {
+          "game_date": {
+            "present": 3984,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-08-15",
+            "max": "2026-11-02"
+          },
+          "kickoff_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 3984,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 3984,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 3984,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_event_record_clocks": {
+          "game_date": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "historical_cutoff_clock_checks": {}
+      },
+      "node_4_values_and_n": {
+        "numeric_field_states_by_distinct_bound_prior": {
+          "home_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          }
+        },
+        "selected_prior_ref_status": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 3984,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "prior_count_on_in_scope_team_sides": {
+          "0": 96,
+          "1": 96,
+          "2": 96,
+          "3": 96,
+          "4": 96,
+          "5": 96,
+          "6": 424
+        },
+        "targets_with_two_six_fixture_sides": 211,
+        "active_sides_per_target": {
+          "0": 500,
+          "1": 0,
+          "2": 0
+        }
+      },
+      "node_5_fallback": {
+        "team_side_first_reason": {
+          "NO_PRIOR_FIXTURES": 96,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 480,
+          "MISSING_NATIVE_SHOT_RECORD": 424,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "team_side_input_source": {
+          "goals": 904,
+          "league_mean": 96,
+          "statsbomb_open_data": 0
+        },
+        "match_route": {
+          "sharp": 498,
+          "B0": 2,
+          "goals": 0,
+          "native": 0,
+          "unavailable": 0
+        },
+        "B0_fallback_matches": [
+          {
+            "target": {
+              "match_id": "football-data:a5e7832e96b9ac37b6d7e69a",
+              "cohort": "esp.1",
+              "season_start": 2026,
+              "game_date": "2026-09-16",
+              "home": "Barcelona",
+              "away": "Santander",
+              "home_key": "barcelona",
+              "away_key": "santander"
+            },
+            "sharp_status": "ABSTAIN",
+            "sharp_reason": "MARKET_CONSTRAINTS_UNREPRESENTABLE",
+            "sharp_constraint_error": "material consensus probability outside 21x21 support"
+          },
+          {
+            "target": {
+              "match_id": "football-data:715b7dcb68c38b1b77896f22",
+              "cohort": "ger.1",
+              "season_start": 2026,
+              "game_date": "2026-09-18",
+              "home": "Bayern Munich",
+              "away": "Union Berlin",
+              "home_key": "bayernmunich",
+              "away_key": "unionberlin"
+            },
+            "sharp_status": "ABSTAIN",
+            "sharp_reason": "MARKET_CONSTRAINTS_UNREPRESENTABLE",
+            "sharp_constraint_error": "material consensus probability outside 21x21 support"
+          }
+        ],
+        "unequal_arm_payloads": 0,
+        "different_primary_score_predictions": 0,
+        "nonzero_lambda_delta_matches": 0
+      }
+    },
+    "certified_archive": {
+      "role": "Bookmaker-clock certified archive, POS history date-isolated",
+      "node_1_source": {
+        "catalog_matches": 0,
+        "raw_streams_read": 0,
+        "two_sided_feature_records": 0,
+        "extraction_issues_before_aggregation": {},
+        "incomplete_record_side_reasons": {},
+        "extracted_shot_primitives": 0,
+        "penalty_primitives": 0,
+        "shot_xg": {
+          "positive": 0,
+          "zero": 0,
+          "null": 0,
+          "nonfinite": 0,
+          "negative": 0,
+          "wrong_type": 0
+        },
+        "with_period_native_id_and_owner": 0,
+        "nonpenalty_shooter_owner_conflicts": 0,
+        "game_date_min_max": [
+          null,
+          null
+        ]
+      },
+      "node_2_schedule_join": {
+        "fixture_count": 573,
+        "event_count": 0,
+        "matched": 0,
+        "matched_by_league": {},
+        "duplicate_fixture_ids": [],
+        "duplicate_event_ids": [],
+        "invalid_fixtures": [],
+        "invalid_events": [],
+        "unmatched_events": [],
+        "prior_refs_possible_for_in_scope_targets": 540,
+        "target_own_archive_match": 0,
+        "target_own_paired_valid": 0,
+        "active_target_without_own_archive_match": 0,
+        "fallback_target_with_own_valid_record": 0,
+        "distinct_selected_prior_fixtures": 289,
+        "distinct_selected_prior_fixtures_bound_to_events": 0
+      },
+      "completed_schedule_fixtures": 573,
+      "target_matches": 86,
+      "in_scope_target_matches": 45,
+      "cohorts": {
+        "aus.1": 4,
+        "bra.1": 8,
+        "eng.1": 9,
+        "esp.1": 9,
+        "fra.1": 9,
+        "ger.1": 9,
+        "ita.1": 9,
+        "jpn.1": 4,
+        "kor.1": 2,
+        "ned.1": 9,
+        "nor.1": 8,
+        "swe.1": 6
+      },
+      "node_3_time": {
+        "season_pool_refs": 1071,
+        "season_pool_refs_native": 0,
+        "season_pool_refs_paired_valid": 0,
+        "date_eligible_refs": 934,
+        "date_eligible_refs_native": 0,
+        "date_eligible_refs_paired_valid": 0,
+        "selected_refs": 540,
+        "selected_refs_native": 0,
+        "selected_refs_paired_valid": 0,
+        "team_side_date_checks": {
+          "later_day_candidates_excluded": 47,
+          "same_day_candidates_excluded": 90,
+          "selected_at_or_after_target_date": 0,
+          "selected_cohort_season_or_team_conflicts": 0,
+          "selected_kickoff_shanghai_day_differs": 282,
+          "selected_kickoff_utc_day_mismatch": 0,
+          "shanghai_date_counterfactual_sides_checked": 90,
+          "shanghai_date_counterfactual_window_membership_changed": 0
+        },
+        "target_clocks": {
+          "game_date": {
+            "present": 86,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-14",
+            "max": "2026-11-22"
+          },
+          "kickoff_at": {
+            "present": 86,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-15T05:30:00+08:00",
+            "max": "2026-11-23T06:30:00+08:00"
+          },
+          "cutoff_at": {
+            "present": 86,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-15T03:02:13.094204+08:00",
+            "max": "2026-11-22T17:31:03.720129+08:00"
+          },
+          "quoted_at": {
+            "present": 86,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-15T02:46:21+08:00",
+            "max": "2026-11-22T17:15:13+08:00"
+          },
+          "observed_at": {
+            "present": 0,
+            "absent": 86,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 86,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 86,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 86,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 86,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_schedule_clocks": {
+          "game_date": {
+            "present": 540,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-09-15",
+            "max": "2026-11-08"
+          },
+          "kickoff_at": {
+            "present": 540,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-09-16T01:00:00+08:00",
+            "max": "2026-11-09T04:00:00+08:00"
+          },
+          "cutoff_at": {
+            "present": 0,
+            "absent": 540,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "quoted_at": {
+            "present": 0,
+            "absent": 540,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "observed_at": {
+            "present": 540,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": "2026-11-29T22:50:40.506934+08:00",
+            "max": "2026-11-29T22:51:33.393836+08:00"
+          },
+          "source_observed_at": {
+            "present": 0,
+            "absent": 540,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 540,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 540,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 540,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "selected_prior_event_record_clocks": {
+          "game_date": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "available_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          },
+          "source_first_known_at": {
+            "present": 0,
+            "absent": 0,
+            "null": 0,
+            "invalid": 0,
+            "min": null,
+            "max": null
+          }
+        },
+        "historical_cutoff_clock_checks": {
+          "matched_feature_first_known_by_target_cutoff": 0,
+          "selected_prior_kickoffs_before_target_cutoff": 540,
+          "selected_prior_result_observed_by_target_cutoff": 0,
+          "selected_prior_result_observed_later": 540
+        }
+      },
+      "node_4_values_and_n": {
+        "numeric_field_states_by_distinct_bound_prior": {
+          "home_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "home_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_sum_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_pos_npxg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          },
+          "away_penalty_xg": {
+            "positive": 0,
+            "zero": 0,
+            "null": 0,
+            "absent": 0,
+            "nonfinite": 0,
+            "negative": 0,
+            "wrong_type": 0
+          }
+        },
+        "selected_prior_ref_status": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 540,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "prior_count_on_in_scope_team_sides": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 90
+        },
+        "targets_with_two_six_fixture_sides": 45,
+        "active_sides_per_target": {
+          "0": 86,
+          "1": 0,
+          "2": 0
+        }
+      },
+      "node_5_fallback": {
+        "team_side_first_reason": {
+          "NO_PRIOR_FIXTURES": 0,
+          "FEWER_THAN_SIX_PRIOR_FIXTURES": 0,
+          "MISSING_NATIVE_SHOT_RECORD": 90,
+          "NON_NATIVE_SHOT_RECORD": 0,
+          "INCOMPLETE_NATIVE_SHOT_RECORD": 0,
+          "INVALID_NATIVE_SHOT_VALUES": 0,
+          "MIXED_NATIVE_SHOT_SOURCES": 0,
+          "GOAL_ONLY_SELECTION": 0,
+          "eligible": 0
+        },
+        "team_side_input_source": {
+          "goals": 90,
+          "league_mean": 0,
+          "statsbomb_open_data": 0
+        },
+        "match_route": {
+          "sharp": 86,
+          "B0": 0,
+          "goals": 0,
+          "native": 0,
+          "unavailable": 0
+        },
+        "B0_fallback_matches": [],
+        "unequal_arm_payloads": 0,
+        "different_primary_score_predictions": 0,
+        "nonzero_lambda_delta_matches": 0
+      },
+      "certified_scope_breakdown": {
+        "big_five": {
+          "target_matches": 45,
+          "cohorts": {
+            "eng.1": 9,
+            "esp.1": 9,
+            "fra.1": 9,
+            "ger.1": 9,
+            "ita.1": 9
+          },
+          "history_team_sides": 90,
+          "active_matches": 0,
+          "actual_routes": {
+            "sharp": 45
+          }
+        },
+        "outside_big_five": {
+          "target_matches": 41,
+          "cohorts": {
+            "aus.1": 4,
+            "bra.1": 8,
+            "jpn.1": 4,
+            "kor.1": 2,
+            "ned.1": 9,
+            "nor.1": 8,
+            "swe.1": 6
+          },
+          "history_team_sides": 0,
+          "active_matches": 0,
+          "actual_routes": {
+            "sharp": 41
+          }
+        }
+      }
+    }
+  },
+  "unmatched_modern_prior_examples": [
+    {
+      "target": {
+        "match_id": "espn:401878754",
+        "cohort": "eng.1",
+        "season_start": 2026,
+        "game_date": "2026-11-21",
+        "home": "Tottenham Hotspur",
+        "away": "Ipswich Town",
+        "home_key": "tottenham",
+        "away_key": "ipswich"
+      },
+      "target_cutoff_beijing": "2026-11-21T19:49:15.108824+08:00",
+      "target_own_native_record": false,
+      "prior_window_match_ids": {
+        "home": [
+          "espn:401878758",
+          "espn:401878761",
+          "espn:401878767",
+          "espn:401879257",
+          "espn:401878773",
+          "espn:401879269"
+        ],
+        "away": [
+          "espn:401878759",
+          "espn:401878763",
+          "espn:401879253",
+          "espn:401879259",
+          "espn:401879265",
+          "espn:401878778"
+        ]
+      },
+      "prior_window_native_matches": {
+        "home": 0,
+        "away": 0
+      },
+      "one_prior_fixture": {
+        "match_id": "espn:401878773",
+        "cohort": "eng.1",
+        "season_start": 2026,
+        "game_date": "2026-10-10",
+        "home": "Manchester United",
+        "away": "Tottenham Hotspur",
+        "home_key": "manunited",
+        "away_key": "tottenham"
+      },
+      "one_prior_schedule_receipt": {
+        "source": "ESPN raw schedule",
+        "home_id": "espn:360",
+        "away_id": "espn:367",
+        "kickoff_beijing": "2026-10-11T00:30:00+08:00",
+        "observed_beijing": "2026-11-29T22:50:40.506934+08:00",
+        "status": "STATUS_FULL_TIME",
+        "source_sha256": "ce1ed3c81a473d56306d9cbc7f4640b9e7084e333f21a4a3bb29aa2f455f480f",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=2026&limit=1000"
+      },
+      "same_league_and_season_pinned_statsbomb_catalog_entries": 0,
+      "verified_precutoff_understat_aggregate": {
+        "provider_match_id": "31235",
+        "archive_member": "raw/understat/EPL/2026/league-data.json",
+        "observed_beijing": "2026-10-15T09:17:03.853788+08:00",
+        "first_known_at": null,
+        "source_sha256": "3b480a58b323db06a15d78e31b4668a8557f05f46a82a4a227cda9de2fd56a4f",
+        "fixture_fields": [
+          "a",
+          "datetime",
+          "forecast",
+          "goals",
+          "h",
+          "id",
+          "isResult",
+          "xG"
+        ],
+        "source_url": "https://understat.com/getLeagueData/EPL/2026"
+      },
+      "eligible_native_game_snapshot_at_cutoff_verified": false
+    },
+    {
+      "target": {
+        "match_id": "espn:401882805",
+        "cohort": "esp.1",
+        "season_start": 2026,
+        "game_date": "2026-11-20",
+        "home": "Athletic Club",
+        "away": "Espanyol",
+        "home_key": "athbilbao",
+        "away_key": "espanol"
+      },
+      "target_cutoff_beijing": "2026-11-20T16:02:46.271258+08:00",
+      "target_own_native_record": false,
+      "prior_window_match_ids": {
+        "home": [
+          "espn:401882811",
+          "espn:401882826",
+          "espn:401882835",
+          "espn:401882870",
+          "espn:401882838",
+          "espn:401882866"
+        ],
+        "away": [
+          "espn:401882813",
+          "espn:401882817",
+          "espn:401882831",
+          "espn:401882843",
+          "espn:401882851",
+          "espn:401882862"
+        ]
+      },
+      "prior_window_native_matches": {
+        "home": 0,
+        "away": 0
+      },
+      "one_prior_fixture": {
+        "match_id": "espn:401882866",
+        "cohort": "esp.1",
+        "season_start": 2026,
+        "game_date": "2026-09-19",
+        "home": "Athletic Club",
+        "away": "Alavés",
+        "home_key": "athbilbao",
+        "away_key": "alaves"
+      },
+      "one_prior_schedule_receipt": {
+        "source": "ESPN raw schedule",
+        "home_id": "espn:93",
+        "away_id": "espn:96",
+        "kickoff_beijing": "2026-09-19T22:15:00+08:00",
+        "observed_beijing": "2026-11-29T22:51:31.706271+08:00",
+        "status": "STATUS_FULL_TIME",
+        "source_sha256": "b226cd67a235b10047e59a6a256ff5efa51b39c43ea62fac7352e9022d1fc76f",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=2026&limit=1000"
+      },
+      "same_league_and_season_pinned_statsbomb_catalog_entries": 0,
+      "verified_precutoff_understat_aggregate": {
+        "provider_match_id": "30830",
+        "archive_member": "raw/understat/La_liga/2026/league-data.json",
+        "observed_beijing": "2026-10-15T09:17:57.349380+08:00",
+        "first_known_at": null,
+        "source_sha256": "1c4a1e1ed5d2eba283d74485534b212fb5c774330a54f568367dced1263cbd9b",
+        "fixture_fields": [
+          "a",
+          "datetime",
+          "forecast",
+          "goals",
+          "h",
+          "id",
+          "isResult",
+          "xG"
+        ],
+        "source_url": "https://understat.com/getLeagueData/La%20liga/2026"
+      },
+      "eligible_native_game_snapshot_at_cutoff_verified": false
+    },
+    {
+      "target": {
+        "match_id": "espn:401876395",
+        "cohort": "fra.1",
+        "season_start": 2026,
+        "game_date": "2026-11-20",
+        "home": "Troyes",
+        "away": "Le Havre AC",
+        "home_key": "troyes",
+        "away_key": "lehavre"
+      },
+      "target_cutoff_beijing": "2026-11-20T16:02:46.217709+08:00",
+      "target_own_native_record": false,
+      "prior_window_match_ids": {
+        "home": [
+          "espn:401876407",
+          "espn:401876413",
+          "espn:401876423",
+          "espn:401876431",
+          "espn:401876440",
+          "espn:401876457"
+        ],
+        "away": [
+          "espn:401876409",
+          "espn:401876421",
+          "espn:401876426",
+          "espn:401876438",
+          "espn:401876446",
+          "espn:401876450"
+        ]
+      },
+      "prior_window_native_matches": {
+        "home": 0,
+        "away": 0
+      },
+      "one_prior_fixture": {
+        "match_id": "espn:401876440",
+        "cohort": "fra.1",
+        "season_start": 2026,
+        "game_date": "2026-10-11",
+        "home": "Troyes",
+        "away": "Marseille",
+        "home_key": "troyes",
+        "away_key": "marseille"
+      },
+      "one_prior_schedule_receipt": {
+        "source": "ESPN raw schedule",
+        "home_id": "espn:170",
+        "away_id": "espn:176",
+        "kickoff_beijing": "2026-10-12T02:45:00+08:00",
+        "observed_beijing": "2026-11-29T22:51:33.393836+08:00",
+        "status": "STATUS_FULL_TIME",
+        "source_sha256": "903716afbea3d0445f898d9aa47a582368991144b04237df9fc83c993bc0991e",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=2026&limit=1000"
+      },
+      "same_league_and_season_pinned_statsbomb_catalog_entries": 0,
+      "verified_precutoff_understat_aggregate": {
+        "provider_match_id": "31993",
+        "archive_member": "raw/understat/Ligue_1/2026/league-data.json",
+        "observed_beijing": "2026-10-15T09:17:59.008017+08:00",
+        "first_known_at": null,
+        "source_sha256": "16033a5c95e7cd96c0e5fe6b9b63b7e6ff12248c4b666ba479ac663287a00e5d",
+        "fixture_fields": [
+          "a",
+          "datetime",
+          "forecast",
+          "goals",
+          "h",
+          "id",
+          "isResult",
+          "xG"
+        ],
+        "source_url": "https://understat.com/getLeagueData/Ligue%201/2026"
+      },
+      "eligible_native_game_snapshot_at_cutoff_verified": false
+    },
+    {
+      "target": {
+        "match_id": "espn:401884736",
+        "cohort": "ger.1",
+        "season_start": 2026,
+        "game_date": "2026-11-20",
+        "home": "Bayern Munich",
+        "away": "FC Cologne",
+        "home_key": "bayernmunich",
+        "away_key": "fckoln"
+      },
+      "target_cutoff_beijing": "2026-11-20T16:02:46.163573+08:00",
+      "target_own_native_record": false,
+      "prior_window_match_ids": {
+        "home": [
+          "espn:401884740",
+          "espn:401884754",
+          "espn:401884759",
+          "espn:401884772",
+          "espn:401884777",
+          "espn:401884790"
+        ],
+        "away": [
+          "espn:401884738",
+          "espn:401884750",
+          "espn:401884756",
+          "espn:401884770",
+          "espn:401884774",
+          "espn:401884785"
+        ]
+      },
+      "prior_window_native_matches": {
+        "home": 0,
+        "away": 0
+      },
+      "one_prior_fixture": {
+        "match_id": "espn:401884777",
+        "cohort": "ger.1",
+        "season_start": 2026,
+        "game_date": "2026-10-10",
+        "home": "FC Augsburg",
+        "away": "Bayern Munich",
+        "home_key": "augsburg",
+        "away_key": "bayernmunich"
+      },
+      "one_prior_schedule_receipt": {
+        "source": "ESPN raw schedule",
+        "home_id": "espn:3841",
+        "away_id": "espn:132",
+        "kickoff_beijing": "2026-10-10T21:30:00+08:00",
+        "observed_beijing": "2026-11-29T22:51:32.825318+08:00",
+        "status": "STATUS_FULL_TIME",
+        "source_sha256": "9d8688b82bad406cc953efd65f9d1b7b1af4e158302b581c68592726d8516bf2",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=2026&limit=1000"
+      },
+      "same_league_and_season_pinned_statsbomb_catalog_entries": 0,
+      "verified_precutoff_understat_aggregate": {
+        "provider_match_id": "32282",
+        "archive_member": "raw/understat/Bundesliga/2026/league-data.json",
+        "observed_beijing": "2026-10-15T09:17:55.884301+08:00",
+        "first_known_at": null,
+        "source_sha256": "d4bf23a7d55e3962f89cd2b1efceb98f208d3fc3dd44d2b490d76f60ca91643e",
+        "fixture_fields": [
+          "a",
+          "datetime",
+          "forecast",
+          "goals",
+          "h",
+          "id",
+          "isResult",
+          "xG"
+        ],
+        "source_url": "https://understat.com/getLeagueData/Bundesliga/2026"
+      },
+      "eligible_native_game_snapshot_at_cutoff_verified": false
+    },
+    {
+      "target": {
+        "match_id": "espn:401874981",
+        "cohort": "ita.1",
+        "season_start": 2026,
+        "game_date": "2026-11-21",
+        "home": "Lazio",
+        "away": "Lecce",
+        "home_key": "lazio",
+        "away_key": "lecce"
+      },
+      "target_cutoff_beijing": "2026-11-21T19:47:54.220297+08:00",
+      "target_own_native_record": false,
+      "prior_window_match_ids": {
+        "home": [
+          "espn:401874810",
+          "espn:401874983",
+          "espn:401874980",
+          "espn:401874955",
+          "espn:401874765",
+          "espn:401874951"
+        ],
+        "away": [
+          "espn:401874811",
+          "espn:401874968",
+          "espn:401874976",
+          "espn:401874772",
+          "espn:401874771",
+          "espn:401874776"
+        ]
+      },
+      "prior_window_native_matches": {
+        "home": 0,
+        "away": 0
+      },
+      "one_prior_fixture": {
+        "match_id": "espn:401874951",
+        "cohort": "ita.1",
+        "season_start": 2026,
+        "game_date": "2026-10-11",
+        "home": "Lazio",
+        "away": "Monza",
+        "home_key": "lazio",
+        "away_key": "monza"
+      },
+      "one_prior_schedule_receipt": {
+        "source": "ESPN raw schedule",
+        "home_id": "espn:112",
+        "away_id": "espn:4007",
+        "kickoff_beijing": "2026-10-11T21:00:00+08:00",
+        "observed_beijing": "2026-11-29T22:51:32.317375+08:00",
+        "status": "STATUS_FULL_TIME",
+        "source_sha256": "5c8548ac6d13ae39ee84ca493f8bb81e77bc2fb1b0a9b76a458e244af7db99d8",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=2026&limit=1000"
+      },
+      "same_league_and_season_pinned_statsbomb_catalog_entries": 0,
+      "verified_precutoff_understat_aggregate": {
+        "provider_match_id": "31615",
+        "archive_member": "raw/understat/Serie_A/2026/league-data.json",
+        "observed_beijing": "2026-10-15T09:18:01.236915+08:00",
+        "first_known_at": null,
+        "source_sha256": "6f802707be5d97170e014afa9f0e363f8c75d4ac478e0f781338b91954c0d8bb",
+        "fixture_fields": [
+          "a",
+          "datetime",
+          "forecast",
+          "goals",
+          "h",
+          "id",
+          "isResult",
+          "xG"
+        ],
+        "source_url": "https://understat.com/getLeagueData/Serie%20A/2026"
+      },
+      "eligible_native_game_snapshot_at_cutoff_verified": false
+    }
+  ],
+  "positive_control_2015_16": {
+    "target": {
+      "match_id": "football-data:0198527c9dd658402c1a3009",
+      "cohort": "eng.1",
+      "season_start": 2015,
+      "game_date": "2016-04-03",
+      "home": "Leicester",
+      "away": "Southampton",
+      "home_key": "leicester",
+      "away_key": "southampton"
+    },
+    "route": "native",
+    "target_own_native_record": true,
+    "active_sides": [
+      "home",
+      "away"
+    ],
+    "home_and_away_prior_window_match_ids": {
+      "home": [
+        "football-data:35047fd0ce3c5e6640792482",
+        "football-data:96002aac08ee5a1e6405e603",
+        "football-data:4e46622e648e6194e9971dca",
+        "football-data:2a62c0bd1d2f045ecee9d4dc",
+        "football-data:d407985fc8349110245ede47",
+        "football-data:9e32e06a80a1b0a5ec1d27b0"
+      ],
+      "away": [
+        "football-data:647fe9604cb5120d69ea460c",
+        "football-data:2590d01eb3045b2e380fc4c3",
+        "football-data:4ff24c9e3385921ff7ad8252",
+        "football-data:896c635a29a5a873398f57c1",
+        "football-data:e3248ad50cdfb1ac92caaa5f",
+        "football-data:a01f16807083fd7a462de987"
+      ]
+    },
+    "home_and_away_history": {
+      "home": {
+        "source": "statsbomb_open_data",
+        "fallback_reason": null
+      },
+      "away": {
+        "source": "statsbomb_open_data",
+        "fallback_reason": null
+      }
+    },
+    "arm_forecasts": {
+      "sum": {
+        "mu_home": 1.4130096454775092,
+        "mu_away": 1.0040524100279222,
+        "primary": "1-1"
+      },
+      "pos": {
+        "mu_home": 1.376776661438474,
+        "mu_away": 0.9951269019908345,
+        "primary": "1-0"
+      }
+    },
+    "lambda_delta": {
+      "away": -0.008925508037087693,
+      "home": -0.03623298403903519
+    },
+    "active_target_without_own_record": {
+      "target": {
+        "match_id": "football-data:a246d502242da0f8aecfad90",
+        "cohort": "fra.1",
+        "season_start": 2015,
+        "game_date": "2016-01-31",
+        "home": "St Etienne",
+        "away": "Paris SG",
+        "home_key": "stetienne",
+        "away_key": "parissg"
+      },
+      "active_sides": 1
+    },
+    "raw_readback_of_six_fixtures_per_active_side": {
+      "home": [
+        {
+          "match": {
+            "match_id": "football-data:35047fd0ce3c5e6640792482",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-19",
+            "home": "crystalpalace",
+            "away": "leicester",
+            "home_key": "crystalpalace",
+            "away_key": "leicester"
+          },
+          "statsbomb_match_id": "3754181",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754181.json",
+          "statsbomb_sha256": "83a7c617ea007bf14aa7c6497f7145b730182f352e5a872341422444616aba7d",
+          "event_rows": 3090,
+          "shot_primitives": 21,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 2,
+            "team_id": 31,
+            "possession_id": 159,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.6114667513,
+            "home_pos_npxg": 0.6109022942978382,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 1.321306959,
+            "away_pos_npxg": 1.321306959,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:96002aac08ee5a1e6405e603",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-14",
+            "home": "leicester",
+            "away": "newcastle",
+            "home_key": "leicester",
+            "away_key": "newcastle"
+          },
+          "statsbomb_match_id": "3754002",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754002.json",
+          "statsbomb_sha256": "4cad0d0dbce51ef76c083b69f71388f12ed034010b8c2f12779d77e4f81c8df9",
+          "event_rows": 3599,
+          "shot_primitives": 23,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 37,
+            "possession_id": 13,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.930954673,
+            "home_pos_npxg": 0.930954673,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.873260962,
+            "away_pos_npxg": 0.870536304623542,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:4e46622e648e6194e9971dca",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-05",
+            "home": "watford",
+            "away": "leicester",
+            "home_key": "watford",
+            "away_key": "leicester"
+          },
+          "statsbomb_match_id": "3754289",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754289.json",
+          "statsbomb_sha256": "d03ce5659c8810da6d58d2e0491ac2a43a8a32fb053f8d6cc50c4234cca9ba67",
+          "event_rows": 3287,
+          "shot_primitives": 25,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 23,
+            "possession_id": 58,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.958143349,
+            "home_pos_npxg": 0.9513355349536385,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 1.537357255,
+            "away_pos_npxg": 1.537357255,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:2a62c0bd1d2f045ecee9d4dc",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-01",
+            "home": "leicester",
+            "away": "westbrom",
+            "home_key": "leicester",
+            "away_key": "westbrom"
+          },
+          "statsbomb_match_id": "3754231",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754231.json",
+          "statsbomb_sha256": "1a05f5a5fdb6d5787e120c52d0abfe4ae786502026a5fcbb656f72ddce2a1f55",
+          "event_rows": 3172,
+          "shot_primitives": 34,
+          "multi_shot_possession_groups": 5,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 22,
+            "possession_id": 53,
+            "shots": 3
+          },
+          "derived_fields": {
+            "home_sum_npxg": 2.18297195,
+            "home_pos_npxg": 2.158794823408445,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 1.147642564,
+            "away_pos_npxg": 1.0708155261254975,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:d407985fc8349110245ede47",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-02-27",
+            "home": "leicester",
+            "away": "norwich",
+            "home_key": "leicester",
+            "away_key": "norwich"
+          },
+          "statsbomb_match_id": "3754049",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754049.json",
+          "statsbomb_sha256": "aabea605ca5dd80fb28d8dd0a5c8ae4b72c39b0195dca82f463ecaca458c9325",
+          "event_rows": 3264,
+          "shot_primitives": 23,
+          "multi_shot_possession_groups": 2,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 22,
+            "possession_id": 47,
+            "shots": 3
+          },
+          "derived_fields": {
+            "home_sum_npxg": 1.998585904,
+            "home_pos_npxg": 1.6068049062086542,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.6380323042,
+            "away_pos_npxg": 0.6380323042,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:9e32e06a80a1b0a5ec1d27b0",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-02-14",
+            "home": "arsenal",
+            "away": "leicester",
+            "home_key": "arsenal",
+            "away_key": "leicester"
+          },
+          "statsbomb_match_id": "3754261",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754261.json",
+          "statsbomb_sha256": "12de76a7f1974012de5efb1d87d2dbc9ff8992a43e4c02921df331057e85d14b",
+          "event_rows": 3787,
+          "shot_primitives": 32,
+          "multi_shot_possession_groups": 3,
+          "example_native_group": {
+            "period": 2,
+            "team_id": 1,
+            "possession_id": 90,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 2.746086265,
+            "home_pos_npxg": 2.713659426008163,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.317448506,
+            "away_pos_npxg": 0.317448506,
+            "away_penalty_xg": 0.7835
+          }
+        }
+      ],
+      "away": [
+        {
+          "match": {
+            "match_id": "football-data:647fe9604cb5120d69ea460c",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-20",
+            "home": "southampton",
+            "away": "liverpool",
+            "home_key": "southampton",
+            "away_key": "liverpool"
+          },
+          "statsbomb_match_id": "3754064",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754064.json",
+          "statsbomb_sha256": "8963e052fbc8c6e22f2bf49d1d7d9211cfc79ae40ab7db0a971a846dcacca034",
+          "event_rows": 3841,
+          "shot_primitives": 34,
+          "multi_shot_possession_groups": 3,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 24,
+            "possession_id": 39,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 1.150193144,
+            "home_pos_npxg": 1.1489115473441858,
+            "home_penalty_xg": 0.7835,
+            "away_sum_npxg": 1.508621445,
+            "away_pos_npxg": 1.4917286998338948,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:2590d01eb3045b2e380fc4c3",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-12",
+            "home": "stoke",
+            "away": "southampton",
+            "home_key": "stoke",
+            "away_key": "southampton"
+          },
+          "statsbomb_match_id": "3754196",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754196.json",
+          "statsbomb_sha256": "42ebe2210ef9efa8a35016aaf7f0407dec3aaccd3b74729bd70cd2ffdfcd7fb6",
+          "event_rows": 3468,
+          "shot_primitives": 25,
+          "multi_shot_possession_groups": 2,
+          "example_native_group": {
+            "period": 2,
+            "team_id": 30,
+            "possession_id": 140,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.942236101,
+            "home_pos_npxg": 0.934193125710661,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.574863601,
+            "away_pos_npxg": 0.574863601,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:4ff24c9e3385921ff7ad8252",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-05",
+            "home": "southampton",
+            "away": "sunderland",
+            "home_key": "southampton",
+            "away_key": "sunderland"
+          },
+          "statsbomb_match_id": "3754164",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754164.json",
+          "statsbomb_sha256": "9c186ebf71b57ad54d3f94f54f26dcffc10f6f4a31da0fda778d33c1fa64176e",
+          "event_rows": 3117,
+          "shot_primitives": 27,
+          "multi_shot_possession_groups": 2,
+          "example_native_group": {
+            "period": 2,
+            "team_id": 25,
+            "possession_id": 129,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 1.580121315,
+            "home_pos_npxg": 1.5666634744859174,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.787620134,
+            "away_pos_npxg": 0.787620134,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:896c635a29a5a873398f57c1",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-03-01",
+            "home": "bournemouth",
+            "away": "southampton",
+            "home_key": "bournemouth",
+            "away_key": "southampton"
+          },
+          "statsbomb_match_id": "3754334",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754334.json",
+          "statsbomb_sha256": "78a16caa8aaaf31e47f79075f335603b3af4ae01fdf1868d84ea41cf2bd7b373",
+          "event_rows": 3161,
+          "shot_primitives": 16,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 28,
+            "possession_id": 62,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.7096059495,
+            "home_pos_npxg": 0.708074309900466,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 0.5324099383,
+            "away_pos_npxg": 0.5324099383,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:e3248ad50cdfb1ac92caaa5f",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-02-27",
+            "home": "southampton",
+            "away": "chelsea",
+            "home_key": "southampton",
+            "away_key": "chelsea"
+          },
+          "statsbomb_match_id": "3754012",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754012.json",
+          "statsbomb_sha256": "5273364e0092c5d0b9a3223313c923c99725d696ee9ec76e582998ae5091cd97",
+          "event_rows": 3604,
+          "shot_primitives": 25,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 2,
+            "team_id": 25,
+            "possession_id": 115,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 1.067482739,
+            "home_pos_npxg": 1.0658440578182475,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 1.410115366,
+            "away_pos_npxg": 1.410115366,
+            "away_penalty_xg": 0.0
+          }
+        },
+        {
+          "match": {
+            "match_id": "football-data:a01f16807083fd7a462de987",
+            "cohort": "eng.1",
+            "season_start": 2015,
+            "game_date": "2016-02-13",
+            "home": "swansea",
+            "away": "southampton",
+            "home_key": "swansea",
+            "away_key": "southampton"
+          },
+          "statsbomb_match_id": "3754139",
+          "statsbomb_url": "https://raw.githubusercontent.com/statsbomb/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/events/3754139.json",
+          "statsbomb_sha256": "0b16b0b6cc5b237ae5c92452cdc8816ba5d9c3ed6b89046c1bafd0c0847967c8",
+          "event_rows": 3332,
+          "shot_primitives": 28,
+          "multi_shot_possession_groups": 1,
+          "example_native_group": {
+            "period": 1,
+            "team_id": 25,
+            "possession_id": 89,
+            "shots": 2
+          },
+          "derived_fields": {
+            "home_sum_npxg": 0.593992511,
+            "home_pos_npxg": 0.593992511,
+            "home_penalty_xg": 0.0,
+            "away_sum_npxg": 1.1569965295,
+            "away_pos_npxg": 1.1562743564064242,
+            "away_penalty_xg": 0.0
+          }
+        }
+      ]
+    },
+    "observed_zero_and_value_guard": {
+      "fixture": {
+        "match_id": "football-data:28ce11b334ee8eae9be4aad6",
+        "cohort": "esp.1",
+        "season_start": 2015,
+        "game_date": "2015-11-29",
+        "home": "Sevilla",
+        "away": "Valencia",
+        "home_key": "sevilla",
+        "away_key": "valencia"
+      },
+      "statsbomb_match_id": "3825677",
+      "raw_sha256": "5d18894c1161a0f344e431aa0f25d8ee005e6cae2d4323e2cf8b8dd032903e9e",
+      "away_nonpenalty_shots": 0,
+      "away_sum_npxg": 0.0,
+      "away_pos_npxg": 0.0,
+      "paired_usable": true,
+      "single_fixture_value_guard_probe": {
+        "real_zero": "eligible",
+        "injected_null": "INCOMPLETE_NATIVE_SHOT_RECORD",
+        "injected_nan": "INVALID_NATIVE_SHOT_VALUES",
+        "injected_infinity": "INVALID_NATIVE_SHOT_VALUES"
+      }
+    },
+    "availability_field_diagnostic": {
+      "only_this_probe_copies_the_real_input_with_future_clock_values": true,
+      "future_value_beijing": "2099-01-01T08:00:00+08:00",
+      "still_admitted_by_registered_window_and_shot_filters": 6,
+      "native_samples_unchanged": true
+    }
+  },
+  "forward_frozen_readback": {
+    "first_issue_count": 4,
+    "original_prediction_payloads_reproduced": 4,
+    "plan_sha256": "f97b259c952e5da9f47ea772454bb81edb63ecea63200bae8b8264395174d5d1",
+    "records": {
+      "espn:401875019": {
+        "record_file": "freeze/a60b5606f345c018de664a274434a5e30c7db6c33a967d135a1b995a5e507c39/000001.json",
+        "record_bytes_sha256": "db57bb5792f516ed70747d99940317ef0ef7dcdfcb5562db71e710e7815616c0",
+        "record_sha256": "3603a1259865815f333bf7fa74e867f73051cc459e70553fafb39711e14cb5f7",
+        "freeze_id": "a60b5606f345c018-v000001",
+        "recorded_at_beijing": "2026-11-29T23:06:56.754551+08:00",
+        "route": "goals",
+        "active_sides": 0,
+        "side_prior_count": {
+          "home": 6,
+          "away": 6
+        }
+      },
+      "espn:401875095": {
+        "record_file": "freeze/0a6e9f1fbf52999dcaff158c9984780f8dc95cf225208c03787f39ba8fc5524f/000001.json",
+        "record_bytes_sha256": "ff149e646f996ca93c165f5a181b75c8f0fde1c565d7ca4764d4cf73db3179ab",
+        "record_sha256": "89f3b5ce23c870d9de152b84192e5be3a9cff6fdfa37842795bdc5f28a330389",
+        "freeze_id": "0a6e9f1fbf52999d-v000001",
+        "recorded_at_beijing": "2026-11-29T23:06:56.751196+08:00",
+        "route": "goals",
+        "active_sides": 0,
+        "side_prior_count": {
+          "home": 6,
+          "away": 6
+        }
+      },
+      "espn:401879221": {
+        "record_file": "freeze/946c66a3b921a2ebc46a719bf89862a0fcfe3dd62d270c58123e723350e90360/000001.json",
+        "record_bytes_sha256": "c7d5d948619b49a910bb7c0d2307be85af588f8467ef6ba808dee1c8d813d95e",
+        "record_sha256": "33182b02ea5c07eab7bd70a9432d9b2a1d2aceaf3fe1623d4cb05eacc1e4d534",
+        "freeze_id": "946c66a3b921a2eb-v000001",
+        "recorded_at_beijing": "2026-11-29T23:06:56.769535+08:00",
+        "route": "sharp",
+        "active_sides": 0,
+        "side_prior_count": {
+          "home": 6,
+          "away": 6
+        }
+      },
+      "espn:401882792": {
+        "record_file": "freeze/97fde253945a77d597dc6deb9a4c28d4bef5829063d4dccdff1f95aac196da97/000001.json",
+        "record_bytes_sha256": "9d034b33b24d19ec6a672e718f3999199c17fc3f702f393bb3ec7c197b903104",
+        "record_sha256": "9f5ce413141d3fad5d154f7db2d77165454098d4387bd2a052e7829f5416033f",
+        "freeze_id": "97fde253945a77d5-v000001",
+        "recorded_at_beijing": "2026-11-29T23:06:56.757344+08:00",
+        "route": "goals",
+        "active_sides": 0,
+        "side_prior_count": {
+          "home": 6,
+          "away": 6
+        }
+      }
+    }
+  }
+}
