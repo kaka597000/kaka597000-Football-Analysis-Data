@@ -1,0 +1,2006 @@
+{
+  "checked_at_beijing": "2026-11-30T14:01:45.422+08:00",
+  "selection_lock_sha256": "731f2d5a2000c414a99c2af15489fa657eae16f79b99a0ba5eb121e978f7bf11",
+  "method": {
+    "match_keys": [
+      "same league",
+      "ordered home and away ESPN club IDs",
+      "same ESPN fixture ID",
+      "match-date difference no greater than one day"
+    ],
+    "football_data_id": "first 24 hexadecimal characters of SHA-256 over cohort|date|home_name|away_name",
+    "alias_basis": "season-specific, existing identity crosswalk from exact ESPN names or two prior distinct dates with an anchored opponent",
+    "source_fields": [
+      "league",
+      "match dates",
+      "kickoff clocks",
+      "event IDs",
+      "ordered team names and IDs"
+    ]
+  },
+  "inputs": {
+    "certified": {
+      "path": "/workspace/football-xg-audit-data-20261130/workspace-updates/20261129-five-league-kpi/certified-inputs.jsonl.gz",
+      "sha256": "e1c25d6d421c6bbdc6be7dd0a3ebbe98a3b46cc349a058e69febfd2f8addb1a3"
+    },
+    "verified_source_receipts": {
+      "path": "/workspace/phase1-evidence-20261130/refresh_20261129/source-receipts.json",
+      "sha256": "329fe34d5bd63f9991d752f5b5a586d49598ae5c6fe5ba55b777e5fb6b7cfb35"
+    },
+    "football_data_sources": [
+      {
+        "division": "E0",
+        "path": "/workspace/phase1-evidence-20261130/refresh_20261129/fd_E0.csv",
+        "final_url": "https://football-data.co.uk/mmz4281/2627/E0.csv",
+        "sha256": "21d2b96792bd0bc8a324123ae68eaf60b981c5a016c538d086e8d8a5cbedd95a",
+        "download_completed_beijing": "2026-11-30T13:54:25.404000+08:00"
+      },
+      {
+        "division": "SP1",
+        "path": "/workspace/phase1-evidence-20261130/refresh_20261129/fd_SP1.csv",
+        "final_url": "https://football-data.co.uk/mmz4281/2627/SP1.csv",
+        "sha256": "40e33e66b8a2d1564050d644704296040a679e2907483181d41a3c072c00e942",
+        "download_completed_beijing": "2026-11-30T13:54:26.016000+08:00"
+      },
+      {
+        "division": "D1",
+        "path": "/workspace/phase1-evidence-20261130/refresh_20261129/fd_D1.csv",
+        "final_url": "https://football-data.co.uk/mmz4281/2627/D1.csv",
+        "sha256": "aae45cd9821fc60b95ddad05c96fb27da024101661d232b4f103aff480ef69a0",
+        "download_completed_beijing": "2026-11-30T13:54:26.619000+08:00"
+      },
+      {
+        "division": "I1",
+        "path": "/workspace/phase1-evidence-20261130/refresh_20261129/fd_I1.csv",
+        "final_url": "https://football-data.co.uk/mmz4281/2627/I1.csv",
+        "sha256": "e9e3989f88836484bb76067f2e6a4467698952e567c2fd6f1ecb3c9fb4234fca",
+        "download_completed_beijing": "2026-11-30T13:54:27.162000+08:00"
+      },
+      {
+        "division": "F1",
+        "path": "/workspace/phase1-evidence-20261130/refresh_20261129/fd_F1.csv",
+        "final_url": "https://football-data.co.uk/mmz4281/2627/F1.csv",
+        "sha256": "42337dff4909c58212558bf19e6efc0bd5369d883c2c96521058ca7e173b8c4b",
+        "download_completed_beijing": "2026-11-30T13:54:27.630000+08:00"
+      }
+    ],
+    "previous_identity_receipt": {
+      "path": "/workspace/phase1-evidence-20261130/refresh_20261129/identity-verification.json",
+      "sha256": "abec9398edc9bd1258fa3183db1902b90a92b3b3919d9bf46859dd61ebdb97a4"
+    },
+    "crosswalk": {
+      "path": "/workspace/kpi-possession-research-20261129/prospective/team-alias-crosswalk-2627.json",
+      "sha256": "256e2ca1b367cea58e9f45020775d1f9db89bf056eca90541c630b1a6e082e8c"
+    },
+    "canonical_espn_schedule": {
+      "path": "/workspace/kpi-possession-research-20261129/prospective/canonical-schedule-2627.jsonl",
+      "sha256": "2d8f4699196174df44fcc429b0fa741f5eec8ae7ba2d8bdfa62e24affee9ba3b"
+    },
+    "espn_archive_receipts": {
+      "eng.1": {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=2026&limit=1000",
+        "path": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-eng.1-year-2026.json",
+        "receipt": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-eng.1-year-2026.receipt.json",
+        "sha256": "ce1ed3c81a473d56306d9cbc7f4640b9e7084e333f21a4a3bb29aa2f455f480f",
+        "captured_at_beijing": "2026-11-29T22:50:40.506934+08:00"
+      },
+      "esp.1": {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=2026&limit=1000",
+        "path": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-esp.1-year-2026.json",
+        "receipt": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-esp.1-year-2026.receipt.json",
+        "sha256": "b226cd67a235b10047e59a6a256ff5efa51b39c43ea62fac7352e9022d1fc76f",
+        "captured_at_beijing": "2026-11-29T22:51:31.706271+08:00"
+      },
+      "ger.1": {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard?dates=2026&limit=1000",
+        "path": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-ger.1-year-2026.json",
+        "receipt": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-ger.1-year-2026.receipt.json",
+        "sha256": "9d8688b82bad406cc953efd65f9d1b7b1af4e158302b581c68592726d8516bf2",
+        "captured_at_beijing": "2026-11-29T22:51:32.825318+08:00"
+      },
+      "ita.1": {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=2026&limit=1000",
+        "path": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-ita.1-year-2026.json",
+        "receipt": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-ita.1-year-2026.receipt.json",
+        "sha256": "5c8548ac6d13ae39ee84ca493f8bb81e77bc2fb1b0a9b76a458e244af7db99d8",
+        "captured_at_beijing": "2026-11-29T22:51:32.317375+08:00"
+      },
+      "fra.1": {
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=2026&limit=1000",
+        "path": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-fra.1-year-2026.json",
+        "receipt": "/workspace/kpi-possession-research-20261129/prospective/raw/espn-history-fra.1-year-2026.receipt.json",
+        "sha256": "903716afbea3d0445f898d9aa47a582368991144b04237df9fc83c993bc0991e",
+        "captured_at_beijing": "2026-11-29T22:51:33.393836+08:00"
+      }
+    }
+  },
+  "counts": {
+    "incremental": 48,
+    "certified": 86,
+    "certified_big_five_verified": 45,
+    "certified_big_five_verified_by_league": {
+      "eng.1": 9,
+      "esp.1": 9,
+      "fra.1": 9,
+      "ger.1": 9,
+      "ita.1": 9
+    },
+    "common_fixtures_verified": 45,
+    "overlap_by_league": {
+      "eng.1": 9,
+      "esp.1": 9,
+      "fra.1": 9,
+      "ger.1": 9,
+      "ita.1": 9
+    },
+    "new_distinct_fixtures_given_certified": 3,
+    "certified_only_fixtures": 41,
+    "combined_distinct_fixtures": 89,
+    "unresolved": 0
+  },
+  "matched": [
+    {
+      "fd_match_id": "football-data:cd3e407a649381bf360acc26",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-20",
+      "football_data_teams_in_home_away_order": [
+        "Ath Bilbao",
+        "Espanol"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882805",
+      "espn_match_date": "2026-11-20",
+      "espn_kickoff_at_beijing": "2026-11-21T04:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:93",
+        "espn:88"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Athletic Club",
+        "Espanyol"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401882805",
+      "certified_market_provider_match_id": "dcee36f9b8a9989972b6d4ddde76c4c7",
+      "certified_match_date": "2026-11-20",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Athletic Club",
+        "Espanyol"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:100739b427e7c682d501bea8",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-20",
+      "football_data_teams_in_home_away_order": [
+        "Troyes",
+        "Le Havre"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876395",
+      "espn_match_date": "2026-11-20",
+      "espn_kickoff_at_beijing": "2026-11-21T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:170",
+        "espn:3236"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Troyes",
+        "Le Havre AC"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401876395",
+      "certified_market_provider_match_id": "5dcc9d2b0da87770a4f49e924275be39",
+      "certified_match_date": "2026-11-20",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Troyes",
+        "Le Havre AC"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:5799a6a635f130d8531e5964",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-20",
+      "football_data_teams_in_home_away_order": [
+        "Bayern Munich",
+        "FC Koln"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884736",
+      "espn_match_date": "2026-11-20",
+      "espn_kickoff_at_beijing": "2026-11-21T03:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:132",
+        "espn:122"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Bayern Munich",
+        "FC Cologne"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401884736",
+      "certified_market_provider_match_id": "cae480fb1195f0032554a268cb80eb44",
+      "certified_match_date": "2026-11-20",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Bayern Munich",
+        "FC Cologne"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:106a6c2e2e3ece8069bc8521",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Aston Villa",
+        "Sunderland"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401878756",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:362",
+        "espn:366"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Aston Villa",
+        "Sunderland"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401878756",
+      "certified_market_provider_match_id": "b8d6ab6ecc8bb356c6335d3f417d0ecf",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Aston Villa",
+        "Sunderland"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:29e1a583a7aebd6d8ac77850",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Coventry",
+        "Crystal Palace"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879235",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:388",
+        "espn:384"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Coventry City",
+        "Crystal Palace"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879235",
+      "certified_market_provider_match_id": "9f38413bdad666e2d2dfcc574dd12e66",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Coventry City",
+        "Crystal Palace"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:498a05987626817928f96976",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Bournemouth",
+        "Nott'm Forest"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879238",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:349",
+        "espn:393"
+      ],
+      "espn_teams_in_home_away_order": [
+        "AFC Bournemouth",
+        "Nottingham Forest"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879238",
+      "certified_market_provider_match_id": "cf68da11fa604c13fc9ef3219fad0314",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "AFC Bournemouth",
+        "Nottingham Forest"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:665ef48c37112135c86a8287",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Man City",
+        "Fulham"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879233",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T20:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:382",
+        "espn:370"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Manchester City",
+        "Fulham"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879233",
+      "certified_market_provider_match_id": "6ef39b0fd8839f6e93a3de32523e9807",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Manchester City",
+        "Fulham"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:bec8640559cebb6fa260de0f",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Newcastle",
+        "Arsenal"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879232",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T01:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:361",
+        "espn:359"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Newcastle United",
+        "Arsenal"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879232",
+      "certified_market_provider_match_id": "71bf9fe98c3e3be39cd1d059f8d71ae8",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Newcastle United",
+        "Arsenal"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:d55a9b00df9359e36f494085",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Tottenham",
+        "Ipswich"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401878754",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:367",
+        "espn:373"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Tottenham Hotspur",
+        "Ipswich Town"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401878754",
+      "certified_market_provider_match_id": "e67ee3a6f93bb90b8aefcf3dd204477c",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Tottenham Hotspur",
+        "Ipswich Town"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:ee5e508b7d30312ba50a16d1",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Chelsea",
+        "Leeds"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879236",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:363",
+        "espn:357"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Chelsea",
+        "Leeds United"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879236",
+      "certified_market_provider_match_id": "ac6cf70520a83c0949b4003bde53c709",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Chelsea",
+        "Leeds United"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:1f3120d641df8c5ed7f9883c",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Real Madrid",
+        "Celta"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882798",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T04:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:86",
+        "espn:85"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Real Madrid",
+        "Celta Vigo"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401882798",
+      "certified_market_provider_match_id": "90af957b2f622a5cf805e60b151c54b9",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Real Madrid",
+        "Celta Vigo"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:440cee7e7184e1e7f08e4ed4",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Alaves",
+        "La Coruna"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882806",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T21:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:96",
+        "espn:90"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Alavés",
+        "Deportivo"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401882806",
+      "certified_market_provider_match_id": "9881e56a732493272e688663b26cd37f",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Deportivo Alavés",
+        "Deportivo A Coruña"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:e7980aabfc43191ad61d0c08",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Vallecano",
+        "Valencia"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882799",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T23:15:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:101",
+        "espn:94"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Rayo Vallecano",
+        "Valencia"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401882799",
+      "certified_market_provider_match_id": "ebe638278f4d70eaf211ad5be9795fa0",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Rayo Vallecano",
+        "Valencia"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:ef99c9e551bd3aa29dd1f878",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Sevilla",
+        "Betis"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882797",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T01:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:243",
+        "espn:244"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Sevilla",
+        "Real Betis"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401882797",
+      "certified_market_provider_match_id": "1bb4951d418dcb641c608e085b87a1c3",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Sevilla",
+        "Real Betis"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:096f21deca73e2102256f516",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Strasbourg",
+        "Brest"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876396",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:180",
+        "espn:6997"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Strasbourg",
+        "Brest"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876396",
+      "certified_market_provider_match_id": "4d6dd3defbbe20fa24b719f9fcdbf280",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Strasbourg",
+        "Brest"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:0d5246c645c0c1793790d7b2",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Lille",
+        "Lyon"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876402",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:166",
+        "espn:167"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Lille",
+        "Lyon"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876402",
+      "certified_market_provider_match_id": "d2113ca19873218496f8b2fe6c7e7c41",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Lille",
+        "Lyon"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:1f500dd1f7aafd61af6d515a",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Nice",
+        "Paris SG"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876398",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T00:15:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:2502",
+        "espn:160"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Nice",
+        "Paris Saint-Germain"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401876398",
+      "certified_market_provider_match_id": "651c1847b5cdcc85e60a140edd2282c4",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Nice",
+        "Paris Saint-Germain"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:6bde06445607956dfe6052b7",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Lens",
+        "Toulouse"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876403",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:175",
+        "espn:179"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Lens",
+        "Toulouse"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876403",
+      "certified_market_provider_match_id": "13ac2151b9f6893cedb7f509e64eb070",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Lens",
+        "Toulouse"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:96803e0a2eb7fe4a341e9b72",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Monaco",
+        "Auxerre"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876399",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:174",
+        "espn:172"
+      ],
+      "espn_teams_in_home_away_order": [
+        "AS Monaco",
+        "AJ Auxerre"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876399",
+      "certified_market_provider_match_id": "9130b46991ab991f808daf307f004469",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Monaco",
+        "Auxerre"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:093c32f57ccb32bc918a04a1",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Schalke 04",
+        "Stuttgart"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884729",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T01:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:133",
+        "espn:134"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Schalke 04",
+        "VfB Stuttgart"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884729",
+      "certified_market_provider_match_id": "67846fc0359aeff2d0b6f3f8a2a674f4",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Schalke 04",
+        "VfB Stuttgart"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:33f9664a83370ba060558141",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "M'gladbach",
+        "Dortmund"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884731",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:268",
+        "espn:124"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Borussia Mönchengladbach",
+        "Borussia Dortmund"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884731",
+      "certified_market_provider_match_id": "577976c4b042018534e14db9ce579cf6",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Borussia Mönchengladbach",
+        "Borussia Dortmund"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:5bf9b6fb6e1539a19d5694d1",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Union Berlin",
+        "RB Leipzig"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884732",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:598",
+        "espn:11420"
+      ],
+      "espn_teams_in_home_away_order": [
+        "1. FC Union Berlin",
+        "RB Leipzig"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884732",
+      "certified_market_provider_match_id": "ca93df81e976fbe345a6175bb24e3f19",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Union Berlin",
+        "RB Leipzig"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:a39f95511c2b10ed9d2dfa8f",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Leverkusen",
+        "Paderborn"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884735",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:131",
+        "espn:3307"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Bayer Leverkusen",
+        "SC Paderborn 07"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884735",
+      "certified_market_provider_match_id": "c24cf629b4eaf0ebc4ca2c5beb73747c",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Bayer Leverkusen",
+        "Paderborn"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:c0955c737478fc39837e3f74",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Elversberg",
+        "Freiburg"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884728",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:10388",
+        "espn:126"
+      ],
+      "espn_teams_in_home_away_order": [
+        "SV Elversberg",
+        "SC Freiburg"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884728",
+      "certified_market_provider_match_id": "c8bcd407a7b987234c72c62ec37246ef",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Elversberg",
+        "Freiburg"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:d3a6dd8fb8c7e7428acc2892",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Ein Frankfurt",
+        "Hoffenheim"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884734",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:125",
+        "espn:7911"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Eintracht Frankfurt",
+        "TSG Hoffenheim"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884734",
+      "certified_market_provider_match_id": "d0128b7d64e40ca3f1ae1b288b47117a",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Eintracht Frankfurt",
+        "Hoffenheim"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:07e13184f2da326fc7cb1385",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Parma",
+        "Roma"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401874967",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T01:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:115",
+        "espn:104"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Parma",
+        "AS Roma"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401874967",
+      "certified_market_provider_match_id": "cb513fd9869c9aa6ce506bb499bcd48b",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Parma",
+        "Roma"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:71c7ab7b68b7a865fd7a0806",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Como",
+        "Cagliari"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875056",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:2572",
+        "espn:2925"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Como",
+        "Cagliari"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401875056",
+      "certified_market_provider_match_id": "9e8d72c6c27c1667be7b88416a36ca80",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Como",
+        "Cagliari"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:74c277a9aeaf2a1ea14123b7",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Lazio",
+        "Lecce"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401874981",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-21T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:112",
+        "espn:113"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Lazio",
+        "Lecce"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401874981",
+      "certified_market_provider_match_id": "bf921a2780e2a25201da8a3bfece84c4",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-21",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Lazio",
+        "Lecce"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:b3609e18d24e39afb0ce5953",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-21",
+      "football_data_teams_in_home_away_order": [
+        "Napoli",
+        "Torino"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875067",
+      "espn_match_date": "2026-11-21",
+      "espn_kickoff_at_beijing": "2026-11-22T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:114",
+        "espn:239"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Napoli",
+        "Torino"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401875067",
+      "certified_market_provider_match_id": "e59809eb38340e3bca323cef070dfd34",
+      "certified_match_date": "2026-11-21",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Napoli",
+        "Torino"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:2db7ff7d83f220a7958e876d",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Liverpool",
+        "Man United"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401878755",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T00:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:364",
+        "espn:360"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Liverpool",
+        "Manchester United"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401878755",
+      "certified_market_provider_match_id": "4c08b213ed416e8f41e038f42a42b962",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Liverpool",
+        "Manchester United"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:b29ed294893fd7af208ddd73",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Hull",
+        "Brighton"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879234",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:306",
+        "espn:331"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Hull City",
+        "Brighton & Hove Albion"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401879234",
+      "certified_market_provider_match_id": "230a356290e1a358e9dd2f7fa23de3b9",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Hull City",
+        "Brighton & Hove Albion"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:0921c8c64492b0ebdddb4e84",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Getafe",
+        "Ath Madrid"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882803",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T04:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:2922",
+        "espn:1068"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Getafe",
+        "Atlético Madrid"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401882803",
+      "certified_market_provider_match_id": "7a62fe738bd20cfff6027c52fec05d51",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Getafe",
+        "Atlético Madrid"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:6b81f224199fdb76006870a9",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Santander",
+        "Sociedad"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882800",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T23:15:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:87",
+        "espn:89"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Racing Santander",
+        "Real Sociedad"
+      ],
+      "football_data_alias_evidence_rules": [
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401882800",
+      "certified_market_provider_match_id": "9718f9ea901236855faf57f77a0bd5b3",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Racing Santander",
+        "Real Sociedad"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:82e25b9c335709eda57ed96e",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Osasuna",
+        "Malaga"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882801",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T01:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:97",
+        "espn:99"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Osasuna",
+        "Málaga"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401882801",
+      "certified_market_provider_match_id": "893268e5503c4e58fbf137e4b5db7e93",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Osasuna",
+        "Málaga"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:d411acb0fd1607ae43f2df5b",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Barcelona",
+        "Villarreal"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882804",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T21:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:83",
+        "espn:102"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Barcelona",
+        "Villarreal"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401882804",
+      "certified_market_provider_match_id": "214a79b6e08dbe3f508844936158c038",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Barcelona",
+        "Villarreal"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:138d9bb4c6ad13734c24b8c5",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Lorient",
+        "Rennes"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876401",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T00:15:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:273",
+        "espn:169"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Lorient",
+        "Stade Rennais"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876401",
+      "certified_market_provider_match_id": "8e6ee05b6ac28dc2357f72b9f5a0643e",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Lorient",
+        "Stade Rennais"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:2754b70b5bb3c64df3df4942",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Marseille",
+        "Le Mans"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876400",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:176",
+        "espn:2697"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Marseille",
+        "Le Mans"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876400",
+      "certified_market_provider_match_id": "98fae24771271c96d5dd364e535405d2",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Marseille",
+        "Le Mans"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:6b02b317c28b4e4c0ab3a2e2",
+      "cohort": "fra.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Paris FC",
+        "Angers"
+      ],
+      "football_data_division": "F1",
+      "espn_fixture_id": "espn:401876397",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:6851",
+        "espn:7868"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Paris FC",
+        "Angers"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401876397",
+      "certified_market_provider_match_id": "9e5d4a91e379ddffa179b02bf9e09530",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Paris FC",
+        "Angers"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:8b0c778fc8f8132ee20dbb48",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Werder Bremen",
+        "Hamburg"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884730",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T00:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:137",
+        "espn:127"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Werder Bremen",
+        "Hamburg SV"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884730",
+      "certified_market_provider_match_id": "9a214142c9b31ad8233dccad53f75d6d",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Werder Bremen",
+        "Hamburg SV"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:eef819502a6f11501dc35afe",
+      "cohort": "ger.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Augsburg",
+        "Mainz"
+      ],
+      "football_data_division": "D1",
+      "espn_fixture_id": "espn:401884733",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T22:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:3841",
+        "espn:2950"
+      ],
+      "espn_teams_in_home_away_order": [
+        "FC Augsburg",
+        "Mainz"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401884733",
+      "certified_market_provider_match_id": "4c2262eccc903b9b1792325d09451c0a",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "FC Augsburg",
+        "Mainz"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:14251331450a0f4b433c0665",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Atalanta",
+        "Inter"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875001",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:105",
+        "espn:110"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Atalanta",
+        "Internazionale"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "TWO_OR_MORE_DISTINCT_MATCH_DATES_WITH_ANCHORED_OPPONENT"
+      ],
+      "certified_match_id": "espn:401875001",
+      "certified_market_provider_match_id": "e22f82b10fe71d230248b88fef87e58f",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Atalanta",
+        "Internazionale"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:1da21adada579df3db3cd3c6",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Sassuolo",
+        "Genoa"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401874960",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:3997",
+        "espn:3263"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Sassuolo",
+        "Genoa"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401874960",
+      "certified_market_provider_match_id": "76d4698a8417f32cb059f14a469939f3",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Sassuolo",
+        "Genoa"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:50e1d5b51b040c8c64d7f93e",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Milan",
+        "Frosinone"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401874989",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-23T01:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:103",
+        "espn:4057"
+      ],
+      "espn_teams_in_home_away_order": [
+        "AC Milan",
+        "Frosinone"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401874989",
+      "certified_market_provider_match_id": "5faf836ce6c0fd72af5d1fe258c63bc6",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-23",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "AC Milan",
+        "Frosinone"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:dc8e7cd9f30d241e559bc1b8",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Bologna",
+        "Udinese"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875047",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T22:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:107",
+        "espn:118"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Bologna",
+        "Udinese"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401875047",
+      "certified_market_provider_match_id": "5bc13c44b33981f3185400163388267e",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Bologna",
+        "Udinese"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:f2e894d81a750570ed84e806",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-22",
+      "football_data_teams_in_home_away_order": [
+        "Juventus",
+        "Venezia"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875008",
+      "espn_match_date": "2026-11-22",
+      "espn_kickoff_at_beijing": "2026-11-22T19:30:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:111",
+        "espn:17530"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Juventus",
+        "Venezia"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ],
+      "certified_match_id": "espn:401875008",
+      "certified_market_provider_match_id": "be2fcabc408be29ca01ce92ab266f8b7",
+      "certified_match_date": "2026-11-22",
+      "certified_kickoff_date_beijing": "2026-11-22",
+      "football_data_minus_certified_date_days": 0,
+      "certified_teams_in_home_away_order": [
+        "Juventus",
+        "Venezia"
+      ]
+    }
+  ],
+  "incremental_only": [
+    {
+      "fd_match_id": "football-data:0a0d2a069e39556a3f421d18",
+      "cohort": "eng.1",
+      "football_data_match_date": "2026-11-23",
+      "football_data_teams_in_home_away_order": [
+        "Brentford",
+        "Everton"
+      ],
+      "football_data_division": "E0",
+      "espn_fixture_id": "espn:401879237",
+      "espn_match_date": "2026-11-23",
+      "espn_kickoff_at_beijing": "2026-11-24T04:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:337",
+        "espn:368"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Brentford",
+        "Everton"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:171d2b74bbf8c3b1de1b1114",
+      "cohort": "esp.1",
+      "football_data_match_date": "2026-11-23",
+      "football_data_teams_in_home_away_order": [
+        "Levante",
+        "Elche"
+      ],
+      "football_data_division": "SP1",
+      "espn_fixture_id": "espn:401882802",
+      "espn_match_date": "2026-11-23",
+      "espn_kickoff_at_beijing": "2026-11-24T04:00:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:1538",
+        "espn:3751"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Levante",
+        "Elche"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ]
+    },
+    {
+      "fd_match_id": "football-data:26cff658b6a5271a66e85009",
+      "cohort": "ita.1",
+      "football_data_match_date": "2026-11-23",
+      "football_data_teams_in_home_away_order": [
+        "Monza",
+        "Fiorentina"
+      ],
+      "football_data_division": "I1",
+      "espn_fixture_id": "espn:401875009",
+      "espn_match_date": "2026-11-23",
+      "espn_kickoff_at_beijing": "2026-11-24T03:45:00+08:00",
+      "football_data_minus_espn_date_days": 0,
+      "espn_ordered_team_ids": [
+        "espn:4007",
+        "espn:109"
+      ],
+      "espn_teams_in_home_away_order": [
+        "Monza",
+        "Fiorentina"
+      ],
+      "football_data_alias_evidence_rules": [
+        "EXACT_ESPN_ALIAS",
+        "EXACT_ESPN_ALIAS"
+      ]
+    }
+  ],
+  "certified_without_verified_incremental_link": [
+    {
+      "match_id": "espn:401841311",
+      "cohort": "bra.1",
+      "date": "2026-11-14"
+    },
+    {
+      "match_id": "espn:401841175",
+      "cohort": "bra.1",
+      "date": "2026-11-14"
+    },
+    {
+      "match_id": "espn:401892138",
+      "cohort": "aus.1",
+      "date": "2026-11-20"
+    },
+    {
+      "match_id": "espn:401877548",
+      "cohort": "jpn.1",
+      "date": "2026-11-20"
+    },
+    {
+      "match_id": "espn:401843486",
+      "cohort": "nor.1",
+      "date": "2026-11-20"
+    },
+    {
+      "match_id": "espn:401877549",
+      "cohort": "jpn.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401877551",
+      "cohort": "jpn.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401892136",
+      "cohort": "aus.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401877532",
+      "cohort": "jpn.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "fotmob:6503839",
+      "cohort": "kor.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "fotmob:6503840",
+      "cohort": "kor.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401892135",
+      "cohort": "aus.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401843483",
+      "cohort": "nor.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401842882",
+      "cohort": "swe.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401842886",
+      "cohort": "swe.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401843489",
+      "cohort": "nor.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401875541",
+      "cohort": "ned.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401842889",
+      "cohort": "swe.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401843485",
+      "cohort": "nor.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401875543",
+      "cohort": "ned.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401875544",
+      "cohort": "ned.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401841322",
+      "cohort": "bra.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401875539",
+      "cohort": "ned.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401875546",
+      "cohort": "ned.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401841327",
+      "cohort": "bra.1",
+      "date": "2026-11-21"
+    },
+    {
+      "match_id": "espn:401841325",
+      "cohort": "bra.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401892134",
+      "cohort": "aus.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401875545",
+      "cohort": "ned.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401842885",
+      "cohort": "swe.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401842887",
+      "cohort": "swe.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401875540",
+      "cohort": "ned.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401875547",
+      "cohort": "ned.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401842883",
+      "cohort": "swe.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401875542",
+      "cohort": "ned.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401843487",
+      "cohort": "nor.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401843488",
+      "cohort": "nor.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401843490",
+      "cohort": "nor.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401843484",
+      "cohort": "nor.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401841318",
+      "cohort": "bra.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401841324",
+      "cohort": "bra.1",
+      "date": "2026-11-22"
+    },
+    {
+      "match_id": "espn:401841321",
+      "cohort": "bra.1",
+      "date": "2026-11-22"
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,26 @@
+## research/phase1-context-kernel-20261130
+ configs/module-portfolio.json                      |  10 +
+ docs/phase1-forward-inputs.md                      |  70 ++
+ docs/phase1-kpi-optimization-20261130.md           | 643 ++++++++++++++++++
+ runtime/prediction_diagnostics.py                  |   2 +
+ runtime/research_program/kpi_feature_pipeline.py   | 619 +++++++++++++++++
+ runtime/research_program/kpi_marginal_models.py    | 517 +++++++++++++++
+ runtime/research_program/kpi_score_kernel_v2.py    | 493 ++++++++++++++
+ runtime/research_program/kpi_selective_ranker.py   | 403 ++++++++++++
+ runtime/research_program/phase1_context_lock.json  |   1 +
+ .../research_program/phase1_context_reference.py   |  54 ++
+ runtime/research_program/phase1_evaluation.py      | 732 +++++++++++++++++++++
+ runtime/research_program/phase1_lock.py            |  61 ++
+ runtime/research_program/test_e2e_phase1_kpi.py    | 532 +++++++++++++++
+ .../research_program/test_kpi_feature_pipeline.py  | 158 +++++
+ .../research_program/test_kpi_marginal_models.py   | 180 +++++
+ .../research_program/test_kpi_score_kernel_v2.py   | 204 ++++++
+ .../research_program/test_kpi_selective_ranker.py  | 200 ++++++
+ runtime/research_program/test_phase1_evaluation.py | 201 ++++++
+ .../research_program/test_phase1_forward_intake.py | 189 ++++++
+ scripts/eval_phase1_kpi.py                         | 406 ++++++++++++
+ scripts/phase1_context_inputs.py                   |  13 +
+ scripts/phase1_forward_intake.py                   | 445 +++++++++++++
+ scripts/phase1_incremental.py                      | 117 ++++
+ scripts/run_e2e_phase1_kpi.py                      |   9 +
+ 24 files changed, 6259 insertions(+)
