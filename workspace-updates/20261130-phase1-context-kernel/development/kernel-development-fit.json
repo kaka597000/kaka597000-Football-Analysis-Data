@@ -1,0 +1,186 @@
+{
+  "version": "WCPP-CONTEXT-SCORE-KERNEL-2",
+  "terms": [
+    "low_score",
+    "low_score_strength",
+    "low_score_total",
+    "one_goal_win",
+    "two_one",
+    "directional_one_goal",
+    "two_pace_regimes",
+    "pace_volatility",
+    "one_goal_xg_luck",
+    "low_score_eng.1",
+    "low_score_esp.1",
+    "low_score_ger.1",
+    "low_score_ita.1",
+    "low_score_fra.1"
+  ],
+  "coefficients": [
+    0.005106791575838222,
+    0.02932030306795897,
+    0.001288357881746738,
+    0.033023660630162315,
+    0.03302366063016229,
+    0.018317779520713236,
+    -0.020684471051391665,
+    -0.0027902828019237473,
+    0.010735780462415785,
+    0.004612546037147922,
+    0.026142275677817274,
+    -0.048231191213002185,
+    0.027478304352926468,
+    -0.0048951432790513075
+  ],
+  "strategy": {
+    "name": "B"
+  },
+  "fit_matches": 8955,
+  "fit_through": "2024-06-02",
+  "fit_objective": "projected joint NLL + prefit Top3 group log loss + ridge",
+  "group_loss_weight": 0.15,
+  "ridge": 0.04,
+  "fit_loss": 2.9844059142590855,
+  "fit_zero_support_targets": 0,
+  "fit_iterations": 7,
+  "fit_converged": true,
+  "selection": {
+    "matches": 1752,
+    "through": "2025-05-25",
+    "rule": "strict Top3 gain over A with identical primary; ties use first registered rule",
+    "strategies": [
+      {
+        "config": {
+          "name": "A"
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 585,
+        "altered_top3": 0,
+        "top3_misses": 1167,
+        "miss_outside_min_max_total": 771,
+        "miss_total_not_represented": 772,
+        "wins_against_map": 0,
+        "losses_against_map": 0,
+        "net_against_map": 0
+      },
+      {
+        "config": {
+          "name": "B"
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 594,
+        "altered_top3": 702,
+        "top3_misses": 1158,
+        "miss_outside_min_max_total": 700,
+        "miss_total_not_represented": 701,
+        "wins_against_map": 62,
+        "losses_against_map": 53,
+        "net_against_map": 9
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.3,
+          "minimum_probability_ratio": 0.8
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 591,
+        "altered_top3": 188,
+        "top3_misses": 1161,
+        "miss_outside_min_max_total": 727,
+        "miss_total_not_represented": 728,
+        "wins_against_map": 17,
+        "losses_against_map": 11,
+        "net_against_map": 6
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.3,
+          "minimum_probability_ratio": 0.95
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 585,
+        "altered_top3": 57,
+        "top3_misses": 1167,
+        "miss_outside_min_max_total": 758,
+        "miss_total_not_represented": 759,
+        "wins_against_map": 5,
+        "losses_against_map": 5,
+        "net_against_map": 0
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.4,
+          "minimum_probability_ratio": 0.8
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 591,
+        "altered_top3": 133,
+        "top3_misses": 1161,
+        "miss_outside_min_max_total": 738,
+        "miss_total_not_represented": 739,
+        "wins_against_map": 13,
+        "losses_against_map": 7,
+        "net_against_map": 6
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.4,
+          "minimum_probability_ratio": 0.95
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 586,
+        "altered_top3": 36,
+        "top3_misses": 1166,
+        "miss_outside_min_max_total": 762,
+        "miss_total_not_represented": 763,
+        "wins_against_map": 4,
+        "losses_against_map": 3,
+        "net_against_map": 1
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.5,
+          "minimum_probability_ratio": 0.8
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 583,
+        "altered_top3": 31,
+        "top3_misses": 1169,
+        "miss_outside_min_max_total": 766,
+        "miss_total_not_represented": 767,
+        "wins_against_map": 1,
+        "losses_against_map": 3,
+        "net_against_map": -2
+      },
+      {
+        "config": {
+          "name": "C",
+          "tail_threshold": 0.5,
+          "minimum_probability_ratio": 0.95
+        },
+        "matches": 1752,
+        "top1_hits": 233,
+        "top3_hits": 583,
+        "altered_top3": 16,
+        "top3_misses": 1169,
+        "miss_outside_min_max_total": 768,
+        "miss_total_not_represented": 769,
+        "wins_against_map": 0,
+        "losses_against_map": 2,
+        "net_against_map": -2
+      }
+    ]
+  }
+}

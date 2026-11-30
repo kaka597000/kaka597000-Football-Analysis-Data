@@ -13,7 +13,7 @@
 
 ## 复核
 
-源码检出本轮 PR，配对数据仓检出本次分支。Python 3.12 使用源码仓现有 requirements.txt 与 requirements-test.txt。把 WCPP_PHASE1_DATA 设为配对数据仓根目录，WCPP_PHASE1_SPLITS 设为本目录的 splits，WCPP_PHASE1_EVIDENCE 设为本目录的 assessment，WCPP_PHASE1_REFRESH 设为本目录的 refresh_20261129。以下命令在源码仓执行。Windows 可把临时文件名替换为系统临时目录的绝对路径。
+源码检出本轮 PR，配对数据仓检出本次分支。Python 3.12 使用源码仓现有 requirements.txt 与 requirements-test.txt。把 WCPP_PHASE1_DATA 设为配对数据仓根目录，WCPP_PHASE1_SPLITS 设为本目录的 splits，WCPP_PHASE1_DEVELOPMENT 设为本目录的 development，WCPP_PHASE1_EVIDENCE 设为本目录的 assessment，WCPP_PHASE1_REFRESH 设为本目录的 refresh_20261129。以下命令在源码仓执行。Windows 可把临时文件名替换为系统临时目录的绝对路径。
 
 ```bash
 python -m unittest -v runtime/research_program/test_kpi_feature_pipeline.py runtime/research_program/test_kpi_marginal_models.py runtime/research_program/test_kpi_score_kernel_v2.py runtime/research_program/test_kpi_selective_ranker.py
