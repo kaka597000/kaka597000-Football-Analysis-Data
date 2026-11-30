@@ -1,7 +1,7 @@
 {
   "schema": "WCPP-UNATTENDED-CANDIDATE-1",
-  "run_id": "20261129T105614Z-11105606",
-  "created_at": "2026-11-29T10:56:14.414115+00:00",
+  "run_id": "20261130T121415Z-c010238f",
+  "created_at": "2026-11-30T12:14:15.928854+00:00",
   "code_sha256": "9b0b2e2406e9901f4176faa213e7686b46d4456c8daf92e225e19de190e3758b",
   "configuration": {
     "half_life": 365,
@@ -15,10 +15,10 @@
     "config/scopes.json": "100e87301817e200878e78e60e96af017a918235d00a59509a8f3c5171ccf61d",
     "seed/training.json.gz": "897ca1edf19633db8f300a98f487b2c4c08b826f6a06ebdb0a1863d91bb3d652",
     "seed/manifest.json": "9b2f21041001710584f9bc7c45c53caecdc050a4c31983454850bc977605cb77",
-    "normalized-results.jsonl": "e48eca604d2ce21c4c75e80eb643dbfc0e2e1994b55ef8e158f4d1f1e45ab841"
+    "normalized-results.jsonl": "5313ca0c037a42b6b0fe39323534302b6f5a7048441984114ec3a5d18bb33620"
   },
   "scope_count": 17,
-  "accepted_rows": 8119,
+  "accepted_rows": 8162,
   "quarantined": 2,
   "excluded_by_time": [
     {
@@ -9802,21 +9802,37 @@
       "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
     },
     {
-      "match_id": "espn:401877541",
-      "reason": "TODAY_OR_FUTURE_DATE"
-    },
-    {
-      "match_id": "espn:401877523",
-      "reason": "TODAY_OR_FUTURE_DATE"
-    },
-    {
       "match_id": "espn:401841336",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841333",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841332",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841334",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841331",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841330",
+      "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
+    },
+    {
+      "match_id": "espn:401841328",
       "reason": "OUTSIDE_FORMAL_18_SCOPE_HISTORY_RETAINED"
     }
   ],
   "source_evidence_counts": {
     "RETROSPECTIVE_SEED": 6772,
-    "VERIFIED_RAW_REGULATION_90": 1347
+    "VERIFIED_RAW_REGULATION_90": 1390
   },
   "diagnostic_scope": "RETROSPECTIVE_CHRONOLOGICAL_NOT_PROSPECTIVE_ASOF_RECONSTRUCTION",
   "active_models_modified": false,
@@ -9832,37 +9848,31 @@
       "cohort": "aus.1",
       "rows": 2994,
       "input_sha256": "a500392fb1e8aabf827b3ce0027d42fec4ed2f9352407171168f955288832008",
-      "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/aus.1-19929ab0/artifact.json",
-      "artifact_sha256": "03d47e6800784e8d177d505ca494fd2e71ce37a6c991eb0661cd8d854882295d",
-      "fit_end": "2026-11-28",
-      "audit_n": 966,
-      "baseline_top1_hits": 99,
-      "candidate_top1_hits": 99
+      "status": "SKIPPED_UNCHANGED"
     },
     {
       "cohort": "eng.1",
-      "rows": 394,
-      "input_sha256": "adf76e54831a0790538d8f1f028d3d86efdaac9a158b8f1a3f2c85c64823a3ed",
+      "rows": 400,
+      "input_sha256": "1dcff70fbeece9829df3eeeb0f5c9eb298a5b36c6cea900bde78534e87e5aacd",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/eng.1-14668862/artifact.json",
-      "artifact_sha256": "9f02e86d91b37088dd9cccb97f44791189e0d1fe81d930006750abf5ef94916c",
-      "fit_end": "2026-11-28",
-      "audit_n": 97,
-      "baseline_top1_hits": 12,
-      "candidate_top1_hits": 14
+      "artifact": "candidates/20261130T121415Z-c010238f/eng.1-14668862/artifact.json",
+      "artifact_sha256": "c93aeb4d52781f086e8d95cef8f91d4a03ffacde094d49ee677beab2ce50382d",
+      "fit_end": "2026-11-29",
+      "audit_n": 102,
+      "baseline_top1_hits": 13,
+      "candidate_top1_hits": 15
     },
     {
       "cohort": "esp.1",
-      "rows": 404,
-      "input_sha256": "ffabe6bb93e2e4110948b63097aa2a9ae30f88c9d746dca7dc55d3be8211e9db",
+      "rows": 408,
+      "input_sha256": "bfc334ec653dfa8bb3af63778b3b12664f6a8177c9b97cf58a045e9d55019fe0",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/esp.1-55a8cf5e/artifact.json",
-      "artifact_sha256": "6a6b9bebd5a38c6cfc1f81ebd988038ad7bd5feec707a96d02261225504b72c6",
-      "fit_end": "2026-11-28",
-      "audit_n": 98,
-      "baseline_top1_hits": 12,
-      "candidate_top1_hits": 12
+      "artifact": "candidates/20261130T121415Z-c010238f/esp.1-55a8cf5e/artifact.json",
+      "artifact_sha256": "92ec91e9ade06b2288c419407d862525b82895c872b0022b9daa1e39b3d8eb9a",
+      "fit_end": "2026-11-29",
+      "audit_n": 101,
+      "baseline_top1_hits": 13,
+      "candidate_top1_hits": 13
     },
     {
       "cohort": "fifa.world",
@@ -9872,51 +9882,51 @@
     },
     {
       "cohort": "fra.1",
-      "rows": 320,
-      "input_sha256": "4df698bdca5c976f1f1a8cfae3bf6496b637ea0c6dbabe7fed3c1b6e41f956cd",
+      "rows": 323,
+      "input_sha256": "36f4546144a4c204703e6932ea7fcd20e2f5cdc10b9c4348618c373931ec3916",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/fra.1-bdfdcff6/artifact.json",
-      "artifact_sha256": "34b60a2943cdd18c74a2d063b9bcccc405c0121cb428b320d48f526f8409b3ac",
-      "fit_end": "2026-11-28",
+      "artifact": "candidates/20261130T121415Z-c010238f/fra.1-bdfdcff6/artifact.json",
+      "artifact_sha256": "606cafb00000f3fa002769c5b31b5c6224a8ddf9422c90c836c61e901c916b19",
+      "fit_end": "2026-11-29",
       "audit_n": 73,
       "baseline_top1_hits": 7,
-      "candidate_top1_hits": 6
+      "candidate_top1_hits": 7
     },
     {
       "cohort": "ger.1",
-      "rows": 322,
-      "input_sha256": "30152c8e79dc042137bae2acab90b65af088ae301c5c96c59adb660926185c7d",
+      "rows": 325,
+      "input_sha256": "be8342483c070f8495fec36a4e0b31d01a0550fdddd63348bb923ec4a98b9c5e",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/ger.1-f075f35b/artifact.json",
-      "artifact_sha256": "b1332f15f0baca969a21817e86603c607550a1dbbe5125eb9b94e0c8516b2aa8",
-      "fit_end": "2026-11-28",
-      "audit_n": 87,
+      "artifact": "candidates/20261130T121415Z-c010238f/ger.1-f075f35b/artifact.json",
+      "artifact_sha256": "d8c5212b5cdee3084884ae2fec895525623e78fe85f065f9b762d7ec6be133a7",
+      "fit_end": "2026-11-29",
+      "audit_n": 85,
       "baseline_top1_hits": 4,
-      "candidate_top1_hits": 8
+      "candidate_top1_hits": 7
     },
     {
       "cohort": "ita.1",
-      "rows": 411,
-      "input_sha256": "efae157d538600e4bbc8bbb24e3a8f5632e20986ca4e8de7cd8bd0afcf83263d",
+      "rows": 415,
+      "input_sha256": "1c8f7a76b6b7b51bf50d3cf0c6165a5b941b3879ed3836691582554994aa082a",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/ita.1-682ccbf0/artifact.json",
-      "artifact_sha256": "231ee7975a47e253b1b76098b3f259dd29d5b207f0f84121dd2ac2c258ea5a3b",
-      "fit_end": "2026-11-28",
-      "audit_n": 112,
+      "artifact": "candidates/20261130T121415Z-c010238f/ita.1-682ccbf0/artifact.json",
+      "artifact_sha256": "af523bc973021a6017436b9382eff528869152dafb1c4dfd7f7260d812e861ae",
+      "fit_end": "2026-11-29",
+      "audit_n": 116,
       "baseline_top1_hits": 11,
       "candidate_top1_hits": 13
     },
     {
       "cohort": "jpn.1",
-      "rows": 502,
-      "input_sha256": "94271bd88bd9bdb2b25a5ae810789f0729c19921d2983c2691fbab5c1fed638d",
+      "rows": 507,
+      "input_sha256": "c82f35215a12145835ec75d7e48914739e155013ec72590179ff4bb6cf8620f5",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/jpn.1-e968f412/artifact.json",
-      "artifact_sha256": "768496d830ee1656bf7a581dcd05e589ea91177ff3cd5fa9956766df9bbadba8",
-      "fit_end": "2026-11-28",
-      "audit_n": 135,
-      "baseline_top1_hits": 14,
-      "candidate_top1_hits": 18
+      "artifact": "candidates/20261130T121415Z-c010238f/jpn.1-e968f412/artifact.json",
+      "artifact_sha256": "cf5bbb406f1f9783bdb8fbef3917235a1cb3bc591addd93dd559f866df9ea133",
+      "fit_end": "2026-11-29",
+      "audit_n": 140,
+      "baseline_top1_hits": 15,
+      "candidate_top1_hits": 20
     },
     {
       "cohort": "kor.1",
@@ -9926,33 +9936,39 @@
     },
     {
       "cohort": "ned.1",
-      "rows": 329,
-      "input_sha256": "13f056aff2a816505b836d53840aac77ee632f6d2452349347a01d3e68e7d7d5",
+      "rows": 334,
+      "input_sha256": "1dbe4717d2a79eb5a4464af8cfe95df7654c408bab48bb535822e73c2d3775ed",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/ned.1-ebd9ae8c/artifact.json",
-      "artifact_sha256": "7b4058ed0dba8a6ff47d2df2592c77a65b6fc34e57bac6211bc8a4a75f83058e",
-      "fit_end": "2026-11-28",
-      "audit_n": 74,
-      "baseline_top1_hits": 7,
-      "candidate_top1_hits": 4
+      "artifact": "candidates/20261130T121415Z-c010238f/ned.1-ebd9ae8c/artifact.json",
+      "artifact_sha256": "8fb8b64c089ad0a2c09f615e72f9092a7d50ebdcbeb19279e04ae15a79203307",
+      "fit_end": "2026-11-29",
+      "audit_n": 79,
+      "baseline_top1_hits": 9,
+      "candidate_top1_hits": 6
     },
     {
       "cohort": "nor.1",
-      "rows": 416,
-      "input_sha256": "856f8b21bb88787ff39bd9f44a4344de79bcda25b7a7fb2b2c6b1c6c926ece5a",
+      "rows": 421,
+      "input_sha256": "470c75ac30f3f96f5a363578d531007973c046824c60d6b116a65d89ca4de76b",
       "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261129T105614Z-11105606/nor.1-fa8da73f/artifact.json",
-      "artifact_sha256": "52c4e739397b5c894fd8ea8903a0b8d8e569ffaf07b0aea8e5efd062c7ee04cb",
-      "fit_end": "2026-11-28",
-      "audit_n": 90,
+      "artifact": "candidates/20261130T121415Z-c010238f/nor.1-fa8da73f/artifact.json",
+      "artifact_sha256": "b31af90234c9f761605c008b09bae8225114cbcb82585e0307455a9d7931675a",
+      "fit_end": "2026-11-29",
+      "audit_n": 95,
       "baseline_top1_hits": 6,
-      "candidate_top1_hits": 7
+      "candidate_top1_hits": 8
     },
     {
       "cohort": "swe.1",
-      "rows": 431,
-      "input_sha256": "c3736608bca3977cfb20465352b6e8644d4764ccfc47e9126768dfb4f32a16d3",
-      "status": "SKIPPED_UNCHANGED"
+      "rows": 439,
+      "input_sha256": "34b58e60661146e05547855dcb29927cbafb213ec5025d7160fdaffd72074b9b",
+      "status": "TRAINED_CANDIDATE",
+      "artifact": "candidates/20261130T121415Z-c010238f/swe.1-d6cfff45/artifact.json",
+      "artifact_sha256": "796ee4500769a1da74b4856e0b13e2289763e71dcba136caa3802cddcd088d38",
+      "fit_end": "2026-11-29",
+      "audit_n": 107,
+      "baseline_top1_hits": 12,
+      "candidate_top1_hits": 13
     },
     {
       "cohort": "uefa.champions:NEW_FORMAT:league_phase",
