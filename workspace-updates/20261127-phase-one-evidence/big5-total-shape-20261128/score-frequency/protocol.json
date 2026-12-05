@@ -1,0 +1,30 @@
+{
+  "version": "BIG5-R7-LEAGUE-SCORE-FREQUENCY-1",
+  "evidence": "PREVIOUSLY_REVIEWED_DATE_CAUSAL_DEVELOPMENT",
+  "source_commit": "f3f3f41673492b43b3d44770e4de76d8571fccb3",
+  "data_commit": "87ef46859990a8760b4af361eef3186f5090d319",
+  "original_archive_protocol_sha256": "e792a75d747b7a89e727b9e2dd062ebe928804e1be3ba06583f70e7694f55bf7",
+  "implementation_sha256": "53c1baebe2ea374730d3cb05ccb87cb7a4cd35da9beeb845342db131008e73ea",
+  "windows": {
+    "fit": {
+      "from": "2025-07-01",
+      "before": "2026-01-01"
+    },
+    "selection": {
+      "from": "2026-01-01",
+      "before": "2026-07-01"
+    },
+    "evaluation": {
+      "from": "2026-07-01",
+      "before": "2026-11-23"
+    }
+  },
+  "estimator": {
+    "prior": 12.0,
+    "min_expected": 4.0
+  },
+  "recipe": "league-specific observed over expected cell factor with a common additive prior and minimum expected count, normalized separately within home, draw and away",
+  "market": "R7 line and direction untouched, historical quotes have original proxy evidentiary status.",
+  "screen": "Positive net Top1 in at least one later window and nonnegative Top1 and Top3 in both. No alternative doses.",
+  "forward": "Use the fixed half-season coefficients in passing leagues only. Retain all originally registered fixtures and explain exclusions. Require a fresh pending schedule, strict numeric firsts and both 90-minute provider results with actual kickoff."
+}

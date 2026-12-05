@@ -1,0 +1,26 @@
+[
+  {
+    "label": "public-app-allMatchList",
+    "url": "https://info.cld.hkjc.com/graphql/base-get/?query=query+allMatchList+%7B%0A++++++timeOffset+%7B%0A++++++++fb%0A++++++%7D%0A++++++matches%3A+matchList+%7B%0A++++++++id%0A++++++++frontEndId%0A++++++++matchDate%0A++++++++kickOffTime%0A++++++++status%0A++++++++updateAt%0A++++++++sequence%0A++++++++esIndicatorEnabled%0A++++++++homeTeam+%7B%0A++++++++++id%0A++++++++++name_en%0A++++++++++name_ch%0A++++++++%7D%0A++++++++awayTeam+%7B%0A++++++++++id%0A++++++++++name_en%0A++++++++++name_ch%0A++++++++%7D%0A++++++++tournament+%7B%0A++++++++++id%0A++++++++++frontEndId%0A++++++++++nameProfileId%0A++++++++++sequence%0A++++++++++isInteractiveServiceAvailable%0A++++++++++code%0A++++++++++name_en%0A++++++++++name_ch%0A++++++++%7D%0A++++++++isInteractiveServiceAvailable%0A++++++++inplayDelay%0A++++++++venue+%7B%0A++++++++++code%0A++++++++++name_en%0A++++++++++name_ch%0A++++++++%7D%0A++++++++tvChannels+%7B%0A++++++++++code%0A++++++++++name_en%0A++++++++++name_ch%0A++++++++%7D%0A++++++++liveEvents+%7B%0A++++++++++id%0A++++++++++code%0A++++++++%7D%0A++++++++featureStartTime%0A++++++++featureMatchSequence%0A++++++++poolInfo+%7B%0A++++++++++normalPools%0A++++++++++inplayPools%0A++++++++++sellingPools%0A++++++++++ntsInfo%0A++++++++++entInfo%0A++++++++++definedPools%0A++++++++++ngsInfo+%7B%0A++++++++++++str%0A++++++++++++name_en%0A++++++++++++name_ch%0A++++++++++++instNo%0A++++++++++%7D%0A++++++++++agsInfo+%7B%0A++++++++++++str%0A++++++++++++name_en%0A++++++++++++name_ch%0A++++++++++%7D%0A++++++++%7D%0A++++++++runningResult+%7B%0A++++++++++homeScore%0A++++++++++awayScore%0A++++++++++corner%0A++++++++++homeCorner%0A++++++++++awayCorner%0A++++++++%7D%0A++++++++runningResultExtra+%7B%0A++++++++++homeScore%0A++++++++++awayScore%0A++++++++++corner%0A++++++++++homeCorner%0A++++++++++awayCorner%0A++++++++%7D%0A++++++++adminOperation+%7B%0A++++++++++remark+%7B%0A++++++++++++typ%0A++++++++++%7D%0A++++++++%7D%0A++++++%7D%0A++++%7D&variables=%7B%7D",
+    "request_started_at_utc": "2026-11-28T18:05:56.810958+00:00",
+    "response_received_at_utc": "2026-11-28T18:05:57.413695+00:00",
+    "http_status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "content_encoding": "gzip",
+    "sha256": "b70dd4f02ed0f97daee8a2b328c107e5c8cf33965167ff740b3b15b9c46d6755",
+    "bytes": 41491,
+    "path": "allMatchList.json.gz"
+  },
+  {
+    "label": "public-app-lastOdds",
+    "url": "https://info.cld.hkjc.com/graphql/base-get/?query=query+lastOdds%28%24matchId%3A+String%2C+%24fbOddsTypes%3A+%5BFBOddsType%5D%21+%29+%7B%0A++++++matches%3A+matchResult%28matchId%3A+%24matchId%29+%7B%0A++++++++id%0A++++++++updateAt%0A++++++++statusUpdatedAt%0A++++++++foPools%28fbOddsTypes%3A+%24fbOddsTypes%2C+lastOdds%3A+true%29+%7B%0A++++++++++id%0A++++++++++status%0A++++++++++oddsType%0A++++++++++instNo%0A++++++++++inplay%0A++++++++++name_ch%0A++++++++++name_en%0A++++++++++updateAt%0A++++++++++lines%28resultOnly%3A+true%29+%7B%0A++++++++++++lineId%0A++++++++++++status%0A++++++++++++condition%0A++++++++++++combinations+%7B%0A++++++++++++++combId%0A++++++++++++++str%0A++++++++++++++status%0A++++++++++++++currentOdds%0A++++++++++++++selections+%7B%0A++++++++++++++++selId%0A++++++++++++++++str%0A++++++++++++++++name_ch%0A++++++++++++++++name_en%0A++++++++++++++%7D%0A++++++++++++%7D%0A++++++++++%7D%0A++++++++++closedLines+%7B%0A++++++++++++lineId%0A++++++++++++status%0A++++++++++++condition%0A++++++++++++combinations+%7B%0A++++++++++++++combId%0A++++++++++++++str%0A++++++++++++++status%0A++++++++++++++currentOdds%0A++++++++++++++selections+%7B%0A++++++++++++++++selId%0A++++++++++++++++str%0A++++++++++++++++name_ch%0A++++++++++++++++name_en%0A++++++++++++++%7D%0A++++++++++++%7D%0A++++++++++%7D%0A++++++++%7D%0A++++++%7D%0A++++%7D%0A&variables=%7B%22matchId%22%3A%2250080472%22%2C%22fbOddsTypes%22%3A%5B%22HDC%22%2C%22EDC%22%2C%22OOE%22%5D%7D",
+    "request_started_at_utc": "2026-11-28T18:07:40.324038+00:00",
+    "response_received_at_utc": "2026-11-28T18:07:41.214456+00:00",
+    "http_status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "content_encoding": "gzip",
+    "sha256": "735df9bf491b4222d0cd5534bb6816fd6542d4a98c6e6e3b13d10b4926f99a97",
+    "bytes": 44,
+    "path": "lastOdds.json.gz"
+  }
+]

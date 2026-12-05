@@ -1,0 +1,662 @@
+name: First-stage evidence replay
+on:
+  push:
+    branches: [data/phase-one-evidence-20261127]
+    paths:
+      - .github/workflows/phase-one-evidence-replay.yml
+      - workspace-updates/20261127-phase-one-evidence/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/phase-one-evidence-replay.yml
+      - workspace-updates/20261127-phase-one-evidence/**
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: audit
+          sparse-checkout: workspace-updates/20261127-phase-one-evidence
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: inputs
+          ref: 87ef46859990a8760b4af361eef3186f5090d319
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /workspace-updates/20261123-all-scope-kpi/results/scorecard.csv
+            /workspace-updates/20261123-all-scope-kpi/forward-first-issues.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/eng.1.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/esp.1.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/fra.1.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/ger.1.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/ita.1.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/uefa.europa.tar.gz
+            /workspace-updates/20261123-all-scope-kpi/models/uefa.europa.conf.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/uefa.europa.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/uefa.europa.conf.tar.gz
+            /workspace-updates/20261123-prematch-literature/first-issues.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/eng.1.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/esp.1.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/fra.1.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/ger.1.tar.gz
+            /workspace-updates/20261123-prematch-literature/models/ita.1.tar.gz
+            /workspace-updates/20261125-r8-prematch/score/first-issues.tar.gz
+            /workspace-updates/20261125-r8-prematch/score/forecasts.tar.gz
+            /workspace-updates/20261125-r14-territory-press/forward/first-issues.tar.gz
+            /workspace-updates/20261125-r21-score-dependence/forward/
+            /workspace-updates/20261125-r22-draw-preserving/forward/
+            /workspace-updates/20261125-r23-penalty-opportunity/forward/
+            /workspace-updates/20261125-forward-settlement/nov25/evidence.tar.gz
+            /workspace-updates/20261125-j1-stage-windows/registration/
+            /workspace-updates/20261125-j1-stage-windows/nov25/
+            /workspace-updates/20261125-r13-domestic-form/replay/forecasts.tar.gz
+            /workspace-updates/20261125-r13-domestic-form/forward/first-issues.tar.gz
+            /workspace-updates/20261125-r13-domestic-form/inputs/domestic.tar.gz
+            /workspace-updates/20261125-r13-domestic-form/manifest.json
+            /workspace-updates/20261126-europe-first-display/capture-plan/round1.json
+            /workspace-updates/20261126-europe-first-display/capture-plan/round2.json
+            /workspace-updates/20261126-europe-first-display/registration/
+            /workspace-updates/20261126-europe-first-display/calendar/captures.json
+            /workspace-updates/20261126-europe-first-display/calendar/uel-2026-12-10.json.gz
+            /workspace-updates/20261126-europe-first-display/calendar/uecl-2026-12-10.json.gz
+            /workspace-updates/20261126-europe-first-display/calendar/uefa-uel.json.gz
+            /workspace-updates/20261126-europe-first-display/calendar/uefa-uel-crosswalk.json
+            /workspace-updates/20261126-europe-first-display/calendar/uefa-uecl.json.gz
+            /workspace-updates/20261126-europe-first-display/calendar/uefa-uecl-crosswalk.json
+            /workspace-updates/20261126-europe-first-display/prematch/uecl-process/captures.json
+            /workspace-updates/20261126-europe-first-display/prematch/uecl-process/match-5804283.json.gz
+            /workspace-updates/20261126-europe-first-display/prematch/uecl-process/match-5804302.json.gz
+            /workspace-updates/20261126-europe-first-display/prematch/venue-opening/verified.json
+            /workspace-updates/20261126-europe-first-display/publication/
+            /workspace-updates/20261126-j1-december-windows/registration/
+            /workspace-updates/20261126-j1-forward-result-review/nov25-state/
+            /workspace-updates/20261126-r26-j1-first-stage/nov28_29/
+            /workspace-updates/20261126-r26-j1-first-stage/evidence/public-source-snapshots.tar.gz
+            /workspace-updates/20261126-r28-j1-process-forward/issued/
+            /workspace-updates/20261126-r30-europe-score-dispersion/protocol.json
+            /workspace-updates/20261126-r34-europe-winning-margin/issued/
+            /workspace-updates/20261126-r38-europe-domestic-opponents/issued/
+            /workspace-updates/20261127-europe-round1-review/j1-capture-plan.json
+            /workspace-updates/20261127-europe-round1-review/review-freeze.json
+            /workspace-updates/20261127-europe-round1-review/settlement/report.json
+            /workspace-updates/20261127-j1-december-evidence/kickoff-packet.json
+            /workspace-updates/20261127-j1-december-evidence/official/
+            /workspace-updates/20261127-j1-december-readiness/prepared/team-ids.json
+            /workspace-updates/20261127-j1-official-kickoff/kickoff-packet.json
+            /workspace-updates/20261127-j1-official-kickoff/pregame/
+            /workspace-updates/20261127-r42-j1-fixed-first-backups/issued/
+            /workspace-updates/20261127-r42-j1-fixed-first-backups/SHA256SUMS
+            /workspace-updates/20261127-r42-j1-fixed-first-backups/replay/history.jsonl.gz
+            /workspace-updates/20261127-r42-j1-fixed-first-backups/replay/validation.jsonl.gz
+            /workspace-updates/20261127-r45-j1-four-goal-path/SHA256SUMS
+            /workspace-updates/20261127-r45-j1-four-goal-path/replay/forecasts.jsonl.gz
+            /workspace-updates/20261127-r45-j1-four-goal-path/replay/validation.jsonl.gz
+            /workspace-updates/20261127-r46-j1-process-at-fixed-total/issued/
+            /workspace-updates/20261127-r49-j1-season-chance-rates/issued/
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kaka597000/Football-Analysis
+          path: source
+          ref: f73b7e6fe9da7c542c46a69dd92fcf8739a79526
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kaka597000/Football-Analysis
+          path: r13-source
+          ref: f3f3f41673492b43b3d44770e4de76d8571fccb3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: source/requirements.txt
+      - run: python -m pip install -r source/requirements.txt
+      - name: Verify stored evidence and replay the original windows
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          (cd "$bundle" && sha256sum -c SHA256SUMS)
+          PYTHONPATH=source/runtime python -B "$bundle/verify.py" --data-root inputs > "$RUNNER_TEMP/verified.json"
+          cmp "$bundle/verified.json" "$RUNNER_TEMP/verified.json"
+      - name: Replay five verified J1 weekend results
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          day="$bundle/j1-weekend-results/20261128"
+          out="$RUNNER_TEMP/j1-weekend-20261128"
+          PYTHONPATH=source/runtime python -B "$day/replay.py" --original-data inputs \
+            --wave-bundle "$day" --checkpoint-bundle "$bundle" --out "$out" \
+            --at 2026-11-28T10:45:52+00:00
+          for file in review.json first-window.json normalized-results.jsonl; do
+            cmp "$day/$file" "$out/$file"
+          done
+      - name: Verify remaining-window market readiness
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/market-readiness-20261128
+          PYTHONPATH=source/runtime python -B "$folder/verify.py" --data-root inputs > "$RUNNER_TEMP/market-readiness.json"
+          cmp "$folder/verified.json" "$RUNNER_TEMP/market-readiness.json"
+      - name: Replay the European market collector on retained sources
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/europe-market-collector-20261128
+          out="$RUNNER_TEMP/europe-market-collector"
+          PYTHONPATH=source/runtime python -B "$folder/prepare.py" --original-data inputs --source source --out "$out"
+          for file in fixtures-uel.json fixtures-uecl.json team-ids.json replay.json; do
+            cmp "$folder/$file" "$out/$file"
+          done
+      - name: Replay the fixed R13 price-input comparison
+        run: |
+          python -m pip install lightgbm==4.6.0 pandas==3.1.0
+          folder=audit/workspace-updates/20261127-phase-one-evidence/europe-market-fallback-study-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/replay.py" --data-root inputs > "$RUNNER_TEMP/r13-market-ablation.json"
+          cmp "$folder/verified.json" "$RUNNER_TEMP/r13-market-ablation.json"
+      - name: Replay the R13 domestic results coverage audit
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/europe-r13-domestic-refresh-20261128
+          out="$RUNNER_TEMP/r13-domestic-refresh"
+          PYTHONPATH=r13-source/runtime python -B "$folder/replay.py" --data-root inputs --out "$out"
+          for file in verified.json known-league-delta.jsonl new-league-delta.jsonl october-league-delta.jsonl; do
+            cmp "$folder/$file" "$out/$file"
+          done
+      - name: Replay the fixed R13 market-input comparison across historical dates
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/europe-r13-temporal-market-20261128
+          out="$RUNNER_TEMP/r13-temporal-market"
+          PYTHONPATH=r13-source/runtime python -B "$folder/replay.py" --data-root inputs --out "$out"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/$file" "$out/$file"
+          done
+      - name: Rehearse the registered UEL price inputs and locked R13 recipes
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/europe-r13-market-inputs-20261128
+          PYTHONPATH=source/runtime python -B "$folder/rehearse.py" --data-root inputs --out "$RUNNER_TEMP/uel-prices.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/rehearse_model.py" --data-root inputs --out "$RUNNER_TEMP/uel-model.json"
+          cmp "$folder/verified-prices.json" "$RUNNER_TEMP/uel-prices.json"
+          cmp "$folder/verified-model.json" "$RUNNER_TEMP/uel-model.json"
+      - name: Replay the fixed Big Five dispersion study and weekend prior issues
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-total-shape"
+          PYTHONPATH=r13-source/runtime python -B "$folder/replay.py" --data-root inputs --out "$out"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/$file" "$out/$file"
+          done
+          PYTHONPATH=r13-source/runtime python -B "$folder/weekend.py" --data-root inputs --out "$RUNNER_TEMP/big5-weekend.json"
+          cmp "$folder/weekend.json" "$RUNNER_TEMP/big5-weekend.json"
+      - name: Rehearse Big Five result evidence and actual-kickoff settlement
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_rehearsal.py" --data-root inputs --out "$RUNNER_TEMP/big5-settlement.json"
+          cmp "$folder/settlement-check/verified.json" "$RUNNER_TEMP/big5-settlement.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/capture_check.py"
+          PYTHONPATH=r13-source/runtime python -B "$folder/process_check.py" --out "$RUNNER_TEMP/big5-recent-process.json" \
+            --union-coverage-out "$RUNNER_TEMP/big5-union-coverage.json"
+          cmp "$folder/recent-process/verified.json" "$RUNNER_TEMP/big5-recent-process.json"
+          cmp "$folder/recent-process/union-exclusions/verified.json" "$RUNNER_TEMP/big5-union-coverage.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/opening_progress.py" --out "$RUNNER_TEMP/big5-opening.json"
+          cmp "$folder/opening-live/verified.json" "$RUNNER_TEMP/big5-opening.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/opening_progress.py" \
+            --archive opening-frosinone --out "$RUNNER_TEMP/big5-frosinone-start.json"
+          cmp "$folder/opening-frosinone/verified.json" "$RUNNER_TEMP/big5-frosinone-start.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" --out "$RUNNER_TEMP/big5-bundesliga-start.json"
+          cmp "$folder/opening-bundesliga/verified.json" "$RUNNER_TEMP/big5-bundesliga-start.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" \
+            --archive opening-premier-league --out "$RUNNER_TEMP/big5-premier-league-start.json"
+          cmp "$folder/opening-premier-league/verified.json" "$RUNNER_TEMP/big5-premier-league-start.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/kickoff_wave.py" \
+            --archive opening-malaga --out "$RUNNER_TEMP/big5-malaga-start.json"
+          cmp "$folder/opening-malaga/verified.json" "$RUNNER_TEMP/big5-malaga-start.json"
+      - name: Replay Big Five first-score reordering and additional local firsts
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-first-order"
+          PYTHONPATH=r13-source/runtime python -B "$folder/first_order.py" --data-root inputs --out "$out"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/first-order/$file" "$out/$file"
+          done
+          at=$(jq -r .recorded_at "$folder/first-order/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-settlement-additions.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match | to_entries[] | select(.value.registered_firsts | contains(["Current","Test"])) | .key] | sort) ==
+            ["espn:401875081","espn:401882796","espn:401884723"] and
+            (.per_match["espn:401875081"].registered_firsts | index("综合") | not)' "$RUNNER_TEMP/big5-settlement-additions.json"
+          at=$(gzip -dc "$folder/comprehensive/frosinone-parma/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-frosinone-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401875081"].score_and_direction["综合"].top3 == ["1-0","2-0","1-1"]' "$RUNNER_TEMP/big5-frosinone-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-native-coverage.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 12 and
+            ([.per_match[] | select(.cohort == "eng.1" and (.registered_firsts | contains(["Current","Test"])))] | length) == 8 and
+            .per_match["espn:401876394"].score_and_direction.Current.top3 == ["1-1","0-1","1-2"] and
+            .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"] and
+            (.per_match["espn:401884723"].registered_firsts | index("综合") | not)' "$RUNNER_TEMP/big5-native-coverage.json"
+          at=$(gzip -dc "$folder/comprehensive/mainz-union/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-mainz-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884723"].score_and_direction["综合"].top3 == ["1-1","2-1","2-0"] and
+            .per_match["espn:401884723"].score_and_direction["综合"].wdl == "home" and
+            .per_match["espn:401884723"].score_and_direction.Current.primary == "2-1" and
+            .per_match["espn:401884723"].score_and_direction.Test.primary == "1-1"' "$RUNNER_TEMP/big5-mainz-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-germany/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-germany-coverage.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 15 and
+            .per_match["espn:401884719"].score_and_direction.Current.top3 == ["1-1","1-0","0-1"] and
+            .per_match["espn:401884721"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"] and
+            .per_match["espn:401884722"].score_and_direction.Current.top3 == ["1-2","1-3","0-2"] and
+            (.per_match["espn:401884722"].registered_firsts | index("综合") | not)' "$RUNNER_TEMP/big5-germany-coverage.json"
+          at=$(gzip -dc "$folder/comprehensive/hamburg-bayern/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-hamburg-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884722"].score_and_direction["综合"].top3 == ["1-2","0-2","1-1"] and
+            .per_match["espn:401884722"].score_and_direction["综合"].wdl == "away" and
+            .per_match["espn:401884722"].score_and_direction.Test.top3 == ["1-2","1-3","0-2"]' "$RUNNER_TEMP/big5-hamburg-comprehensive.json"
+          at=$(gzip -dc "$folder/evening-display/batch.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-evening-preview.json"
+          jq -e '.registered == 20 and .official_display_eligible == 0 and .local_verified_finals == 0 and
+            .selected_ids_in_order == ["espn:401884722","espn:401874977","espn:401884723"] and
+            .selected_comparison.population == 3 and .selected_comparison.tracks.preview.metrics.wdl.eligible == 0' \
+            "$RUNNER_TEMP/big5-evening-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-inter-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 16 and
+            .per_match["espn:401874977"].score_and_direction["综合"].top3 == ["2-0","2-1","1-0"]' "$RUNNER_TEMP/big5-inter-comprehensive.json"
+          at=$(gzip -dc "$folder/comprehensive/manchester-brentford/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-english-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401879226"].score_and_direction["综合"].top3 == ["1-1","2-1","1-0"] and
+            .per_match["espn:401879227"].score_and_direction["综合"].top3 == ["1-0","1-1","2-0"] and
+            .per_match["espn:401879227"].score_and_direction.Current.top3 == ["1-0","2-0","1-1"]' "$RUNNER_TEMP/big5-english-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-malaga/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-malaga-current-test.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 17 and
+            .per_match["espn:401882790"].score_and_direction.Current.top3 == ["1-1","1-0","0-1"] and
+            .per_match["espn:401882790"].score_and_direction.Test.top3 == ["1-1","1-0","0-1"]' "$RUNNER_TEMP/big5-malaga-current-test.json"
+          at=$(gzip -dc "$folder/comprehensive/angers-lens/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-angers-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401876394"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-2"],"wdl":"away"} and
+            .per_match["espn:401876394"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' "$RUNNER_TEMP/big5-angers-comprehensive.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-late-night/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-late-night-firsts.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            ([.per_match[] | select(.registered_firsts | contains(["Current","Test"]))] | length) == 20 and
+            .per_match["espn:401874826"].score_and_direction.Current.top3 == ["1-1","0-1","1-0"] and
+            .per_match["espn:401874826"].score_and_direction.Test.top3 == ["1-1","0-1","1-0"] and
+            .per_match["espn:401882793"].score_and_direction.Current.top3 == ["1-1","1-2","2-1"] and
+            .per_match["espn:401884726"].score_and_direction.Current.top3 == ["2-1","1-1","3-1"] and
+            .per_match["espn:401884726"].score_and_direction.Test.top3 == ["2-1","3-1","1-1"]' "$RUNNER_TEMP/big5-late-night-firsts.json"
+          torino="$folder/comprehensive/torino-lazio/first.json.gz"
+          at=$(gzip -dc "$torino" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-torino-first.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401874826"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-0"],"wdl":"away"}' \
+            "$RUNNER_TEMP/big5-torino-first.json"
+          gzip -dc "$torino" | jq -e '.payload.lineup_evidence.xi |
+            .home.formation == null and .home.provider_formations == {"espn":"4-2-3-1","fotmob":"4-3-2-1"} and
+            .away.formation == "4-3-3" and (.home.players | length) == 11 and (.away.players | length) == 11'
+          at=$(gzip -dc "$folder/comprehensive/stuttgart-frankfurt/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-0130-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401884726"].score_and_direction["综合"] == {"primary":"2-1","top3":["2-1","1-1","3-1"],"wdl":"home"} and
+            .per_match["espn:401882793"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","0-1","1-2"],"wdl":"away"} and
+            .per_match["espn:401882793"].score_and_direction.Test.top3 == ["1-1","1-2","2-1"]' \
+            "$RUNNER_TEMP/big5-0130-comprehensive.json"
+          at=$(gzip -dc "$folder/comprehensive/ipswich-aston-villa/first.json.gz" | jq -r .recorded_at)
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-ipswich-comprehensive.json"
+          jq -e '.registered == 31 and .verified_finals == 0 and
+            .per_match["espn:401878752"].score_and_direction["综合"] == {"primary":"1-1","top3":["1-1","1-2","2-1"],"wdl":"away"} and
+            .per_match["espn:401878752"].score_and_direction.Current.top3 == ["1-1","2-1","1-2"]' \
+            "$RUNNER_TEMP/big5-ipswich-comprehensive.json"
+      - name: Replay Big Five score-rank attribution and the Serie A forward comparison
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_diagnostics.py" --out "$RUNNER_TEMP/big5-rank-diagnostics.json"
+          cmp "$folder/score-ranks/verified.json" "$RUNNER_TEMP/big5-rank-diagnostics.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" --out "$RUNNER_TEMP/big5-serie-a-plan.json"
+          cmp "$folder/score-ranks/serie-a-forward.json" "$RUNNER_TEMP/big5-serie-a-plan.json"
+          at=$(jq -r .recorded_at "$folder/score-ranks/serie-a-forward-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-serie-a-initial-review.json"
+          jq -e '.registered == 5 and .registered_switches == 2 and .eligible_finals == 0' "$RUNNER_TEMP/big5-serie-a-initial-review.json"
+      - name: Replay the early dual-source weekend finals and fixed recommendations
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-betis --out "$RUNNER_TEMP/big5-first-final.json"
+          cmp "$folder/final-betis/verified.json" "$RUNNER_TEMP/big5-first-final.json"
+          jq -e '.registered == 31 and .verified_finals == 1 and
+            .final_fixtures["espn:401882796"].actual == [0,1] and
+            .local_evening_preview.local_verified_finals == 0' "$RUNNER_TEMP/big5-first-final.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-frosinone --out "$RUNNER_TEMP/big5-second-final.json"
+          cmp "$folder/final-frosinone/verified.json" "$RUNNER_TEMP/big5-second-final.json"
+          jq -e '.registered == 31 and .verified_finals == 2 and
+            .final_fixtures["espn:401875081"].actual == [3,0] and
+            .final_fixtures["espn:401875081"].actual_kickoff_at == null and
+            .final_fixtures["espn:401875081"].source_evidence.kickoff_window ==
+              {"earliest":"2026-11-28T14:02:07+00:00","latest":"2026-11-28T14:02:08+00:00","espn_event_id":"55778315"} and
+            .local_evening_preview.already_started_at_local_freeze == ["espn:401882796","espn:401875081"]' \
+            "$RUNNER_TEMP/big5-second-final.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-frosinone/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/rank_forward.py" \
+            --evidence-root "$folder" --receipts "$folder/final-frosinone/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-first-serie-a-forward.json"
+          cmp "$folder/final-frosinone/serie-a-forward.json" "$RUNNER_TEMP/big5-first-serie-a-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-bundesliga --out "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          cmp "$folder/final-bundesliga/verified.json" "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          jq -e '.registered == 31 and .verified_finals == 6 and
+            .league_progress["ger.1"].two_source_finals == 4 and
+            .league_progress["fra.1"].verified_actual_starts == 1 and
+            .final_fixtures["espn:401884719"].actual == [8,1] and
+            .final_fixtures["espn:401884722"].actual == [0,0] and
+            .final_fixtures["espn:401884723"].actual == [2,1]' "$RUNNER_TEMP/big5-bundesliga-finals.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-bundesliga/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-bundesliga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          cmp "$folder/final-bundesliga/evening-preview.json" "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 4 and .official_display_eligible == 0 and
+            .by_league["ger.1"].population == 5 and .by_league["ger.1"].settled_population == 4 and
+            .selected_comparison.population == 3 and .selected_comparison.settled_population == 2 and
+            .selected_comparison.tracks.preview.metrics.score_top1.eligible == 2 and
+            .selected_comparison.tracks.preview.metrics.score_top3.eligible == 2 and
+            .selected_comparison.tracks.preview.metrics.wdl.eligible == 2 and
+            .by_league["ger.1"].paired.score_top1.gained == 0 and
+            .by_league["ger.1"].paired.score_top1.lost == 1 and
+            .by_league["ger.1"].paired.score_top1.net_hits == -1 and
+            .by_league["ger.1"].paired.score_top3.net_hits == 0 and
+            .selected["espn:401874977"].first_hit == null' "$RUNNER_TEMP/big5-bundesliga-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-premier-league --out "$RUNNER_TEMP/big5-epl-finals.json"
+          cmp "$folder/final-premier-league/verified.json" "$RUNNER_TEMP/big5-epl-finals.json"
+          jq -e '.registered == 31 and .verified_finals == 8 and
+            .league_progress["eng.1"].registered == 8 and .league_progress["eng.1"].two_source_finals == 2 and
+            .final_fixtures["espn:401879226"].actual == [0,4] and
+            .final_fixtures["espn:401879227"].actual == [3,0] and
+            .settled_leagues["eng.1"].tracks["综合"].metrics.wdl.hits == 1 and
+            .settled_leagues["eng.1"].tracks["综合"].metrics.wdl.eligible == 2' "$RUNNER_TEMP/big5-epl-finals.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-premier-league/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-premier-league/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-epl-preview.json"
+          cmp "$folder/final-premier-league/evening-preview.json" "$RUNNER_TEMP/big5-epl-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 6 and .official_display_eligible == 0 and
+            .by_league["eng.1"].settled_population == 2 and
+            .by_league["eng.1"].tracks.preview.metrics.wdl.eligible == 0 and
+            .by_league["eng.1"].paired.score_top1.net_hits == 0 and
+            .by_league["eng.1"].paired.score_top3.net_hits == 0 and
+            .selected_comparison.settled_population == 2' "$RUNNER_TEMP/big5-epl-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive final-malaga --out "$RUNNER_TEMP/big5-malaga-final.json"
+          cmp "$folder/final-malaga/verified.json" "$RUNNER_TEMP/big5-malaga-final.json"
+          jq -e '.registered == 31 and .verified_finals == 9 and
+            .league_progress["esp.1"].registered == 6 and .league_progress["esp.1"].two_source_finals == 2 and
+            .league_progress["ita.1"].verified_actual_starts == 2 and
+            .final_fixtures["espn:401882790"].actual == [3,4] and
+            .final_fixtures["espn:401882790"].actual_kickoff_at == "2026-11-28T15:16:14+00:00" and
+            .settled_leagues["esp.1"].tracks.R7.metrics.wdl.hits == 1' "$RUNNER_TEMP/big5-malaga-final.json"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-malaga/review-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/evening_display.py" \
+            --evidence-root "$folder" --receipts "$folder/final-malaga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          cmp "$folder/final-malaga/evening-preview.json" "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          jq -e '.registered == 20 and .local_verified_finals == 7 and .official_display_eligible == 0 and
+            .by_league["esp.1"].settled_population == 1 and
+            .by_league["esp.1"].paired.score_top1.net_hits == 0 and
+            .selected_comparison.settled_population == 2' "$RUNNER_TEMP/big5-final-malaga-preview.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder" --receipts "$folder/final-malaga/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-torino-kickoff.json"
+          jq -e '.per_match["espn:401874826"].actual == null and
+            .per_match["espn:401874826"].actual_kickoff_at == "2026-11-28T17:01:53+00:00" and
+            .per_match["espn:401874826"].score_and_direction["综合"].top3 == ["1-1","0-1","1-0"]' \
+            "$RUNNER_TEMP/big5-torino-kickoff.json"
+      - name: Replay the fixed 0–1 coverage alternatives
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          target="$RUNNER_TEMP/big5-away-clean-sheet"
+          PYTHONPATH=r13-source/runtime python -B "$folder/away_clean_sheet.py" --data-root inputs --out "$target"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/away-clean-sheet/$file" "$target/$file"
+          done
+      - name: Replay first-score ordering by total-goal median and the English and French comparison
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          target="$RUNNER_TEMP/big5-total-median"
+          PYTHONPATH=r13-source/runtime python -B "$folder/total_median.py" --data-root inputs --out "$target"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/total-median/$file" "$target/$file"
+          done
+          PYTHONPATH=r13-source/runtime python -B "$folder/total_median_forward.py" --data-root inputs \
+            --out "$RUNNER_TEMP/big5-total-median-forward.json"
+          cmp "$folder/total-median/forward.json" "$RUNNER_TEMP/big5-total-median-forward.json"
+          at=$(jq -r .recorded_at "$folder/total-median/forward-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/total_median_forward.py" --data-root inputs \
+            --evidence-root "$folder/settlement-check" --receipts "$folder/settlement-check/pending-receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-total-median-empty.json"
+          jq -e '.registered == 31 and .compared_leagues["eng.1"].eligible == 6 and
+            .compared_leagues["eng.1"].switched == 0 and .compared_leagues["eng.1"].switches == null and
+            .compared_leagues["fra.1"].eligible == 6 and .compared_leagues["fra.1"].switched == 1 and
+            all(.compared_leagues[]; .eligible_finals == 0 and .settled_switches == 0)' "$RUNNER_TEMP/big5-total-median-empty.json"
+      - name: Verify the three overnight kickoff clocks and complete two-model coverage
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" \
+            --archive opening-0130 --out "$RUNNER_TEMP/big5-three-kickoffs.json"
+          cmp "$folder/opening-0130/verified.json" "$RUNNER_TEMP/big5-three-kickoffs.json"
+          at=$(jq -r .recorded_at "$folder/native-coverage-sunday/native-firsts-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/settlement_additions.py" \
+            --evidence-root "$folder" --receipts "$folder/opening-0130/receipts.json" \
+            --at "$at" --out "$RUNNER_TEMP/big5-complete-native-coverage.json"
+          jq -e '.registered == 31 and .verified_finals == 9 and
+            ([.competitions[].verified_actual_starts] | add) == 14 and
+            all(.per_match[].score_and_direction; has("Current") and has("Test")) and
+            .per_match["espn:401878752"].actual_kickoff_at == "2026-11-28T17:30:26+00:00" and
+            .per_match["espn:401882793"].actual_kickoff_at == "2026-11-28T17:30:55+00:00" and
+            .per_match["espn:401884726"].actual_kickoff_at == "2026-11-28T17:30:20+00:00"' \
+            "$RUNNER_TEMP/big5-complete-native-coverage.json"
+      - name: Replay league-specific exact-score frequency calibration
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          target="$RUNNER_TEMP/big5-score-frequency"
+          PYTHONPATH=r13-source/runtime python -B "$folder/score_frequency.py" --data-root inputs --out "$target"
+          for file in verified.json fixtures.jsonl.gz; do
+            cmp "$folder/score-frequency/$file" "$target/$file"
+          done
+          jq -e '.fitted == 802 and .evaluated == 1450 and
+            (.leagues | length) == 5 and all(.leagues[]; .passes_historical_screen == false)' "$target/verified.json"
+      - name: Replay the overnight provider-clock input comparison
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-overnight-market-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/overnight_market.py" --data-root inputs --out "$out"
+          cmp "$folder/overnight-market/forward.json" "$out"
+          jq -e '.original_registered == 31 and .subset_registered == 6 and
+            .eligible_market_pairs == 6 and .strict_bookmaker_native_clock_verified == false and
+            ([.fixtures[] | select(.forecast.new_1x2.primary != .forecast.new_pair.primary)] | length) == 4' "$out"
+          at=$(jq -r .recorded_at "$folder/overnight-market/forward-freeze.json")
+          PYTHONPATH=r13-source/runtime python -B "$folder/overnight_market.py" --data-root inputs \
+            --receipts "$folder/opening-0130/receipts.json" --at "$at" --out "$RUNNER_TEMP/big5-overnight-market-pending.json"
+          jq -e '.original_registered == 31 and .subset_registered == 6 and .strict_market_eligible == 0 and
+            all(.leagues[]; .verified_finals == 0)' "$RUNNER_TEMP/big5-overnight-market-pending.json"
+      - name: Replay the first Ligue 1 final and its prospective score-order comparison
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-angers-final.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/final_snapshot.py" --archive final-angers --out "$out"
+          cmp "$folder/final-angers/verified.json" "$out"
+          jq -e '.registered == 31 and .verified_finals == 10 and .league_progress["fra.1"].two_source_finals == 1 and
+            .final_fixtures["espn:401876394"].actual == [2,5] and
+            .final_fixtures["espn:401876394"].source_evidence.kickoff_window ==
+              {"earliest":"2026-11-28T16:15:14+00:00","latest":"2026-11-28T16:15:15+00:00","espn_event_id":"55798074"} and
+            all(.settled_leagues["fra.1"].tracks[]; .metrics.score_top1.hits == 0 and .metrics.score_top3.hits == 0)' "$out"
+          at=$(jq -r .fixture.cutoff_at "$folder/final-angers/review-freeze.json")
+          out="$RUNNER_TEMP/big5-angers-total-median.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/total_median_forward.py" --data-root inputs \
+            --evidence-root "$folder" --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/final-angers/total-median-forward.json" "$out"
+          jq -e '.registered == 31 and .compared_leagues["fra.1"].eligible == 6 and
+            .compared_leagues["fra.1"].eligible_finals == 1 and
+            .compared_leagues["fra.1"].settled_switches == 0 and .compared_leagues["eng.1"].eligible_finals == 0' "$out"
+      - name: Verify the two native HKJC pools and their observed timestamps
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-hkjc-native-hil.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/hkjc_totals.py" --out "$out"
+          cmp "$folder/overnight-market/hkjc/verified-hil.json" "$out"
+          jq -e '.native_complete_main_lines == 2 and .fresh_native_pool_clock_coverage == 0 and
+            .strict_original_pick_quote_coverage == 0 and all(.per_fixture[]; .line == "3.5" and .pool_clock_age_seconds > 151200)' "$out"
+      - name: Replay the later three-match assessment independently
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          at=$(jq -r .fixture.cutoff_at "$folder/final-angers/review-freeze.json")
+          out="$RUNNER_TEMP/big5-evening-request-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/latest_selection.py" --evidence-root "$folder" \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/evening-request-0144/pending.json" "$out"
+          jq -e '.original_registered == 31 and (.request_scope | length) == 5 and .settled_selected == 0 and
+            .selected_ids_in_order == ["espn:401876387","espn:401874977","espn:401876388"] and
+            .independent_first_delivery_verified == 0 and .strict_market_eligible == 0 and
+            .selected["espn:401874977"].comprehensive_revision == 2 and
+            .selected["espn:401874977"].forecasts.later_comprehensive.primary == "2-1"' "$out"
+      - name: Verify two prospective windows for exact first-score agreement
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-paired-first-agreement-plan.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/paired_first_agreement.py" --out "$out"
+          cmp "$folder/paired-first-agreement/forward.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and (.excluded | length) == 14 and
+            ([.windows.overnight[].eligible] | add) == 6 and ([.windows.daytime[].eligible] | add) == 11 and
+            ([.fixtures[] | select(.switched)] | length) == 1 and .fixtures["espn:401874992"].switched' "$out"
+          at=$(jq -r .recorded_at "$folder/paired-first-agreement/forward-freeze.json")
+          out="$RUNNER_TEMP/big5-paired-first-agreement-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/paired_first_agreement.py" \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/paired-first-agreement/pending.json" "$out"
+          jq -e 'all(.fixture_evidence[]; .eligible_final == false) and .strict_market_eligible == 0' "$out"
+      - name: Replay home and away goal-rate calibration and both prospective distributions
+        env:
+          OPENBLAS_CORETYPE: Haswell
+          NPY_DISABLE_CPU_FEATURES: AVX512F
+        run: |
+          folder=audit/workspace-updates/20261127-phase-one-evidence/big5-total-shape-20261128
+          out="$RUNNER_TEMP/big5-goal-rate-development"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_calibration.py" --data-root inputs --out "$out"
+          for file in fit.json verified.json fixtures.jsonl.gz; do
+            cmp "$folder/goal-rate-calibration/$file" "$out/$file"
+          done
+          jq -e '.fitted == 802 and .evaluated == 1450 and all(.leagues[]; .passed_later_window == false) and
+            .leagues["eng.1"].evaluation_net == {"score_top1":1,"score_top3":-2}' "$out/verified.json"
+          out="$RUNNER_TEMP/big5-goal-rate-forward.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_forward.py" --data-root inputs --out "$out"
+          cmp "$folder/goal-rate-calibration/forward.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and (.excluded | length) == 14 and
+            ([.fixtures[]|select(.forecast.r7.primary != .forecast.rate.primary)]|length) == 2 and
+            ([.fixtures[]|select((.forecast.r7.top3|sort) != (.forecast.rate.top3|sort))]|length) == 4 and
+            ([.fixtures[]|select(.forecast.r7.primary != .forecast.two_pace.primary)]|length) == 2 and
+            ([.fixtures[]|select((.forecast.r7.top3|sort) != (.forecast.two_pace.top3|sort))]|length) == 7' "$out"
+          at=$(jq -r .recorded_at "$folder/goal-rate-calibration/forward-freeze.json")
+          out="$RUNNER_TEMP/big5-goal-rate-pending.json"
+          PYTHONPATH=r13-source/runtime python -B "$folder/goal_rate_forward.py" --data-root inputs \
+            --receipts "$folder/final-angers/receipts.json" --at "$at" --out "$out"
+          cmp "$folder/goal-rate-calibration/pending.json" "$out"
+          jq -e '.registered == 31 and .eligible == 17 and .strict_market_eligible == 0 and
+            all(.fixture_results[]; .eligible_final == false)' "$out"
+      - name: Replay the complete November 28 evening and both original shortlists
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          folder="$bundle/big5-total-shape-20261128"
+          archive="$folder/final-evening-20"
+          out="$RUNNER_TEMP/nov28-all"
+          mkdir -p "$out"
+          export PYTHONPATH=r13-source/runtime
+          python -B "$folder/final_snapshot.py" --archive final-evening-20 --out "$out/verified.json"
+          python -B "$folder/evening_review.py" --archive final-evening-20 --out "$out/matchday.json"
+          at=$(jq -r .fixture.cutoff_at "$archive/review-freeze.json")
+          args=(--receipts "$archive/receipts.json" --at "$at")
+          python -B "$folder/latest_selection.py" --evidence-root "$folder" "${args[@]}" --out "$out/later-shortlist.json"
+          python -B "$folder/rank_forward.py" --evidence-root "$folder" "${args[@]}" --out "$out/serie-a-forward.json"
+          python -B "$folder/total_median_forward.py" --data-root inputs --evidence-root "$folder" "${args[@]}" --out "$out/total-median-forward.json"
+          python -B "$folder/paired_first_agreement.py" "${args[@]}" --out "$out/paired-agreement.json"
+          python -B "$folder/overnight_market.py" --data-root inputs "${args[@]}" --out "$out/overnight-market.json"
+          python -B "$folder/goal_rate_forward.py" --data-root inputs "${args[@]}" --out "$out/goal-rate-forward.json"
+          for file in "$out"/*.json; do cmp "$archive/$(basename "$file")" "$file"; done
+          python -B "$bundle/matchday-review-20261128/verify_other.py" --out "$out/other-results.json"
+          cmp "$bundle/matchday-review-20261128/other-results.json" "$out/other-results.json"
+      - name: Replay all ten original J1 fixtures after the last regulation final
+        run: |
+          bundle=audit/workspace-updates/20261127-phase-one-evidence
+          sat="$bundle/j1-weekend-results/20261128"
+          sun="$bundle/j1-weekend-results/20261129"
+          waves="$RUNNER_TEMP/j1-sat-sun"
+          out="$RUNNER_TEMP/j1-all-ten"
+          mkdir -p "$waves/captures"
+          cp -R "$sat/captures/." "$waves/captures"
+          cp -R "$sun/captures/." "$waves/captures"
+          at=$(jq -r .at "$sun/review.json")
+          PYTHONPATH=source/runtime python -B "$sat/replay.py" --original-data inputs --wave-bundle "$waves" \
+            --checkpoint-bundle "$bundle" --out "$out" --at "$at"
+          for file in review.json first-window.json normalized-results.jsonl; do cmp "$sun/$file" "$out/$file"; done
