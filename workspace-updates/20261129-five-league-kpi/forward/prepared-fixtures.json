@@ -1,0 +1,543 @@
+[
+  {
+    "age": "senior",
+    "away": "espn:105",
+    "away_name": "Atalanta",
+    "cohort": "ita.1",
+    "competition": "ita.1",
+    "cutoff_at": "2026-11-29T14:01:52.787356+00:00",
+    "date": "2026-11-30",
+    "espn_season_type": 14240,
+    "espn_status": "STATUS_SCHEDULED",
+    "espn_status_completed": false,
+    "espn_status_state": "pre",
+    "fixture_evidence": {
+      "captured_at": "2026-11-29T13:55:18.523720+00:00",
+      "file": "raw/espn-scoreboard-ita.1-20261130.json",
+      "receipt": "raw/espn-scoreboard-ita.1-20261130.receipt.json",
+      "requested_at": "2026-11-29T13:55:18.318047+00:00",
+      "sha256": "cfe9784134d77e2b6148477a2eb48bf5f7205fa48de440ca3025159928c4ecae",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130"
+    },
+    "game_date": "2026-11-30",
+    "gender": "men",
+    "home": "espn:113",
+    "home_name": "Lecce",
+    "identity_verified": true,
+    "kickoff": "2026-11-30T17:30:00+00:00",
+    "kickoff_at": "2026-11-30T17:30:00+00:00",
+    "market_availability": "NO_FRESH_VERIFIED_TOTAL",
+    "market_capture_clock": {
+      "bookmaker_native_quote_clock_observed": false,
+      "query_time_role": "Raw HTTP response retrieval",
+      "quote_clock_class": "provider_row_as_of",
+      "quote_clock_source": "InferSports odds[].as_of",
+      "response_as_of_role": "Event-level provider envelope clock; unused for row admission"
+    },
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:18.523720+00:00",
+        "file": "raw/espn-scoreboard-ita.1-20261130.json",
+        "receipt": "raw/espn-scoreboard-ita.1-20261130.receipt.json",
+        "requested_at": "2026-11-29T13:55:18.318047+00:00",
+        "sha256": "cfe9784134d77e2b6148477a2eb48bf5f7205fa48de440ca3025159928c4ecae",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130"
+      },
+      "event_id": "evt_RVZX8BNK",
+      "events": {
+        "captured_at": "2026-11-29T13:57:54.776439+00:00",
+        "file": "raw/infer-events-ita.1-2026-11-30.json",
+        "receipt": "raw/infer-events-ita.1-2026-11-30.receipt.json",
+        "requested_at": "2026-11-29T13:57:53.908386+00:00",
+        "sha256": "ea2b8eb6ee5f052f2e041835b59eaaddac24c7dbac57c2b5a1c6387380df1c61",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_QXCSBRME&date=2026-11-30&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:57:56.134200+00:00",
+        "file": "raw/infer-evt_RVZX8BNK-odds.json",
+        "receipt": "raw/infer-evt_RVZX8BNK-odds.receipt.json",
+        "requested_at": "2026-11-29T13:57:55.783821+00:00",
+        "sha256": "d60e8c281b3fb192349ec80c94c6a4c90f974bea4603adc98f75e4ec355a51c7",
+        "url": "https://api.infersports.dev/v1/events/evt_RVZX8BNK/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "Atalanta",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_ARKX7VJ8",
+          "provider_name": "Atalanta"
+        },
+        "home": {
+          "espn_name": "Lecce",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_BMHVP29M",
+          "provider_name": "Lecce"
+        }
+      }
+    },
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "market_snapshots": [
+      {
+        "bookmaker": "m8bet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.84,
+          "draw": 3.75,
+          "home": 3.7
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875095",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_RVZX8BNK",
+        "query_time": "2026-11-29T13:57:56.134200+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:38:04Z",
+        "source_sha256": "d60e8c281b3fb192349ec80c94c6a4c90f974bea4603adc98f75e4ec355a51c7",
+        "source_url": "https://api.infersports.dev/v1/events/evt_RVZX8BNK/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "nova88",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.84,
+          "draw": 3.75,
+          "home": 3.7
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875095",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_RVZX8BNK",
+        "query_time": "2026-11-29T13:57:56.134200+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:37:32Z",
+        "source_sha256": "d60e8c281b3fb192349ec80c94c6a4c90f974bea4603adc98f75e4ec355a51c7",
+        "source_url": "https://api.infersports.dev/v1/events/evt_RVZX8BNK/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "sbobet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.85,
+          "draw": 3.5,
+          "home": 3.61
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875095",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_RVZX8BNK",
+        "query_time": "2026-11-29T13:57:56.134200+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:03:03Z",
+        "source_sha256": "d60e8c281b3fb192349ec80c94c6a4c90f974bea4603adc98f75e4ec355a51c7",
+        "source_url": "https://api.infersports.dev/v1/events/evt_RVZX8BNK/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      }
+    ],
+    "match_id": "espn:401875095",
+    "regulation_minutes": 90,
+    "regulation_periods": 2,
+    "score_basis": "regulation_90",
+    "season": "2026-27",
+    "season_code": "2627",
+    "season_start_year": 2026,
+    "stage": "regular",
+    "stage_basis": "ESPN top-flight league scoreboard, matching league season type and competition note",
+    "status": "scheduled",
+    "venue": {
+      "address": {
+        "city": "Lecce",
+        "country": "Italy"
+      },
+      "fullName": "Via Del Mare",
+      "id": "10721"
+    }
+  },
+  {
+    "age": "senior",
+    "away": "espn:103",
+    "away_name": "AC Milan",
+    "cohort": "ita.1",
+    "competition": "ita.1",
+    "cutoff_at": "2026-11-29T14:01:52.787356+00:00",
+    "date": "2026-11-30",
+    "espn_season_type": 14240,
+    "espn_status": "STATUS_SCHEDULED",
+    "espn_status_completed": false,
+    "espn_status_state": "pre",
+    "fixture_evidence": {
+      "captured_at": "2026-11-29T13:55:18.523720+00:00",
+      "file": "raw/espn-scoreboard-ita.1-20261130.json",
+      "receipt": "raw/espn-scoreboard-ita.1-20261130.receipt.json",
+      "requested_at": "2026-11-29T13:55:18.318047+00:00",
+      "sha256": "cfe9784134d77e2b6148477a2eb48bf5f7205fa48de440ca3025159928c4ecae",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130"
+    },
+    "game_date": "2026-11-30",
+    "gender": "men",
+    "home": "espn:2925",
+    "home_name": "Cagliari",
+    "identity_verified": true,
+    "kickoff": "2026-11-30T19:45:00+00:00",
+    "kickoff_at": "2026-11-30T19:45:00+00:00",
+    "market_availability": "NO_FRESH_VERIFIED_TOTAL",
+    "market_capture_clock": {
+      "bookmaker_native_quote_clock_observed": false,
+      "query_time_role": "Raw HTTP response retrieval",
+      "quote_clock_class": "provider_row_as_of",
+      "quote_clock_source": "InferSports odds[].as_of",
+      "response_as_of_role": "Event-level provider envelope clock; unused for row admission"
+    },
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:18.523720+00:00",
+        "file": "raw/espn-scoreboard-ita.1-20261130.json",
+        "receipt": "raw/espn-scoreboard-ita.1-20261130.receipt.json",
+        "requested_at": "2026-11-29T13:55:18.318047+00:00",
+        "sha256": "cfe9784134d77e2b6148477a2eb48bf5f7205fa48de440ca3025159928c4ecae",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130"
+      },
+      "event_id": "evt_G53875Y6",
+      "events": {
+        "captured_at": "2026-11-29T13:57:54.776439+00:00",
+        "file": "raw/infer-events-ita.1-2026-11-30.json",
+        "receipt": "raw/infer-events-ita.1-2026-11-30.receipt.json",
+        "requested_at": "2026-11-29T13:57:53.908386+00:00",
+        "sha256": "ea2b8eb6ee5f052f2e041835b59eaaddac24c7dbac57c2b5a1c6387380df1c61",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_QXCSBRME&date=2026-11-30&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:57:57.492843+00:00",
+        "file": "raw/infer-evt_G53875Y6-odds.json",
+        "receipt": "raw/infer-evt_G53875Y6-odds.receipt.json",
+        "requested_at": "2026-11-29T13:57:57.135428+00:00",
+        "sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "AC Milan",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_9CVH2EVH",
+          "provider_name": "AC Milan"
+        },
+        "home": {
+          "espn_name": "Cagliari",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_E0BF3MDQ",
+          "provider_name": "Cagliari"
+        }
+      }
+    },
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "market_snapshots": [
+      {
+        "bookmaker": "crown",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.72,
+          "draw": 3.95,
+          "home": 4.85
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:15:34Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "m8bet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.69,
+          "draw": 3.8,
+          "home": 4.45
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:08:14Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "nova88",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.69,
+          "draw": 3.8,
+          "home": 4.45
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:07:45Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "sbobet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.7,
+          "draw": 3.5,
+          "home": 4.41
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:03:03Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      }
+    ],
+    "match_id": "espn:401875019",
+    "regulation_minutes": 90,
+    "regulation_periods": 2,
+    "score_basis": "regulation_90",
+    "season": "2026-27",
+    "season_code": "2627",
+    "season_start_year": 2026,
+    "stage": "regular",
+    "stage_basis": "ESPN top-flight league scoreboard, matching league season type and competition note",
+    "status": "scheduled",
+    "venue": {
+      "address": {
+        "city": "Cagliari",
+        "country": "Italy"
+      },
+      "fullName": "Unipol Domus",
+      "id": "7400"
+    }
+  },
+  {
+    "age": "senior",
+    "away": "espn:2922",
+    "away_name": "Getafe",
+    "cohort": "esp.1",
+    "competition": "esp.1",
+    "cutoff_at": "2026-11-29T14:01:52.787356+00:00",
+    "date": "2026-11-30",
+    "espn_season_type": 14357,
+    "espn_status": "STATUS_SCHEDULED",
+    "espn_status_completed": false,
+    "espn_status_state": "pre",
+    "fixture_evidence": {
+      "captured_at": "2026-11-29T13:55:17.842040+00:00",
+      "file": "raw/espn-scoreboard-esp.1-20261130.json",
+      "receipt": "raw/espn-scoreboard-esp.1-20261130.receipt.json",
+      "requested_at": "2026-11-29T13:55:17.559174+00:00",
+      "sha256": "78177911a852fc67645d625946a19a002a241186343838095d87f435544fc8f8",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261130"
+    },
+    "game_date": "2026-11-30",
+    "gender": "men",
+    "home": "espn:88",
+    "home_name": "Espanyol",
+    "identity_verified": true,
+    "kickoff": "2026-11-30T20:00:00+00:00",
+    "kickoff_at": "2026-11-30T20:00:00+00:00",
+    "market_availability": "NO_FRESH_VERIFIED_TOTAL",
+    "market_capture_clock": {
+      "bookmaker_native_quote_clock_observed": false,
+      "query_time_role": "Raw HTTP response retrieval",
+      "quote_clock_class": "provider_row_as_of",
+      "quote_clock_source": "InferSports odds[].as_of",
+      "response_as_of_role": "Event-level provider envelope clock; unused for row admission"
+    },
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:17.842040+00:00",
+        "file": "raw/espn-scoreboard-esp.1-20261130.json",
+        "receipt": "raw/espn-scoreboard-esp.1-20261130.receipt.json",
+        "requested_at": "2026-11-29T13:55:17.559174+00:00",
+        "sha256": "78177911a852fc67645d625946a19a002a241186343838095d87f435544fc8f8",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261130"
+      },
+      "event_id": "evt_M1EVSH7T",
+      "events": {
+        "captured_at": "2026-11-29T13:57:58.916057+00:00",
+        "file": "raw/infer-events-esp.1-2026-11-30.json",
+        "receipt": "raw/infer-events-esp.1-2026-11-30.receipt.json",
+        "requested_at": "2026-11-29T13:57:58.494549+00:00",
+        "sha256": "dad7aa9098ce512b07673651db6a82feb80215dfb58d12235f8d2e08526cb67d",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_PYBWSDEA&date=2026-11-30&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:58:00.326886+00:00",
+        "file": "raw/infer-evt_M1EVSH7T-odds.json",
+        "receipt": "raw/infer-evt_M1EVSH7T-odds.receipt.json",
+        "requested_at": "2026-11-29T13:57:59.922067+00:00",
+        "sha256": "4e32a5307b946f0e29100eee13ae76570e856f8e83e8d163d24da1b7480dc127",
+        "url": "https://api.infersports.dev/v1/events/evt_M1EVSH7T/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "Getafe",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_NK0GJ4SZ",
+          "provider_name": "Getafe"
+        },
+        "home": {
+          "espn_name": "Espanyol",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_CG5P3BPA",
+          "provider_name": "Espanyol"
+        }
+      }
+    },
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "market_snapshots": [],
+    "match_id": "espn:401882792",
+    "regulation_minutes": 90,
+    "regulation_periods": 2,
+    "score_basis": "regulation_90",
+    "season": "2026-27",
+    "season_code": "2627",
+    "season_start_year": 2026,
+    "stage": "regular",
+    "stage_basis": "ESPN top-flight league scoreboard, matching league season type and competition note",
+    "status": "scheduled",
+    "venue": {
+      "address": {
+        "city": "Barcelona",
+        "country": "Spain"
+      },
+      "fullName": "RCDE Stadium",
+      "id": "4159"
+    }
+  },
+  {
+    "age": "senior",
+    "away": "espn:373",
+    "away_name": "Ipswich Town",
+    "cohort": "eng.1",
+    "competition": "eng.1",
+    "cutoff_at": "2026-11-29T14:01:52.787356+00:00",
+    "date": "2026-12-01",
+    "espn_season_type": 14308,
+    "espn_status": "STATUS_SCHEDULED",
+    "espn_status_completed": false,
+    "espn_status_state": "pre",
+    "fixture_evidence": {
+      "captured_at": "2026-11-29T13:55:17.339024+00:00",
+      "file": "raw/espn-scoreboard-eng.1-20261201.json",
+      "receipt": "raw/espn-scoreboard-eng.1-20261201.receipt.json",
+      "requested_at": "2026-11-29T13:55:17.035947+00:00",
+      "sha256": "23d3815e15f1fda47eef41c9c528893ce3a6e2a76085ea7fb214353e8a85a3b2",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201"
+    },
+    "game_date": "2026-12-01",
+    "gender": "men",
+    "home": "espn:388",
+    "home_name": "Coventry City",
+    "identity_verified": true,
+    "kickoff": "2026-12-01T20:00:00+00:00",
+    "kickoff_at": "2026-12-01T20:00:00+00:00",
+    "market_availability": "NO_FRESH_VERIFIED_TOTAL",
+    "market_capture_clock": {
+      "bookmaker_native_quote_clock_observed": false,
+      "query_time_role": "Raw HTTP response retrieval",
+      "quote_clock_class": "provider_row_as_of",
+      "quote_clock_source": "InferSports odds[].as_of",
+      "response_as_of_role": "Event-level provider envelope clock; unused for row admission"
+    },
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:17.339024+00:00",
+        "file": "raw/espn-scoreboard-eng.1-20261201.json",
+        "receipt": "raw/espn-scoreboard-eng.1-20261201.receipt.json",
+        "requested_at": "2026-11-29T13:55:17.035947+00:00",
+        "sha256": "23d3815e15f1fda47eef41c9c528893ce3a6e2a76085ea7fb214353e8a85a3b2",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261201"
+      },
+      "event_id": "evt_QND7K2CS",
+      "events": {
+        "captured_at": "2026-11-29T13:58:01.673667+00:00",
+        "file": "raw/infer-events-eng.1-2026-12-01.json",
+        "receipt": "raw/infer-events-eng.1-2026-12-01.receipt.json",
+        "requested_at": "2026-11-29T13:58:01.332440+00:00",
+        "sha256": "7126e656101e79d3f42bd51085e6034a9b60dbdcf7e916dae356442afa69b681",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_T9268DXK&date=2026-12-01&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:59:28.325815+00:00",
+        "file": "raw/infer-evt_QND7K2CS-odds.json",
+        "receipt": "raw/infer-evt_QND7K2CS-odds.receipt.json",
+        "requested_at": "2026-11-29T13:59:27.858671+00:00",
+        "sha256": "52b4a82cbd47524f9c20c62c2799c08e0dd78afebb7a8081a552f5caa68eb9ad",
+        "url": "https://api.infersports.dev/v1/events/evt_QND7K2CS/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "Ipswich Town",
+          "identity_binding": "ESPN shortDisplayName",
+          "provider_id": "tm_9A0NH2EV",
+          "provider_name": "Ipswich"
+        },
+        "home": {
+          "espn_name": "Coventry City",
+          "identity_binding": "ESPN shortDisplayName",
+          "provider_id": "tm_XRBDH4FC",
+          "provider_name": "Coventry"
+        }
+      }
+    },
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "market_snapshots": [],
+    "match_id": "espn:401879221",
+    "regulation_minutes": 90,
+    "regulation_periods": 2,
+    "score_basis": "regulation_90",
+    "season": "2026-27",
+    "season_code": "2627",
+    "season_start_year": 2026,
+    "stage": "regular",
+    "stage_basis": "ESPN top-flight league scoreboard, matching league season type and competition note",
+    "status": "scheduled",
+    "venue": {
+      "address": {
+        "city": "Coventry",
+        "country": "England"
+      },
+      "fullName": "Coventry Building Society Arena",
+      "id": "1680"
+    }
+  }
+]

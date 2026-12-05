@@ -1,0 +1,29 @@
+{
+  "competitions": [
+    "eng.1",
+    "esp.1",
+    "ita.1",
+    "ger.1",
+    "fra.1"
+  ],
+  "declared_at_utc": "2026-11-29T13:54:00.860819+00:00",
+  "fixture_extraction": "Read fixture identity, schedule, season/phase, venue and pre-match status only. Stop before reading any match results.",
+  "fixture_provider": "ESPN public scoreboard",
+  "fixture_query": {
+    "dates": "20261130-20261202",
+    "limit": 1000
+  },
+  "kickoff_end_exclusive_utc": "2026-12-02T12:00:00+00:00",
+  "kickoff_start_inclusive_utc": "2026-11-30T12:00:00+00:00",
+  "market_gate": {
+    "markets": "Explicit regulation-90 bookmaker 1X2 and same-line two-way Asian total",
+    "match": "Same fixture, same provider event and same raw source event for a bookmaker",
+    "maximum_age_seconds": 3600,
+    "on_missing": "Keep fixture in denominator and report actual gap.",
+    "price_clock": "Explicit bookmaker-native or explicit provider quote/market evidence under the declared clock class; collection time is independent."
+  },
+  "outcomes_opened": false,
+  "regulation": "90 minutes including stoppage time",
+  "schema": "wcpp-five-league-forward-window-plan-v1",
+  "scope": "All regular top-flight league fixtures with a scheduled UTC kickoff in the fixed interval. Preserve zero-count leagues and all fixtures regardless of quote availability."
+}

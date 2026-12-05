@@ -1,0 +1,177 @@
+{
+  "selection_lock_sha256": "d6029029d7c9656f976cd729dda0633d59a76727893b8f8eb178efac82007ad6",
+  "universe_sha256": "4447e03563e62cb1c3bf13f631cf899de83e2f22d129b0df26ce1c90dc0f2f23",
+  "plan_sha256": "892cbf2079c80a7a6bb4998b8d869da28ad9aa029aa9e9fa434fe673198cf79e",
+  "model_specs": {
+    "candidate": {
+      "version": "WCPP-LOCAL-MARKET-SHAPE-1",
+      "artifact_sha256": "b70779981a49cfed2de65afc3c8d7514068817cc5b2ee2dcb2fdc6f8d6a0e950"
+    },
+    "B0": {
+      "version": "WCPP-MARKET-ONLY-1",
+      "artifact_sha256": "dceae828e3acf705774fc53d06f445d3d4127d79fcab20d68360e7b43b39596a"
+    }
+  },
+  "artifact_file_sha256": "84ccd9a09ffbb555b82e4bb99207dc9aba770d965d1021abdd0ecfa2e50d3d51",
+  "protocol_sha256": "ae4f5d813d18ddec3a3cef1e7544acf33e963faba1eae5acd3f1f102b2a576b3",
+  "locked_code_sha256": {
+    "kpi_local_market_shape.py": "c22cebfdb1966c6b65cc7817b1a53c05d343115e7cd0731c6364dab1c319cab6",
+    "kpi_sharp_replay.py": "4e2756761f11c5f3c2083015c0a861af78cd0926d6bb4e2ccf1fd658cba00d6a",
+    "market_baseline.py": "7d510c9133a2954f0a08266fc2cd471b3a5d630b5d573e554fc0878dce9b7ec3",
+    "sharp_consensus_kernel.py": "61f2a48af7aa9c73b1015036fa5994a41974d96368a093c8e95ceaac52693750",
+    "three_arm_model.py": "ce27142d7c6031e5df22a95b0367d5bf8424e2ca3fbdf15c1b9807045761ea0d"
+  },
+  "issuance_code_sha256": {
+    "issue_kpi_local_market.py": "191f438f7690544a05acb7d8eba2a4c8a9763dba840a4c48bce3e0b8cc579ce4",
+    "kpi_coherent_capture.py": "ba270987b898d40acaa00c96fd4afdfd2d1fd7238911f848bcdf3f218f04d1c1",
+    "kpi_validation.py": "9dbec056eb72f0ffdf6079cd5287015a72071dcd86816bd04a2f449d610e98ae"
+  },
+  "schema": "WCPP-KPI-LOCAL-MARKET-ATTEMPT-1",
+  "fixture": {
+    "match_id": "espn:401875019",
+    "cohort": "ita.1",
+    "stage": "regular",
+    "kickoff_at": "2026-11-30T19:45:00+00:00",
+    "home": "espn:2925",
+    "away": "espn:103",
+    "score_basis": "regulation_90",
+    "identity_verified": true,
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:18.523720+00:00",
+        "file": "raw/espn-scoreboard-ita.1-20261130.json",
+        "receipt": "raw/espn-scoreboard-ita.1-20261130.receipt.json",
+        "requested_at": "2026-11-29T13:55:18.318047+00:00",
+        "sha256": "cfe9784134d77e2b6148477a2eb48bf5f7205fa48de440ca3025159928c4ecae",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261130"
+      },
+      "event_id": "evt_G53875Y6",
+      "events": {
+        "captured_at": "2026-11-29T13:57:54.776439+00:00",
+        "file": "raw/infer-events-ita.1-2026-11-30.json",
+        "receipt": "raw/infer-events-ita.1-2026-11-30.receipt.json",
+        "requested_at": "2026-11-29T13:57:53.908386+00:00",
+        "sha256": "ea2b8eb6ee5f052f2e041835b59eaaddac24c7dbac57c2b5a1c6387380df1c61",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_QXCSBRME&date=2026-11-30&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:57:57.492843+00:00",
+        "file": "raw/infer-evt_G53875Y6-odds.json",
+        "receipt": "raw/infer-evt_G53875Y6-odds.receipt.json",
+        "requested_at": "2026-11-29T13:57:57.135428+00:00",
+        "sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "AC Milan",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_9CVH2EVH",
+          "provider_name": "AC Milan"
+        },
+        "home": {
+          "espn_name": "Cagliari",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_E0BF3MDQ",
+          "provider_name": "Cagliari"
+        }
+      }
+    },
+    "market_snapshots": [
+      {
+        "bookmaker": "crown",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.72,
+          "draw": 3.95,
+          "home": 4.85
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:15:34Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "m8bet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.69,
+          "draw": 3.8,
+          "home": 4.45
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:08:14Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "nova88",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.69,
+          "draw": 3.8,
+          "home": 4.45
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:07:45Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      {
+        "bookmaker": "sbobet",
+        "bookmaker_native_quote_clock": false,
+        "decimal_odds": {
+          "away": 1.7,
+          "draw": 3.5,
+          "home": 4.41
+        },
+        "line": null,
+        "market": "1x2",
+        "match_id": "espn:401875019",
+        "period": "regulation_90",
+        "provider": "infersports",
+        "provider_match_id": "evt_G53875Y6",
+        "query_time": "2026-11-29T13:57:57.492843+00:00",
+        "quote_clock_class": "provider_row_as_of",
+        "quote_clock_source": "raw odds[].as_of",
+        "quoted_at": "2026-11-29T13:03:03Z",
+        "source_sha256": "db0018d13ae31b0ec08502732f88abbff4cba89a4e957b0cf024146d55609f9f",
+        "source_url": "https://api.infersports.dev/v1/events/evt_G53875Y6/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      }
+    ],
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "game_date": "2026-11-30",
+    "cutoff_at": "2026-11-29T14:11:27.829776+00:00"
+  },
+  "status": "WAITING_FOR_MARKET",
+  "reasons": [
+    "NO_REAL_TOTAL_QUOTE",
+    "NO_FRESH_ASIAN_TOTAL"
+  ],
+  "attempt_sha256": "4d307f4549e1ade9361c7d14682f1f7326cd14d6063cbcfa703448e07af8ce92"
+}

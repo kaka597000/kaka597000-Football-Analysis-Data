@@ -1,0 +1,92 @@
+{
+  "selection_lock_sha256": "d6029029d7c9656f976cd729dda0633d59a76727893b8f8eb178efac82007ad6",
+  "universe_sha256": "4447e03563e62cb1c3bf13f631cf899de83e2f22d129b0df26ce1c90dc0f2f23",
+  "plan_sha256": "892cbf2079c80a7a6bb4998b8d869da28ad9aa029aa9e9fa434fe673198cf79e",
+  "model_specs": {
+    "candidate": {
+      "version": "WCPP-LOCAL-MARKET-SHAPE-1",
+      "artifact_sha256": "b70779981a49cfed2de65afc3c8d7514068817cc5b2ee2dcb2fdc6f8d6a0e950"
+    },
+    "B0": {
+      "version": "WCPP-MARKET-ONLY-1",
+      "artifact_sha256": "dceae828e3acf705774fc53d06f445d3d4127d79fcab20d68360e7b43b39596a"
+    }
+  },
+  "artifact_file_sha256": "84ccd9a09ffbb555b82e4bb99207dc9aba770d965d1021abdd0ecfa2e50d3d51",
+  "protocol_sha256": "ae4f5d813d18ddec3a3cef1e7544acf33e963faba1eae5acd3f1f102b2a576b3",
+  "locked_code_sha256": {
+    "kpi_local_market_shape.py": "c22cebfdb1966c6b65cc7817b1a53c05d343115e7cd0731c6364dab1c319cab6",
+    "kpi_sharp_replay.py": "4e2756761f11c5f3c2083015c0a861af78cd0926d6bb4e2ccf1fd658cba00d6a",
+    "market_baseline.py": "7d510c9133a2954f0a08266fc2cd471b3a5d630b5d573e554fc0878dce9b7ec3",
+    "sharp_consensus_kernel.py": "61f2a48af7aa9c73b1015036fa5994a41974d96368a093c8e95ceaac52693750",
+    "three_arm_model.py": "ce27142d7c6031e5df22a95b0367d5bf8424e2ca3fbdf15c1b9807045761ea0d"
+  },
+  "issuance_code_sha256": {
+    "issue_kpi_local_market.py": "191f438f7690544a05acb7d8eba2a4c8a9763dba840a4c48bce3e0b8cc579ce4",
+    "kpi_coherent_capture.py": "ba270987b898d40acaa00c96fd4afdfd2d1fd7238911f848bcdf3f218f04d1c1",
+    "kpi_validation.py": "9dbec056eb72f0ffdf6079cd5287015a72071dcd86816bd04a2f449d610e98ae"
+  },
+  "schema": "WCPP-KPI-LOCAL-MARKET-ATTEMPT-1",
+  "fixture": {
+    "match_id": "espn:401882792",
+    "cohort": "esp.1",
+    "stage": "regular",
+    "kickoff_at": "2026-11-30T20:00:00+00:00",
+    "home": "espn:88",
+    "away": "espn:2922",
+    "score_basis": "regulation_90",
+    "identity_verified": true,
+    "market_evidence": {
+      "espn": {
+        "captured_at": "2026-11-29T13:55:17.842040+00:00",
+        "file": "raw/espn-scoreboard-esp.1-20261130.json",
+        "receipt": "raw/espn-scoreboard-esp.1-20261130.receipt.json",
+        "requested_at": "2026-11-29T13:55:17.559174+00:00",
+        "sha256": "78177911a852fc67645d625946a19a002a241186343838095d87f435544fc8f8",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261130"
+      },
+      "event_id": "evt_M1EVSH7T",
+      "events": {
+        "captured_at": "2026-11-29T13:57:58.916057+00:00",
+        "file": "raw/infer-events-esp.1-2026-11-30.json",
+        "receipt": "raw/infer-events-esp.1-2026-11-30.receipt.json",
+        "requested_at": "2026-11-29T13:57:58.494549+00:00",
+        "sha256": "dad7aa9098ce512b07673651db6a82feb80215dfb58d12235f8d2e08526cb67d",
+        "url": "https://api.infersports.dev/v1/events?sport=football&league=lg_PYBWSDEA&date=2026-11-30&timezone=UTC&status=scheduled&limit=200"
+      },
+      "odds": {
+        "captured_at": "2026-11-29T13:58:00.326886+00:00",
+        "file": "raw/infer-evt_M1EVSH7T-odds.json",
+        "receipt": "raw/infer-evt_M1EVSH7T-odds.receipt.json",
+        "requested_at": "2026-11-29T13:57:59.922067+00:00",
+        "sha256": "4e32a5307b946f0e29100eee13ae76570e856f8e83e8d163d24da1b7480dc127",
+        "url": "https://api.infersports.dev/v1/events/evt_M1EVSH7T/odds?markets=1x2%2Ctotals&format=decimal&period=full_time"
+      },
+      "provider": "infersports",
+      "team_ids": {
+        "away": {
+          "espn_name": "Getafe",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_NK0GJ4SZ",
+          "provider_name": "Getafe"
+        },
+        "home": {
+          "espn_name": "Espanyol",
+          "identity_binding": "ESPN displayName",
+          "provider_id": "tm_CG5P3BPA",
+          "provider_name": "Espanyol"
+        }
+      }
+    },
+    "market_snapshots": [],
+    "market_gap": "NO_FRESH_ASIAN_TOTAL",
+    "game_date": "2026-11-30",
+    "cutoff_at": "2026-11-29T14:11:27.831872+00:00"
+  },
+  "status": "WAITING_FOR_MARKET",
+  "reasons": [
+    "NO_REAL_TOTAL_QUOTE",
+    "NO_FRESH_ASIAN_TOTAL"
+  ],
+  "attempt_sha256": "abf436cdd2da2ec30c8fc5f8af25cf0904b8a57480050b9023a93e9c10f6e0a5"
+}

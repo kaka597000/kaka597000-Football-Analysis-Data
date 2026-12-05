@@ -1,0 +1,34 @@
+{
+  "version": "WCPP-LOCAL-MARKET-SHAPE-1",
+  "source_base": "1a4bdd2d887ceebcec0ea94dbe9fa37ce0953b90",
+  "data_base": "3caa070223458009459b6e65f20d7d228b6bc23f",
+  "scope": ["eng.1", "esp.1", "ger.1", "ita.1", "fra.1"],
+  "fit": {"from": "2019-08-09", "through": "2024-06-02", "n": 8955},
+  "selection": {"from": "2024-08-15", "through": "2025-05-25", "n": 1752},
+  "evaluations": {
+    "2025-26": {"from": "2025-08-15", "through": "2026-05-24", "n": 1752},
+    "2026-27": {"from": "2026-08-15", "through": "2026-11-08", "n": 500},
+    "certified_archive": {"from": "2026-11-14", "through": "2026-11-22", "n": 86}
+  },
+  "historical_evidence": "football-data.co.uk same-match named closing prices. No original bookmaker publication clock; explicit priced total line 2.5 only.",
+  "certified_evidence": "Recover archived named prices from the event and response with the primary real line. Report source clock type, strict availability and in-scope subset separately. Retain all 86 in planned count.",
+  "baseline_B0": "Original primary bookmaker, proportional de-vig, joint quote-only matrix, original direction for the native B0 point-in-time replay.",
+  "baseline_sharp": "Unchanged 1a4bdd2 WCPP-SHARP-KERNEL-1. Supply complete verified 1X2 books per market and actual same-line total pairs; compare C1 primary/D1 backups, strict full-win direction. Retain legacy-net direction for quarter-line audit.",
+  "model": {
+    "pregame_features": "Primary-book proportional home minus away probability, draw probability, and implied Poisson total from the actual line and proportional Over price share with Asian split-leg settlement.",
+    "feature_scales": [0.25, 0.06, 0.5],
+    "neighbours": 384,
+    "local_weights": "Gaussian by Euclidean distance divided by kth-neighbour distance, exp(-0.5*(d/d_k)^2); equal weights for zero radius. Use training scores alone to estimate a 21 by 21 joint score distribution. Tied distances resolved by training match order.",
+    "mixture": "For the primary and the two distinct backups mix the local distribution with native Sharp C1 and C2 respectively. WDL and strict full-win heads mix it with C1 using independent weights; ties at weight 0 reproduce native picks. Use the native Sharp forecast outside the five fitted leagues.",
+    "score_weights": [0, 0.2, 0.4, 0.6],
+    "direction_weights": [0, 0.25, 0.5],
+    "selection": "Choose primary and backup weights on the selection season only. Maximize Top1 hit count first, then displayed Top3 count, then prefer smaller primary weight and smaller backup weight. Independently maximize each direction's hit count, with smaller weight on ties. No per-league selection or post-holdout retuning.",
+    "forecast_contract": "No results, standings, team form, xG, or subsequent odds as inputs. The deployed strict capture adapter re-reads aligned single-event/single-response 90-minute markets. For archives, retain and label their native evidence classes; compare all three on the same available row.",
+    "fallback": "On a valid Sharp row outside fitted scope or with unusable local coordinates, return the Sharp picks. Unavailable market rows stay in planned denominator."
+  },
+  "targets_pct": {"score_top1": 20, "score_top3": 40, "wdl": 65, "actual_ou": 70},
+  "review": "Report full cohorts, five-league cuts, effective counts, coverage, five settlement states, common-fixture corrected/lost/net vs both baselines, and actual-line strict versus legacy quarter directions. Whole pushes excluded from effective total denominator only, half wins are not wins.",
+  "independence": "These three evaluation cohorts were published before this experiment. They are outside this candidate's fitting and selection dates, but have no project-level virgin holdout status. Lock the artifact and selected weights before candidate evaluation.",
+  "forward": {"start_utc": "2026-11-30T12:00:00Z", "end_exclusive_utc": "2026-12-02T12:00:00Z", "universe": "All five league fixtures, including unpriced, abstained and postponed fixtures. Freeze first outputs after lock and before kickoff, with a fresh source and a recorded pregame status. Separate provider-row clock from operator-native clock."},
+  "decision": "Do not promote on reused historical cohorts. Archive the fixed model, report adverse results, seek jointly better primary and displayed Top3 on independently issued pregame forecasts. No second fit on these evaluation results."
+}
