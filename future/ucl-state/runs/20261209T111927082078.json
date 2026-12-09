@@ -1,0 +1,1202 @@
+{
+  "schema": "WCPP-UCL-REFRESH-REVIEW-1",
+  "protocol_sha256": "cb9957425b563df912281009144d0cd5e6b25198b4eacc45b4f2dc57006ee828",
+  "population": 36,
+  "first_paired": 36,
+  "completed": 20,
+  "pending_results": [
+    "espn:401915281",
+    "espn:401915282",
+    "espn:401915283",
+    "espn:401915284",
+    "espn:401915285",
+    "espn:401915286",
+    "espn:401915287",
+    "espn:401915288",
+    "espn:401915289",
+    "espn:401915365",
+    "espn:401915366",
+    "espn:401915367",
+    "espn:401915368",
+    "espn:401915369",
+    "espn:401915370",
+    "espn:401915371"
+  ],
+  "missing_first_pairs": [],
+  "unscored_observations": [],
+  "independent_denominators": {
+    "active_current": {
+      "settled_population": 20,
+      "primary_n": 20,
+      "primary_hits": 0,
+      "wdl_n": 20,
+      "wdl_hits": 11,
+      "actual_line_n": 0,
+      "actual_line_five_way": {}
+    },
+    "refreshed_current": {
+      "settled_population": 20,
+      "primary_n": 20,
+      "primary_hits": 0,
+      "wdl_n": 20,
+      "wdl_hits": 11,
+      "actual_line_n": 0,
+      "actual_line_five_way": {}
+    },
+    "active_test": {
+      "settled_population": 20,
+      "primary_n": 20,
+      "primary_hits": 1,
+      "wdl_n": 20,
+      "wdl_hits": 11,
+      "actual_line_n": 0,
+      "actual_line_five_way": {}
+    },
+    "refreshed_test": {
+      "settled_population": 20,
+      "primary_n": 20,
+      "primary_hits": 0,
+      "wdl_n": 20,
+      "wdl_hits": 9,
+      "actual_line_n": 0,
+      "actual_line_five_way": {}
+    }
+  },
+  "probability_metrics": {
+    "active_current": {
+      "n": 20,
+      "metrics": {
+        "exact_top1": 0.0,
+        "exact_top3": 0.15,
+        "exact_top5": 0.45,
+        "score_log_loss": 3.012393903395454,
+        "score_brier": 0.9451944446889484,
+        "wdl_brier": 0.6119592373249153,
+        "wdl_rps": 0.22247980040090093,
+        "wdl_accuracy": 0.55
+      },
+      "calibration_bins": [
+        {
+          "n": 16,
+          "mean_probability": 0.08991765238303043,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 4,
+          "mean_probability": 0.10092493091643803,
+          "hit_rate": 0.0
+        }
+      ],
+      "primary": {
+        "n": 20,
+        "hits": 0,
+        "coverage": 1.0,
+        "accuracy": 0.0,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_top1_same_subset": 0
+      },
+      "frozen_wdl": {
+        "n": 0,
+        "hits": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_direction_same_subset": 0
+      },
+      "market_paired_n": 0,
+      "market_paired_brier": null,
+      "tail": {
+        "away3+": {
+          "brier": 0.08095436489967722,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "away4+": {
+          "brier": 0.04026872745222175,
+          "observed_events": 1,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home3+": {
+          "brier": 0.16911369804277365,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home4+": {
+          "brier": 0.08962916365562507,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "total4+": {
+          "brier": 0.23245167728115673,
+          "observed_events": 8,
+          "recall_at_preregistered_half": 0.5
+        },
+        "total5+": {
+          "brier": 0.15284063974352585,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        }
+      },
+      "notice": "Inputs must already be time-held-out, source-verified first-freeze records; this function cannot certify their provenance. No filtered subset replaces full-population metrics. Total-line five-way settlement uses existing paired_review, not a guessed line."
+    },
+    "refreshed_current": {
+      "n": 20,
+      "metrics": {
+        "exact_top1": 0.0,
+        "exact_top3": 0.1,
+        "exact_top5": 0.4,
+        "score_log_loss": 3.0940128328038363,
+        "score_brier": 0.9477954152147268,
+        "wdl_brier": 0.6031907481112604,
+        "wdl_rps": 0.2176207662023885,
+        "wdl_accuracy": 0.55
+      },
+      "calibration_bins": [
+        {
+          "n": 19,
+          "mean_probability": 0.08474882667013853,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 1,
+          "mean_probability": 0.10219775994885834,
+          "hit_rate": 0.0
+        }
+      ],
+      "primary": {
+        "n": 20,
+        "hits": 0,
+        "coverage": 1.0,
+        "accuracy": 0.0,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_top1_same_subset": 0
+      },
+      "frozen_wdl": {
+        "n": 0,
+        "hits": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_direction_same_subset": 0
+      },
+      "market_paired_n": 0,
+      "market_paired_brier": null,
+      "tail": {
+        "away3+": {
+          "brier": 0.08586176025260496,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "away4+": {
+          "brier": 0.03982249489678753,
+          "observed_events": 1,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home3+": {
+          "brier": 0.19044335579599145,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home4+": {
+          "brier": 0.11224917379597017,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "total4+": {
+          "brier": 0.23860888239450967,
+          "observed_events": 8,
+          "recall_at_preregistered_half": 0.875
+        },
+        "total5+": {
+          "brier": 0.18538012582902538,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        }
+      },
+      "notice": "Inputs must already be time-held-out, source-verified first-freeze records; this function cannot certify their provenance. No filtered subset replaces full-population metrics. Total-line five-way settlement uses existing paired_review, not a guessed line."
+    },
+    "active_test": {
+      "n": 20,
+      "metrics": {
+        "exact_top1": 0.05,
+        "exact_top3": 0.2,
+        "exact_top5": 0.45,
+        "score_log_loss": 2.8997535381647332,
+        "score_brier": 0.9356823255585534,
+        "wdl_brier": 0.5922721817068751,
+        "wdl_rps": 0.20852770199990722,
+        "wdl_accuracy": 0.55
+      },
+      "calibration_bins": [
+        {
+          "n": 14,
+          "mean_probability": 0.0906962730756189,
+          "hit_rate": 0.07142857142857142
+        },
+        {
+          "n": 6,
+          "mean_probability": 0.10894056691881952,
+          "hit_rate": 0.0
+        }
+      ],
+      "primary": {
+        "n": 20,
+        "hits": 1,
+        "coverage": 1.0,
+        "accuracy": 0.05,
+        "full_population_accuracy": 0.05,
+        "net_hits_vs_probability_top1_same_subset": 0
+      },
+      "frozen_wdl": {
+        "n": 0,
+        "hits": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_direction_same_subset": 0
+      },
+      "market_paired_n": 0,
+      "market_paired_brier": null,
+      "tail": {
+        "away3+": {
+          "brier": 0.060937094372206936,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.5
+        },
+        "away4+": {
+          "brier": 0.026753416123877022,
+          "observed_events": 1,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home3+": {
+          "brier": 0.19021612599770096,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home4+": {
+          "brier": 0.09410889266840891,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "total4+": {
+          "brier": 0.2132651743659971,
+          "observed_events": 8,
+          "recall_at_preregistered_half": 0.5
+        },
+        "total5+": {
+          "brier": 0.1618628949492187,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        }
+      },
+      "notice": "Inputs must already be time-held-out, source-verified first-freeze records; this function cannot certify their provenance. No filtered subset replaces full-population metrics. Total-line five-way settlement uses existing paired_review, not a guessed line."
+    },
+    "refreshed_test": {
+      "n": 20,
+      "metrics": {
+        "exact_top1": 0.0,
+        "exact_top3": 0.2,
+        "exact_top5": 0.4,
+        "score_log_loss": 3.080702793732107,
+        "score_brier": 0.9476256908151857,
+        "wdl_brier": 0.6517774121305616,
+        "wdl_rps": 0.23721536387245137,
+        "wdl_accuracy": 0.45
+      },
+      "calibration_bins": [
+        {
+          "n": 15,
+          "mean_probability": 0.08442660096621593,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 5,
+          "mean_probability": 0.109293444431021,
+          "hit_rate": 0.0
+        }
+      ],
+      "primary": {
+        "n": 20,
+        "hits": 0,
+        "coverage": 1.0,
+        "accuracy": 0.0,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_top1_same_subset": 0
+      },
+      "frozen_wdl": {
+        "n": 0,
+        "hits": 0,
+        "coverage": 0.0,
+        "accuracy": null,
+        "full_population_accuracy": 0.0,
+        "net_hits_vs_probability_direction_same_subset": 0
+      },
+      "market_paired_n": 0,
+      "market_paired_brier": null,
+      "tail": {
+        "away3+": {
+          "brier": 0.0729439508331604,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.5
+        },
+        "away4+": {
+          "brier": 0.03129770813501477,
+          "observed_events": 1,
+          "recall_at_preregistered_half": 0.0
+        },
+        "home3+": {
+          "brier": 0.22555288103587823,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.25
+        },
+        "home4+": {
+          "brier": 0.12420423602665998,
+          "observed_events": 2,
+          "recall_at_preregistered_half": 0.0
+        },
+        "total4+": {
+          "brier": 0.2416861835340914,
+          "observed_events": 8,
+          "recall_at_preregistered_half": 0.625
+        },
+        "total5+": {
+          "brier": 0.1948228425941401,
+          "observed_events": 4,
+          "recall_at_preregistered_half": 0.0
+        }
+      },
+      "notice": "Inputs must already be time-held-out, source-verified first-freeze records; this function cannot certify their provenance. No filtered subset replaces full-population metrics. Total-line five-way settlement uses existing paired_review, not a guessed line."
+    }
+  },
+  "primary_calibration": {
+    "active_current": {
+      "n": 20,
+      "ece": 0.09211910808971195,
+      "bins": [
+        {
+          "n": 16,
+          "probability": 0.08991765238303043,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 4,
+          "probability": 0.10092493091643803,
+          "hit_rate": 0.0
+        }
+      ]
+    },
+    "refreshed_current": {
+      "n": 20,
+      "ece": 0.08562127333407452,
+      "bins": [
+        {
+          "n": 19,
+          "probability": 0.08474882667013853,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 1,
+          "probability": 0.10219775994885834,
+          "hit_rate": 0.0
+        }
+      ]
+    },
+    "active_test": {
+      "n": 20,
+      "ece": 0.046169561228579084,
+      "bins": [
+        {
+          "n": 14,
+          "probability": 0.0906962730756189,
+          "hit_rate": 0.07142857142857142
+        },
+        {
+          "n": 6,
+          "probability": 0.10894056691881952,
+          "hit_rate": 0.0
+        }
+      ]
+    },
+    "refreshed_test": {
+      "n": 20,
+      "ece": 0.0906433118324172,
+      "bins": [
+        {
+          "n": 15,
+          "probability": 0.08442660096621593,
+          "hit_rate": 0.0
+        },
+        {
+          "n": 5,
+          "probability": 0.109293444431021,
+          "hit_rate": 0.0
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "active_current_vs_refreshed_current": {
+      "n": 20,
+      "changed_right": 0,
+      "changed_wrong": 0,
+      "net_primary_hits": 0,
+      "paired_one_sided_pvalue": 1.0,
+      "status": "BLOCKED_PENDING_INDEPENDENT_REVIEW",
+      "reasons": [
+        "INDEPENDENT_RESULT_AND_SOURCE_ASOF_AUDIT_REQUIRED",
+        "INDEPENDENT_REAL_LINE_AUDIT_REQUIRED",
+        "INSUFFICIENT_PREDECLARED_SAMPLE",
+        "INCOMPLETE_PREDECLARED_POPULATION",
+        "PRIMARY_NET_GAIN_NOT_ESTABLISHED",
+        "QUALITY_REGRESSION:score_log_loss",
+        "QUALITY_REGRESSION:score_brier",
+        "TAIL_CALIBRATION_REGRESSION:away3+",
+        "TAIL_CALIBRATION_REGRESSION:home3+",
+        "TAIL_CALIBRATION_REGRESSION:home4+",
+        "TAIL_CALIBRATION_REGRESSION:total4+",
+        "TAIL_CALIBRATION_REGRESSION:total5+"
+      ]
+    },
+    "active_test_vs_refreshed_test": {
+      "n": 20,
+      "changed_right": 0,
+      "changed_wrong": 1,
+      "net_primary_hits": -1,
+      "paired_one_sided_pvalue": 1.0,
+      "status": "BLOCKED_PENDING_INDEPENDENT_REVIEW",
+      "reasons": [
+        "INDEPENDENT_RESULT_AND_SOURCE_ASOF_AUDIT_REQUIRED",
+        "INDEPENDENT_REAL_LINE_AUDIT_REQUIRED",
+        "INSUFFICIENT_PREDECLARED_SAMPLE",
+        "INCOMPLETE_PREDECLARED_POPULATION",
+        "PRIMARY_NET_GAIN_NOT_ESTABLISHED",
+        "QUALITY_REGRESSION:score_log_loss",
+        "QUALITY_REGRESSION:score_brier",
+        "QUALITY_REGRESSION:wdl_brier",
+        "QUALITY_REGRESSION:wdl_rps",
+        "WDL_DIRECTION_REGRESSION_OR_COVERAGE_CHANGE",
+        "PRIMARY_CONFIDENCE_CALIBRATION_REGRESSION",
+        "TAIL_CALIBRATION_REGRESSION:away3+",
+        "TAIL_CALIBRATION_REGRESSION:away4+",
+        "TAIL_CALIBRATION_REGRESSION:home3+",
+        "TAIL_CALIBRATION_REGRESSION:home4+",
+        "TAIL_CALIBRATION_REGRESSION:total4+",
+        "TAIL_CALIBRATION_REGRESSION:total5+"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "match_id": "espn:401915300",
+      "home_goals": 1,
+      "away_goals": 0,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915380",
+      "home_goals": 1,
+      "away_goals": 0,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915294",
+      "home_goals": 0,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915295",
+      "home_goals": 1,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915296",
+      "home_goals": 1,
+      "away_goals": 0,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "4-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915297",
+      "home_goals": 0,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915298",
+      "home_goals": 5,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915299",
+      "home_goals": 3,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915379",
+      "home_goals": 2,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "2-0",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915293",
+      "home_goals": 0,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915378",
+      "home_goals": 1,
+      "away_goals": 4,
+      "models": {
+        "active_current": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915291",
+      "home_goals": 2,
+      "away_goals": 0,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "2-0",
+          "primary_hit": true,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915292",
+      "home_goals": 0,
+      "away_goals": 3,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-2",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915373",
+      "home_goals": 2,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915374",
+      "home_goals": 2,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "3-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915375",
+      "home_goals": 0,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915376",
+      "home_goals": 2,
+      "away_goals": 0,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-0",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915377",
+      "home_goals": 2,
+      "away_goals": 1,
+      "models": {
+        "active_current": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-2",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915290",
+      "home_goals": 3,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        }
+      }
+    },
+    {
+      "match_id": "espn:401915372",
+      "home_goals": 4,
+      "away_goals": 2,
+      "models": {
+        "active_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "active_test": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_current": {
+          "primary": "2-1",
+          "primary_hit": false,
+          "wdl_reference": "主胜",
+          "wdl_hit": true,
+          "total_settlement": null
+        },
+        "refreshed_test": {
+          "primary": "1-1",
+          "primary_hit": false,
+          "wdl_reference": "客胜",
+          "wdl_hit": false,
+          "total_settlement": null
+        }
+      }
+    }
+  ],
+  "automatic_promotion": false,
+  "active_assets_modified": false,
+  "notice": "Real source evidence only. No single comparison or software gate changes the active registry.",
+  "reviewed_at": "2026-12-09T11:19:27.081928+00:00",
+  "result_requests": 2,
+  "result_attempted_ids": [
+    "espn:401915290",
+    "espn:401915372"
+  ],
+  "failures": [],
+  "bundle_sha256": "c3e9ae11fda8279717b54bb2df4e3ec3bd3a09388901e7e4051118190517e9b6",
+  "mode": "REVIEW_ONLY_NO_NEW_INFERENCE"
+}
