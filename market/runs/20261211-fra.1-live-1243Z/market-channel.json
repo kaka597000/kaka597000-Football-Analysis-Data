@@ -1,0 +1,3558 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "created_at": "2026-12-11T12:44:08.516106+00:00",
+  "market_model_ready": true,
+  "verified_quote_count": 35,
+  "eligible_fixture_count": 1,
+  "covered_fixture_count": 1,
+  "coverage": 1.0,
+  "coverage_scope": "ESPN fra.1 regular future fixtures on requested UTC day",
+  "source_odds_events": 18,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [
+    "betfair_ex_eu",
+    "pinnacle"
+  ],
+  "excluded": {
+    "unsupported_market": 1
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401876375",
+      "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+      "home_id": "espn:172",
+      "away_id": "espn:179",
+      "kickoff_at": "2026-12-11T19:45Z",
+      "identity_evidence_sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+      "identity_alias_review": {
+        "review_version": "competition-alias-registry-20261117-1",
+        "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "used_reviews": [
+          {
+            "version": "club-identities-20261205-fra.1-401876375",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "provider": "the-odds-api",
+            "sport_key": "soccer_france_ligue_one",
+            "cohort": "fra.1",
+            "phase": "regular",
+            "teams": [
+              {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            ],
+            "evidence": {
+              "source_event_id": "401876375",
+              "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+              "kickoff_at": "2026-12-12T03:45:00+08:00",
+              "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+              "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+              "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+              "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+              "home_espn_id": "172",
+              "away_espn_id": "179",
+              "opponent_name": "Toulouse",
+              "opponent_provider_name": "Toulouse",
+              "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+            }
+          }
+        ],
+        "teams": {
+          "home": {
+            "espn_id": "172",
+            "espn_name": "AJ Auxerre",
+            "provider_name": "Auxerre"
+          }
+        },
+        "provider_source_names": {
+          "home": "Auxerre",
+          "away": "Toulouse"
+        },
+        "identity_source_names": {
+          "home": "AJ Auxerre",
+          "away": "Toulouse"
+        }
+      },
+      "odds_evidence_sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111"
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "match_id": "espn:401876375",
+        "home_id": "espn:172",
+        "away_id": "espn:179",
+        "kickoff_at": "2026-12-11T19:45Z",
+        "cutoff_at": "2026-12-11T12:44:08.516106+00:00"
+      },
+      "provider": "the-odds-api",
+      "created_at": "2026-12-11T12:44:08.516106+00:00",
+      "features": {
+        "espn:172": {
+          "market_quote": {
+            "n": 35,
+            "observation_sha256": [
+              "b9566c221d6189607ea6663c32c6537ec351cd37269c8190a6545bba26a7dd1f",
+              "ccfcd0ad6cf7b2c13d59b8b6db953df7b8ecf43dc06ba690ae4292d72419bae0",
+              "deafdec779e9052aec2565dcc73f51e961b6e211c8c734869c47155d33bf931b",
+              "68d2ed9ef84918443808c1a6256755c05d3854615fc27fbfad13856f9e924ee0",
+              "e383eff3527c30a58ef95fa50b1639e59d7d1f543c6fcdb7247fb18bbe042bc0",
+              "a54ad5b01bc364c3cfb9b81310fc00cdd663beb69ddb6864c2b30e1545a35717",
+              "3e81547d503cf65b008592f830c12033934f0fdfdf8326ef3d107b01b3a569ed",
+              "803e56ec5c51c598597f7efc5603d60560ea274cb73c0bf147edc3e2768d139a",
+              "6c7ebc96d1f28dd3a5a2dfcb8e71ebfdcd7cbe49be6cfce4fddc5bcaa6b871e1",
+              "86a82a944b4c9038980899e3b54fa0301032706c748c8c21665cb07f28dcd8e4",
+              "785eb0b4e7415dbdd908b659dea526a6aeed9d5ec4b8295989c752349825ffef",
+              "29194d0867711378113e0ce59150a6293faed34f4e48f12371426f9936d0bfbb",
+              "1fbb5949238a93476919f30f983854dbc467dcf004fe3a874070b9bb4ad369e2",
+              "ea89d9ea7687e42ad224ee620903295ca4ae647e1e9b6b1b3256f3561cb5188a",
+              "09a0a87cfd47f146078e41a214df82d8e8f0b0c3f02e62e1a69fa5fc27bf5bcd",
+              "d47cc0f5d04374b4a0daadcd20a304566b1619c6f627b1e02c722450732a3128",
+              "37081bcfca5d115de3fb3e497e72cf9d0ae90e7c1381624de146bd8d6043b988",
+              "86cc7fbdb85f1e58b31389bed9684b65498cdb64be0f8fa150367fff578f8f47",
+              "93556b55a1bb2b747e126a662ceee741e4111c215c794fe5b13f398b24af6df4",
+              "2b2289b545c344fc262760aca5c6e22088bc0591b79b9dcb4b9bbee98991e46b",
+              "74e801aacd32da9fa98f2e631bebcaf05add5698ec90cbc9d10edb5396624d76",
+              "581f10300c83a876138eb9e4e6b6e44185e9a192b4e6ce52dc3a27e55f2021bf",
+              "2aa9bed88e093ae13b927f5d48253fb683de2c17271f531ac3906b88421743f8",
+              "bd2dbc55650742a079929903f16360cd008a3ccf4a094b1c733900c0190c9117",
+              "49250dbe6aad08b5d5f0758f0d4c8aceac7af1632df863e480201fff70b78aa0",
+              "95ade401599f3af96cf12d93b6953518d75cfed45b049c3c01db98e57f3e345c",
+              "1b45e3a7f6313c269fe9905dea3068e87eee231230109648afd3ecc59dbb33f9",
+              "3ff76ba5156230f1d2fa01f683781a83f4ec955a6984c8dd7b8c4ec0e1aff95c",
+              "4035b7c162f59e7c426fffabf25f04cea837d93f4886a358c95ba780e7f8e160",
+              "4bfd95a38f63717e969bb29a2b7831495065866fb8123794712b9d155add6f69",
+              "bcff930654a131f6653535c5116c81ac465cd716431a0a48649e05a8dbd17e0c",
+              "15a148ffe174afa3e9affaa4ba6370bb902cdf4a1423e08a992b72b5b9252c82",
+              "6295da37227fc67206dde18b80d4eee997d90a70c6e5c7cb4e28815f9c4f7481",
+              "b1e789be5c54777ab6d4bbcbc30eacd0cac0b3212432d7b018fae613aa19945f",
+              "e9d20a8c279d49a0bb2ed8b97a99d8e113f24ff0aa255ac05f58d781700b250b"
+            ]
+          }
+        },
+        "espn:179": {}
+      },
+      "observations": [
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:46Z",
+            "odds": {
+              "home": 4.16,
+              "away": 1.89,
+              "draw": 3.89
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:46Z",
+            "odds": {
+              "over": 1.99,
+              "under": 1.92
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.75
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betfair_ex_eu",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:45Z",
+            "odds": {
+              "home": 4.3,
+              "away": 1.94,
+              "draw": 3.9
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "onexbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "home": 4.37,
+              "away": 1.89,
+              "draw": 3.9
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "onexbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "over": 1.84,
+              "under": 2.12
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "tipico_de",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:42:10Z",
+            "odds": {
+              "home": 4.1,
+              "away": 1.8,
+              "draw": 3.7
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "williamhill",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 3.9,
+              "away": 1.85,
+              "draw": 3.5
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "winamax_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:32Z",
+            "odds": {
+              "home": 3.7,
+              "away": 1.78,
+              "draw": 3.65
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "winamax_de",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:22Z",
+            "odds": {
+              "home": 3.85,
+              "away": 1.82,
+              "draw": 3.8
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "home": 4.3,
+              "away": 1.86,
+              "draw": 3.84
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "over": 1.78,
+              "under": 2.06
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "sport888",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:11Z",
+            "odds": {
+              "home": 3.9,
+              "away": 1.85,
+              "draw": 3.5
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "unibet_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "home": 3.95,
+              "away": 1.83,
+              "draw": 3.85
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betclic_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:24Z",
+            "odds": {
+              "home": 4.05,
+              "away": 1.82,
+              "draw": 3.78
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betsson",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:02Z",
+            "odds": {
+              "home": 4.05,
+              "away": 1.85,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betsson",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:02Z",
+            "odds": {
+              "over": 1.76,
+              "under": 2.09
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "nordicbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:14Z",
+            "odds": {
+              "home": 4.05,
+              "away": 1.85,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "nordicbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:14Z",
+            "odds": {
+              "over": 1.72,
+              "under": 2.05
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "unibet_se",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "home": 4.25,
+              "away": 1.89,
+              "draw": 3.8
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "unibet_se",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:30Z",
+            "odds": {
+              "over": 1.76,
+              "under": 2.1
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "pmu_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:11Z",
+            "odds": {
+              "home": 3.8,
+              "away": 1.78,
+              "draw": 3.45
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "pmu_fr",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:11Z",
+            "odds": {
+              "over": 1.64,
+              "under": 1.94
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "unibet_nl",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 4.0,
+              "away": 1.83,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "unibet_nl",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "over": 1.73,
+              "under": 2.06
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "leovegas_se",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:24Z",
+            "odds": {
+              "home": 4.25,
+              "away": 1.89,
+              "draw": 3.8
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "leovegas_se",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:24Z",
+            "odds": {
+              "over": 1.73,
+              "under": 2.06
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "gtbets",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 4.01,
+              "away": 1.91,
+              "draw": 3.75
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "gtbets",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "over": 1.78,
+              "under": 2.02
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "codere_it",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 4.0,
+              "away": 1.88,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "codere_it",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "over": 1.68,
+              "under": 2.01
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betonlineag",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 4.1,
+              "away": 1.89,
+              "draw": 3.8
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "betonlineag",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "over": 1.76,
+              "under": 2.11
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "everygame",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:21Z",
+            "odds": {
+              "home": 4.0,
+              "away": 1.85,
+              "draw": 3.75
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "coolbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:59Z",
+            "odds": {
+              "home": 4.2,
+              "away": 1.9,
+              "draw": 3.85
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:08.512237+00:00",
+              "requested_at": "2026-12-11T12:44:07.846922+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "fra.1",
+          "match_id": "espn:401876375",
+          "entity_id": "espn:172",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T19:45Z",
+          "observed_at": "2026-12-11T12:44:08.512237+00:00",
+          "value": {
+            "bookmaker": "coolbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:59Z",
+            "odds": {
+              "over": 1.78,
+              "under": 2.13
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "41fdc3ec01afafbf57c25b6cf5f2e456bcc10019920d96e4476df8bbd735db8b",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:07.093607+00:00",
+            "captured_at": "2026-12-11T12:44:07.844808+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "0d5e8d67cebc00e07022055616c6e974788f3a25df791ab6246afa3ea469d111",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:08.512237+00:00",
+            "request_started_at": "2026-12-11T12:44:07.846922+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-fra.1-401876375",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_france_ligue_one",
+                "cohort": "fra.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "172",
+                    "espn_name": "AJ Auxerre",
+                    "provider_name": "Auxerre"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401876375",
+                  "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+                  "kickoff_at": "2026-12-12T03:45:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+                  "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+                  "home_espn_id": "172",
+                  "away_espn_id": "179",
+                  "opponent_name": "Toulouse",
+                  "opponent_provider_name": "Toulouse",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "172",
+                "espn_name": "AJ Auxerre",
+                "provider_name": "Auxerre"
+              }
+            },
+            "provider_source_names": {
+              "home": "Auxerre",
+              "away": "Toulouse"
+            },
+            "identity_source_names": {
+              "home": "AJ Auxerre",
+              "away": "Toulouse"
+            }
+          }
+        }
+      ],
+      "excluded": {},
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "bf58eb5c732aaf2ccb3be802f129a150157b8c3ab1078f42e30c95290a6681b8"
+    }
+  ],
+  "identity_alias_review": {
+    "version": "competition-alias-registry-20261117-1",
+    "reviews": [
+      {
+        "version": "club-identities-20261205-fra.1-401876369",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "169",
+            "espn_name": "Stade Rennais",
+            "provider_name": "Rennes"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876369",
+          "provider_event_id": "1500f530acbfb0418a5b192d23c0fb31",
+          "kickoff_at": "2026-12-14T00:15:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261213&limit=1000",
+          "identity_sha256": "f3ca7007849bc69ae9e52b0a938d622313f1639f487b456e73f7cd84a365ab7c",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+          "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+          "home_espn_id": "169",
+          "away_espn_id": "174",
+          "opponent_name": "AS Monaco",
+          "opponent_provider_name": "AS Monaco",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-fra.1-401876371",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "175",
+            "espn_name": "Lens",
+            "provider_name": "RC Lens"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876371",
+          "provider_event_id": "bec1ad503aced23244a12656112a1292",
+          "kickoff_at": "2026-12-13T03:45:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261212&limit=1000",
+          "identity_sha256": "6f5e6414fe93d14dbf075c117ad21a6c730d67df0e4c819f6272bbd61cde6637",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+          "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+          "home_espn_id": "2502",
+          "away_espn_id": "175",
+          "opponent_name": "Nice",
+          "opponent_provider_name": "Nice",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-fra.1-401876375",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "172",
+            "espn_name": "AJ Auxerre",
+            "provider_name": "Auxerre"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876375",
+          "provider_event_id": "04006bf5491b1c28063fcc8f2dfeda90",
+          "kickoff_at": "2026-12-12T03:45:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261211&limit=1000",
+          "identity_sha256": "46e46abcd4f14db1172bf81161a55880c56db5a0ffacdff13927c239f4ce3f93",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+          "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+          "home_espn_id": "172",
+          "away_espn_id": "179",
+          "opponent_name": "Toulouse",
+          "opponent_provider_name": "Toulouse",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-fra.1-401876378",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "160",
+            "espn_name": "Paris Saint-Germain",
+            "provider_name": "Paris Saint Germain"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876378",
+          "provider_event_id": "2d7a5b011f0c4376e6b5ecf66eb23c38",
+          "kickoff_at": "2026-12-05T03:45:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261204",
+          "identity_sha256": "2d72829d4392ebd690845d27aafc5f3823ca8068a645073fe9ba640dd4e74813",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/odds/?regions=eu%2Cuk&markets=h2h%2Ctotals&oddsFormat=decimal",
+          "raw_odds_sha256": "6f071bac8cfe515e95d423ed4fd0df70e1f1715d4a21dd984a8d4cbbfb5739f2",
+          "data_commit": "b757a5122837258d28118592b43b7a794f4f9e00",
+          "freeze_path": "forecasts/issued-analyses/b40c835e3a753f0e294ebaf1679332bfcd052a46899ab8adc9b2deeae27ac1dc/000001.json",
+          "home_espn_id": "179",
+          "away_espn_id": "160",
+          "opponent_name": "Toulouse",
+          "opponent_provider_name": "Toulouse",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-fra.1-401876381",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "2697",
+            "espn_name": "Le Mans",
+            "provider_name": "Le Mans FC"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876381",
+          "provider_event_id": "ebe354c9e9e99226e30939d97baeca99",
+          "kickoff_at": "2026-12-06T03:45:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261205&limit=1000",
+          "identity_sha256": "79c4bf3ecd84ce37f478d0ef9d544db0351099eeeaf0160ed85df5267f9a09a9",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+          "raw_odds_sha256": "b8313343f36881bdeb406f37b31b719500d4aa438567541b6fcabdb48de7dd80",
+          "home_espn_id": "6851",
+          "away_espn_id": "2697",
+          "opponent_name": "Paris FC",
+          "opponent_provider_name": "Paris FC",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-fra.1-401876391",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_france_ligue_one",
+        "cohort": "fra.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "3236",
+            "espn_name": "Le Havre AC",
+            "provider_name": "Le Havre"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401876391",
+          "provider_event_id": "f96c1137c9d3f7e2e691275a2988fa1d",
+          "kickoff_at": "2026-11-29T03:45:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128&limit=1000",
+          "identity_sha256": "b2ae20c98c0c1adb52b273568e01630b2ab63779cde95afca2d6a5810b893808",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_france_ligue_one/events",
+          "raw_odds_sha256": "9a6ea29813706598a0b3e7bda948c1c77cb5373aef7d3ebf8c46ec153d85927a",
+          "home_espn_id": "3236",
+          "away_espn_id": "180",
+          "opponent_name": "Strasbourg",
+          "opponent_provider_name": "Strasbourg",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      }
+    ],
+    "sha256": "966a47c587351b7858d32eba9ac8bb03653a1c87398dde7ba329f09c19399315"
+  },
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "quote_time_inferred_from_capture": false,
+  "status": "VALIDATED"
+}

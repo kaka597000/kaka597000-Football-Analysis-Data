@@ -1,0 +1,3521 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "created_at": "2026-12-11T12:44:11.976823+00:00",
+  "market_model_ready": true,
+  "verified_quote_count": 35,
+  "eligible_fixture_count": 1,
+  "covered_fixture_count": 1,
+  "coverage": 1.0,
+  "coverage_scope": "ESPN esp.1 regular future fixtures on requested UTC day",
+  "source_odds_events": 20,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [
+    "betfair_ex_eu",
+    "pinnacle"
+  ],
+  "excluded": {
+    "unsupported_market": 2
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401882773",
+      "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+      "home_id": "espn:3751",
+      "away_id": "espn:243",
+      "kickoff_at": "2026-12-11T20:00Z",
+      "identity_evidence_sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+      "identity_alias_review": {
+        "review_version": "competition-alias-registry-20261117-1",
+        "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "used_reviews": [
+          {
+            "version": "club-identities-20261205-esp.1-401882773",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "provider": "the-odds-api",
+            "sport_key": "soccer_spain_la_liga",
+            "cohort": "esp.1",
+            "phase": "regular",
+            "teams": [
+              {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            ],
+            "evidence": {
+              "source_event_id": "401882773",
+              "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+              "kickoff_at": "2026-12-12T04:00:00+08:00",
+              "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+              "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+              "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+              "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+              "home_espn_id": "3751",
+              "away_espn_id": "243",
+              "opponent_name": "Sevilla",
+              "opponent_provider_name": "Sevilla",
+              "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+            }
+          }
+        ],
+        "teams": {
+          "home": {
+            "espn_id": "3751",
+            "espn_name": "Elche",
+            "provider_name": "Elche CF"
+          }
+        },
+        "provider_source_names": {
+          "home": "Elche CF",
+          "away": "Sevilla"
+        },
+        "identity_source_names": {
+          "home": "Elche",
+          "away": "Sevilla"
+        }
+      },
+      "odds_evidence_sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1"
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "cohort": "esp.1",
+        "competition": "esp.1",
+        "stage": "regular",
+        "match_id": "espn:401882773",
+        "home_id": "espn:3751",
+        "away_id": "espn:243",
+        "kickoff_at": "2026-12-11T20:00Z",
+        "cutoff_at": "2026-12-11T12:44:11.976823+00:00"
+      },
+      "provider": "the-odds-api",
+      "created_at": "2026-12-11T12:44:11.976823+00:00",
+      "features": {
+        "espn:243": {},
+        "espn:3751": {
+          "market_quote": {
+            "n": 35,
+            "observation_sha256": [
+              "ed3e9acc857b0bfd5e161d6053d0103d5d4c157f23f6c158e6b0d24e6ee4d802",
+              "0ede451cb6b330a2859fdb4b58596fc37147fb3ac5baa64ecc3e45207bd36297",
+              "e883f6b680872385aa85bc7bbfb16cf8e9542d7dbf82ca434bf65c5a4215b4ca",
+              "17454e41bde9d3de0e0f6736ef088ea2e80eec467f7303b4d1a3615339b016bc",
+              "1490853f2cde6235e46f5f08367eb2a456b929c59c017b2344a978fd2f74bce4",
+              "05408e45a211346dc252ce5471a6b4d112fd85e36081a24b50248f98dfbf794d",
+              "c38a9181646d2ba303e0a28e605e93b08762f70c258cd1296165279618125f3d",
+              "9384d0f462147c857313781b1b4a98d86c0e2cc9270c4e1001d2156d71b2dd34",
+              "f27bcfcd66c2f1921d7adc5773e511526d09f4c64eaddbcbaf9498dc397bb7e6",
+              "44a123d5ffb1fdb09480563639cba581dd60d68a3aaa25bd9af59ff9d69c460a",
+              "46ab3a02810b9b568fad651f1cfaffcc4bd4e989e053ee401b26caeb4b75f540",
+              "c0b1e70bfd51381e3091747c1dcecf9a59c1435ad412c4d0dd7599f2117e388f",
+              "3bb7a47129bd770a5a3a23bcc2511ed7a6573fa3595077d76d10505e3106c7c8",
+              "9a51beebbd70a491756e2ad2b9c5ef6eac45accd2b43c5f680d841d67aeb3cf6",
+              "fd51beb78e1455765b543fb49ed2e7b2a7592487337be0ce1281d1c39baea02d",
+              "e01e0e572d66ff4d8f9f9b8c4a6eaed7a316dcc9aaca1c8def0bd9bc7fde3415",
+              "28700a83952fdcd2066841a141e3225cb06c34d25f714016298b4be5ede1de56",
+              "da3bc277044648280387f6558c69a7bc7d73fc42ca8505dfb01ae4c5e3bb5235",
+              "7633e6642560cc3211f863fc7bef4b3788fe11644ca0e0d80f9a43a433a2d365",
+              "565d4c25f7cccdb4ef53a60788588d2717e1505ced6d90d747225e524cc0ec44",
+              "c141386124a154029019d1ec71d4aab78fb734c85bd7a958636f7c16f118c52e",
+              "f64641050383bd9d5563cf8cc5c6e981e260dabca5a269b725477dc0a225318c",
+              "242f91859fa21ea1f43f41c20fe1306333445c48b69b10c3f8a98ee8d13b03f1",
+              "98dfbcc19303b4e34a921ac1c4c05927a946afc40d20be938c423f0544f995ac",
+              "909a1a1eb9923ea6f020ead69f4f194c9c4e05a1a3a34936bfb7982134928dc3",
+              "b0ae5647d4bc7fde40da3c587c2c5d72bf2593caf71ab7c74a10cb6b806f2d71",
+              "e448eef3b17c63b687286ba65cefa586c1f0dcd776c4ebca8c0b5a34c647d979",
+              "4173c3718f6a26af03af399d01e5e933b405472a68af430489e2df9d7e521876",
+              "17770c703f8495cae3517340987b6fa18981760b48b07e9a36380a854aed42c7",
+              "8546213d95b36f37a972695d805d87f61fde384d6c1fb2dff8e4e395adc0a5cc",
+              "fee8fac784b766451887cffda8a37b43ef03820240fd91d628287dbd94a2409d",
+              "4084d578ada263fad2ddea1a8c3574b44ff16aad6158e32ca3c4022448ddfea1",
+              "bd903ad17fb180d6bc36e69c7d5c36eaafaa1d4317806b6d8b3ce6a139ac92b8",
+              "875ebf6bdcbf3085aaa6a211edb9c9558d4f7a28d808661a6f0abab9919820cf",
+              "fc17afb9974bdee2c989f63c2dacd6567826760ab3521898d22b07aa79e9f8e6"
+            ]
+          }
+        }
+      },
+      "observations": [
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:07Z",
+            "odds": {
+              "home": 3.95,
+              "away": 1.97,
+              "draw": 3.75
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:44:07Z",
+            "odds": {
+              "over": 1.97,
+              "under": 1.93
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betfair_ex_eu",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:59Z",
+            "odds": {
+              "home": 4.1,
+              "away": 2.0,
+              "draw": 3.75
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "unibet_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "home": 4.1,
+              "away": 1.84,
+              "draw": 3.7
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betclic_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:14Z",
+            "odds": {
+              "home": 3.98,
+              "away": 1.88,
+              "draw": 3.63
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "tipico_de",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:32Z",
+            "odds": {
+              "home": 4.0,
+              "away": 1.87,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "tipico_de",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:32Z",
+            "odds": {
+              "over": 1.83,
+              "under": 1.93
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "williamhill",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:09Z",
+            "odds": {
+              "home": 3.8,
+              "away": 1.91,
+              "draw": 3.4
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "onexbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "home": 4.09,
+              "away": 1.99,
+              "draw": 3.72
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "onexbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:31Z",
+            "odds": {
+              "over": 1.97,
+              "under": 1.97
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "winamax_de",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:25Z",
+            "odds": {
+              "home": 3.7,
+              "away": 1.88,
+              "draw": 3.65
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "winamax_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:32Z",
+            "odds": {
+              "home": 3.55,
+              "away": 1.84,
+              "draw": 3.5
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betsson",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:10Z",
+            "odds": {
+              "home": 3.95,
+              "away": 1.92,
+              "draw": 3.5
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betsson",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:44:10Z",
+            "odds": {
+              "over": 1.93,
+              "under": 1.89
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "nordicbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:23Z",
+            "odds": {
+              "home": 3.95,
+              "away": 1.92,
+              "draw": 3.5
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "nordicbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:23Z",
+            "odds": {
+              "over": 1.9,
+              "under": 1.85
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "leovegas_se",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:00Z",
+            "odds": {
+              "home": 3.9,
+              "away": 1.87,
+              "draw": 3.35
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "leovegas_se",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:44:00Z",
+            "odds": {
+              "over": 1.91,
+              "under": 1.85
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "unibet_nl",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:09Z",
+            "odds": {
+              "home": 4.2,
+              "away": 1.93,
+              "draw": 3.65
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "unibet_nl",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:44:09Z",
+            "odds": {
+              "over": 1.91,
+              "under": 1.85
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "pmu_fr",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:59Z",
+            "odds": {
+              "home": 3.75,
+              "away": 1.83,
+              "draw": 3.25
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "pmu_fr",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:59Z",
+            "odds": {
+              "over": 1.81,
+              "under": 1.75
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "unibet_se",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "home": 4.2,
+              "away": 1.94,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "unibet_se",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "over": 1.93,
+              "under": 1.87
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:23Z",
+            "odds": {
+              "home": 4.05,
+              "away": 1.97,
+              "draw": 3.68
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:23Z",
+            "odds": {
+              "over": 1.91,
+              "under": 1.91
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "matchbook",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:44:08Z",
+            "odds": {
+              "home": 4.1,
+              "away": 2.0,
+              "draw": 3.75
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "matchbook",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:44:08Z",
+            "odds": {
+              "over": 1.98,
+              "under": 2.0
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "codere_it",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "home": 3.9,
+              "away": 1.96,
+              "draw": 3.4
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "codere_it",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:33Z",
+            "odds": {
+              "over": 1.83,
+              "under": 1.84
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betonlineag",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:13Z",
+            "odds": {
+              "home": 4.0,
+              "away": 1.95,
+              "draw": 3.66
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "betonlineag",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:13Z",
+            "odds": {
+              "over": 1.93,
+              "under": 1.9
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "everygame",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:41:19Z",
+            "odds": {
+              "home": 3.85,
+              "away": 1.91,
+              "draw": 3.65
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "coolbet",
+            "market": "h2h",
+            "quoted_at": "2026-12-11T12:43:26Z",
+            "odds": {
+              "home": 3.95,
+              "away": 2.0,
+              "draw": 3.6
+            },
+            "quote_time_basis": "provider_last_update"
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+              "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+              "captured_at": "2026-12-11T12:44:11.971908+00:00",
+              "requested_at": "2026-12-11T12:44:10.847165+00:00"
+            }
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        },
+        {
+          "provider": "the-odds-api",
+          "cohort": "esp.1",
+          "match_id": "espn:401882773",
+          "entity_id": "espn:3751",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-11T20:00Z",
+          "observed_at": "2026-12-11T12:44:11.971908+00:00",
+          "value": {
+            "bookmaker": "coolbet",
+            "market": "totals",
+            "quoted_at": "2026-12-11T12:43:26Z",
+            "odds": {
+              "over": 1.94,
+              "under": 1.94
+            },
+            "quote_time_basis": "provider_last_update",
+            "line": 2.5
+          },
+          "provider_match_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "9adb97d76f68de81e6da0be9c882f80a0aecf8e73e4512a3b7c7fe134a8f63b7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+            "requested_at": "2026-12-11T12:44:10.101012+00:00",
+            "captured_at": "2026-12-11T12:44:10.846104+00:00"
+          },
+          "evidence": {
+            "file": "odds.json",
+            "sha256": "b3d3fe54a9e8c254329435b425025d14c530d47d7c5094797b8318dc2996aba1",
+            "url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/odds/?regions=eu&markets=h2h%2Ctotals&oddsFormat=decimal",
+            "query_time": "2026-12-11T12:44:11.971908+00:00",
+            "request_started_at": "2026-12-11T12:44:10.847165+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_review": {
+            "review_version": "competition-alias-registry-20261117-1",
+            "review_sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d",
+            "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+            "used_reviews": [
+              {
+                "version": "club-identities-20261205-esp.1-401882773",
+                "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+                "provider": "the-odds-api",
+                "sport_key": "soccer_spain_la_liga",
+                "cohort": "esp.1",
+                "phase": "regular",
+                "teams": [
+                  {
+                    "espn_id": "3751",
+                    "espn_name": "Elche",
+                    "provider_name": "Elche CF"
+                  }
+                ],
+                "evidence": {
+                  "source_event_id": "401882773",
+                  "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+                  "kickoff_at": "2026-12-12T04:00:00+08:00",
+                  "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+                  "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+                  "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+                  "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+                  "home_espn_id": "3751",
+                  "away_espn_id": "243",
+                  "opponent_name": "Sevilla",
+                  "opponent_provider_name": "Sevilla",
+                  "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+                }
+              }
+            ],
+            "teams": {
+              "home": {
+                "espn_id": "3751",
+                "espn_name": "Elche",
+                "provider_name": "Elche CF"
+              }
+            },
+            "provider_source_names": {
+              "home": "Elche CF",
+              "away": "Sevilla"
+            },
+            "identity_source_names": {
+              "home": "Elche",
+              "away": "Sevilla"
+            }
+          }
+        }
+      ],
+      "excluded": {},
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "8e64bd303406e7dab76e81491382760c22d7bc4a3f1d7471cad72d33986c3f24"
+    }
+  ],
+  "identity_alias_review": {
+    "version": "competition-alias-registry-20261117-1",
+    "reviews": [
+      {
+        "version": "club-identities-20261205-esp.1-401882769",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_spain_la_liga",
+        "cohort": "esp.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "97",
+            "espn_name": "Osasuna",
+            "provider_name": "CA Osasuna"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401882769",
+          "provider_event_id": "b0e098cb07f4916a905fbc0863b15492",
+          "kickoff_at": "2026-12-14T04:00:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261213&limit=1000",
+          "identity_sha256": "1fc38e788323569f4484bae13cdb3a647a8b1b46d33a235141b7ab369a473a67",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+          "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+          "home_espn_id": "86",
+          "away_espn_id": "97",
+          "opponent_name": "Real Madrid",
+          "opponent_provider_name": "Real Madrid",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-esp.1-401882773",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_spain_la_liga",
+        "cohort": "esp.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "3751",
+            "espn_name": "Elche",
+            "provider_name": "Elche CF"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401882773",
+          "provider_event_id": "47bfe91f9fbf172b58a05ba2416f2f32",
+          "kickoff_at": "2026-12-12T04:00:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261211&limit=1000",
+          "identity_sha256": "c849084fb22cf6461b34ac04fbe2aef13c63240fc84a7f779cd45452f14821b8",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+          "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+          "home_espn_id": "3751",
+          "away_espn_id": "243",
+          "opponent_name": "Sevilla",
+          "opponent_provider_name": "Sevilla",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-esp.1-401882775",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_spain_la_liga",
+        "cohort": "esp.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "87",
+            "espn_name": "Racing Santander",
+            "provider_name": "Real Racing Club de Santander"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401882775",
+          "provider_event_id": "52a005e23716872fc40b6471bdfcc80f",
+          "kickoff_at": "2026-12-13T04:00:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261212&limit=1000",
+          "identity_sha256": "70cad4d384da3dea83703bad2f2524416874a36f6f3dc40e309d3a8d143a5506",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+          "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+          "home_espn_id": "244",
+          "away_espn_id": "87",
+          "opponent_name": "Real Betis",
+          "opponent_provider_name": "Real Betis",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-esp.1-401882785",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_spain_la_liga",
+        "cohort": "esp.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "93",
+            "espn_name": "Athletic Club",
+            "provider_name": "Athletic Bilbao"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401882785",
+          "provider_event_id": "59e9722830fbf906910c1526eddf110c",
+          "kickoff_at": "2026-12-06T23:15:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261206&limit=1000",
+          "identity_sha256": "5db9de4f3e5aa0273bcf28fe5907538eb20ad2bf3e4fa6666309cf809446b45a",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+          "raw_odds_sha256": "3fc8f01be1a878685a0affbbed350100aba63af345aff5ed0d7ee34fc0cf7986",
+          "home_espn_id": "93",
+          "away_espn_id": "86",
+          "opponent_name": "Real Madrid",
+          "opponent_provider_name": "Real Madrid",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      },
+      {
+        "version": "club-identities-20261205-esp.1-401882794",
+        "reviewed_at": "2026-12-05T17:58:24.721038+08:00",
+        "provider": "the-odds-api",
+        "sport_key": "soccer_spain_la_liga",
+        "cohort": "esp.1",
+        "phase": "regular",
+        "teams": [
+          {
+            "espn_id": "90",
+            "espn_name": "Deportivo",
+            "provider_name": "Deportivo La Coruña"
+          }
+        ],
+        "evidence": {
+          "source_event_id": "401882794",
+          "provider_event_id": "69fc06d019491be2aa1bf69b8f8041e3",
+          "kickoff_at": "2026-11-29T23:15:00+08:00",
+          "identity_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261129&limit=1000",
+          "identity_sha256": "5680c33e8d42010c4c0c1b24a0254592d2c4b5c56d37a760ff2467bf11cc8f78",
+          "odds_source_url": "https://api.the-odds-api.com/v4/sports/soccer_spain_la_liga/events",
+          "raw_odds_sha256": "03b521f651551e50df24b62ecfa3ea3b492c48c18fe0c39706b7198c4b95d15f",
+          "home_espn_id": "90",
+          "away_espn_id": "83",
+          "opponent_name": "Barcelona",
+          "opponent_provider_name": "Barcelona",
+          "review_method": "以两份原始响应核对赛事、开球时刻、主客队名及 ESPN ID。"
+        }
+      }
+    ],
+    "sha256": "e83368b9875459589d8440dc9330ed9847d745e56ed01c93b381337a65033b3d"
+  },
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "quote_time_inferred_from_capture": false,
+  "status": "VALIDATED"
+}
