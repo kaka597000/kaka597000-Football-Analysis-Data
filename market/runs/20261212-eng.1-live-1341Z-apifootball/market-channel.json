@@ -1,0 +1,134 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "status": "VALIDATED",
+  "created_at": "2026-12-12T13:41:51.620365+00:00",
+  "provider": "api-football",
+  "competition": "eng.1",
+  "league_id": 39,
+  "market_model_ready": false,
+  "verified_quote_count": 0,
+  "eligible_fixture_count": 4,
+  "covered_fixture_count": 0,
+  "coverage": 0.0,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [],
+  "excluded": {
+    "missing_or_ambiguous_provider_identity": 2
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401879206",
+      "provider_match_id": "1557511",
+      "provider_league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+        "season": 2026,
+        "round": "Regular Season - 15",
+        "standings": true
+      },
+      "cohort": "eng.1",
+      "identity_evidence_sha256": "afaa323f3ed4f0e2d20f9f52e417303d6ecdc7909cc999173233c0830a26d31e",
+      "provider_event_evidence_sha256": "cd27b24a5bb35cd85bd9d40f89a23a2acfe9560014c3cf72262049935ad1b188"
+    },
+    {
+      "match_id": "espn:401878742",
+      "provider_match_id": "1557515",
+      "provider_league": {
+        "id": 39,
+        "name": "Premier League",
+        "country": "England",
+        "logo": "https://media.api-sports.io/football/leagues/39.png",
+        "flag": "https://media.api-sports.io/flags/gb-eng.svg",
+        "season": 2026,
+        "round": "Regular Season - 15",
+        "standings": true
+      },
+      "cohort": "eng.1",
+      "identity_evidence_sha256": "afaa323f3ed4f0e2d20f9f52e417303d6ecdc7909cc999173233c0830a26d31e",
+      "provider_event_evidence_sha256": "cd27b24a5bb35cd85bd9d40f89a23a2acfe9560014c3cf72262049935ad1b188"
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "match_id": "espn:401879206",
+        "competition": "eng.1",
+        "cohort": "eng.1",
+        "stage": "regular",
+        "home_id": "espn:370",
+        "away_id": "espn:337",
+        "kickoff_at": "2026-12-12T15:00Z",
+        "cutoff_at": "2026-12-12T13:41:51.620365+00:00"
+      },
+      "provider": "api-football",
+      "created_at": "2026-12-12T13:41:51.620365+00:00",
+      "features": {
+        "espn:337": {},
+        "espn:370": {}
+      },
+      "observations": [],
+      "excluded": {
+        "stale_current_evidence": 17
+      },
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "64fa9ff414e39ba54b328a3d286902bdcb7f1ce893a5aa5a5342635fd7007f18"
+    },
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "match_id": "espn:401878742",
+        "competition": "eng.1",
+        "cohort": "eng.1",
+        "stage": "regular",
+        "home_id": "espn:382",
+        "away_id": "espn:363",
+        "kickoff_at": "2026-12-12T17:30Z",
+        "cutoff_at": "2026-12-12T13:41:51.620365+00:00"
+      },
+      "provider": "api-football",
+      "created_at": "2026-12-12T13:41:51.620365+00:00",
+      "features": {
+        "espn:363": {},
+        "espn:382": {}
+      },
+      "observations": [],
+      "excluded": {
+        "stale_current_evidence": 17
+      },
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "31dded623435415ea404cc0e1ea5638769ca32ae4369efbb3ea3e2314e707aee"
+    }
+  ],
+  "quote_time_inferred_from_capture": false,
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "requests": 3
+}
