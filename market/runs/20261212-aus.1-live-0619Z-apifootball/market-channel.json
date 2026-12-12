@@ -1,0 +1,941 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "status": "VALIDATED",
+  "created_at": "2026-12-12T06:19:46.602622+00:00",
+  "provider": "api-football",
+  "competition": "aus.1",
+  "league_id": 188,
+  "market_model_ready": true,
+  "verified_quote_count": 18,
+  "eligible_fixture_count": 1,
+  "covered_fixture_count": 1,
+  "coverage": 1.0,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [
+    "bet365",
+    "betfair",
+    "pinnacle"
+  ],
+  "excluded": {
+    "unverified_target_identity_or_phase": 1
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401892124",
+      "provider_match_id": "1593718",
+      "provider_league": {
+        "id": 188,
+        "name": "A-League",
+        "country": "Australia",
+        "logo": "https://media.api-sports.io/football/leagues/188.png",
+        "flag": "https://media.api-sports.io/flags/au.svg",
+        "season": 2026,
+        "round": "Regular Season - 8",
+        "standings": true
+      },
+      "cohort": "aus.1",
+      "identity_evidence_sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+      "provider_event_evidence_sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996"
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "match_id": "espn:401892124",
+        "competition": "aus.1",
+        "cohort": "aus.1",
+        "stage": "regular",
+        "home_id": "espn:5328",
+        "away_id": "espn:5323",
+        "kickoff_at": "2026-12-12T08:40Z",
+        "cutoff_at": "2026-12-12T06:19:46.602622+00:00"
+      },
+      "provider": "api-football",
+      "created_at": "2026-12-12T06:19:46.602622+00:00",
+      "features": {
+        "espn:5323": {},
+        "espn:5328": {
+          "market_quote": {
+            "n": 18,
+            "observation_sha256": [
+              "84a76127497f15a191e5e22a9a0e249b8894d79623928e258602a06c4d10f6b4",
+              "8918c7b5ddcbcd45f03b1e073772a29481cd4dbba8b8038d88d7c3e5a6caa4e1",
+              "63ef40bb8d27df48a67f99614f87dcf068f28c30bfb2b16d9c3dd6b46e004a48",
+              "658f9ca760637d0e2ea9e200769d1286b505133ee0b522edcd932637661f5bce",
+              "db6b80f963b648702c100d048fe521ee264814a08bfe334f2fd4e991bc88fb2f",
+              "3991dfde10c80b22954e7d8f26ac83da8b2778225f9b9159120a0d252fe8b321",
+              "7027e3fa7602e959408c79a559385c7f8b1c1ce93a92beb1ca1161048c3fe808",
+              "1e9af1cb321a0f824ffd09970fb5a17bd0b46c0d5c6810556bdf8774470e7ac6",
+              "5020c020dc51f025c6ff0e5590f22c5fec9b2f6d8dfbdcd4a4f45c972360295e",
+              "fd5c9d1c5cf7a3c56925d1add45d43fc509b23a02170dff04d3dee1bf7d1f557",
+              "9feabd0bbcd3890e7278ab4cc9ded87f546f761a1f6e4a4f20791e14bf764bb1",
+              "89507ac9cfeea0022444373bc496b619836d42fc76855f575c4e8d3975c1d3b0",
+              "023212476615777495d9a0a5b2d7bb0039654fac0d8efae140e8a27f7979d860",
+              "adb38efe1d0bf002b441b7f8699b1f90e8c5847f10fe0befd4c192c8be86bf43",
+              "e2c287ea588babcb39bdbe3c2be887fdcd47156dd443586db1c4049c45c5471e",
+              "59ce05b32b723325d84daa4dbc4995228e3b438522af6d802520ac6c511e27c5",
+              "9e94c6c08e08edcf20f4998b39e1aa6efae71fa02e2e22c0f5e42df3aef7919e",
+              "0c8d8a03aec6feebe40bcd0ce2b2f11a5683841d93008234d3cd5a95e880c4ef"
+            ]
+          }
+        }
+      },
+      "observations": [
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "1xbet",
+            "market": "h2h",
+            "odds": {
+              "home": 2.06,
+              "draw": 3.96,
+              "away": 3.36
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "bet365",
+            "market": "h2h",
+            "odds": {
+              "home": 2.1,
+              "draw": 4.0,
+              "away": 2.9
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betano",
+            "market": "h2h",
+            "odds": {
+              "home": 2.12,
+              "draw": 3.9,
+              "away": 3.1
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betfair",
+            "market": "h2h",
+            "odds": {
+              "home": 2.05,
+              "draw": 3.9,
+              "away": 3.2
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betvictor",
+            "market": "h2h",
+            "odds": {
+              "home": 2.05,
+              "draw": 3.9,
+              "away": 3.13
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "dafabet",
+            "market": "h2h",
+            "odds": {
+              "home": 2.11,
+              "draw": 4.0,
+              "away": 3.2
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "h2h",
+            "odds": {
+              "home": 1.98,
+              "draw": 3.82,
+              "away": 3.24
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "h2h",
+            "odds": {
+              "home": 2.11,
+              "draw": 3.96,
+              "away": 3.29
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "sbo",
+            "market": "h2h",
+            "odds": {
+              "home": 1.98,
+              "draw": 3.45,
+              "away": 3.01
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "william hill",
+            "market": "h2h",
+            "odds": {
+              "home": 2.05,
+              "draw": 3.6,
+              "away": 3.1
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+              "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+              "captured_at": "2026-12-12T06:19:46.599621+00:00",
+              "requested_at": "2026-12-12T06:19:45.990244+00:00"
+            }
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "1xbet",
+            "market": "totals",
+            "line": 3.25,
+            "odds": {
+              "over": 2.02,
+              "under": 1.84
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "bet365",
+            "market": "totals",
+            "line": 3.5,
+            "odds": {
+              "over": 2.2,
+              "under": 1.62
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betano",
+            "market": "totals",
+            "line": 3.0,
+            "odds": {
+              "over": 1.8,
+              "under": 2.07
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betfair",
+            "market": "totals",
+            "line": 3.5,
+            "odds": {
+              "over": 2.2,
+              "under": 1.65
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "betvictor",
+            "market": "totals",
+            "line": 3.25,
+            "odds": {
+              "over": 1.89,
+              "under": 1.78
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "marathonbet",
+            "market": "totals",
+            "line": 3.25,
+            "odds": {
+              "over": 1.92,
+              "under": 1.75
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "pinnacle",
+            "market": "totals",
+            "line": 3.25,
+            "odds": {
+              "over": 1.98,
+              "under": 1.91
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "api-football",
+          "cohort": "aus.1",
+          "match_id": "espn:401892124",
+          "entity_id": "espn:5328",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-12T08:40Z",
+          "observed_at": "2026-12-12T06:19:46.599621+00:00",
+          "provider_match_id": "1593718",
+          "value": {
+            "bookmaker": "sbo",
+            "market": "totals",
+            "line": 3.0,
+            "odds": {
+              "over": 1.78,
+              "under": 2.06
+            },
+            "quoted_at": "2026-12-12T05:27:17+00:00",
+            "quote_time_basis": "provider_last_update"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "c67f985a0b3ffae1ba99985ffc2722fd753d1280fdcfa66f6baadfa74301fef7",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/scoreboard?dates=20261212&limit=1000",
+            "requested_at": "2026-12-12T06:19:37.800200+00:00",
+            "captured_at": "2026-12-12T06:19:38.632495+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "2c675d8d6d15995ab945fed0495fade7779aaa801e254c867e012466a93a7996",
+            "url": "https://v3.football.api-sports.io/fixtures?date=2026-12-12",
+            "requested_at": "2026-12-12T06:19:38.635603+00:00",
+            "captured_at": "2026-12-12T06:19:39.391624+00:00"
+          },
+          "evidence": {
+            "file": "odds-1593718.json",
+            "sha256": "cc3d17168f17321ab84622ef8170c143fe949906c9efc6bc432b22cd27c94c07",
+            "url": "https://v3.football.api-sports.io/odds?fixture=1593718",
+            "query_time": "2026-12-12T06:19:46.599621+00:00",
+            "identity_verified": true
+          }
+        }
+      ],
+      "excluded": {},
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "b68a2831124e65de055e9c1529af3c46fdf63eb9ae8286fbd50cdeb48ca6bc1f"
+    }
+  ],
+  "quote_time_inferred_from_capture": false,
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "requests": 2
+}
