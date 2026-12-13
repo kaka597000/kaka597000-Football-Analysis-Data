@@ -1,0 +1,948 @@
+{
+  "run_id": "20261213T042424-collect",
+  "started_at": "2026-12-13T04:24:24.940196+00:00",
+  "mode": "collect",
+  "policy": {
+    "max_cohorts": 17,
+    "historical_only_scopes_skipped": 0,
+    "max_requests": 100,
+    "lookback_days": 2,
+    "promotion": "NEVER",
+    "max_collection_seconds": 90,
+    "data_sources": "existing public JSON endpoints only",
+    "paid_api_calls": false
+  },
+  "github_run_id": "49066408303",
+  "github_run_attempt": "1",
+  "source_commit": "fbed25e9648e4ba4061042b7f97b6a2f23f1213c",
+  "source_worktree_dirty": false,
+  "seed_sha256": "897ca1edf19633db8f300a98f487b2c4c08b826f6a06ebdb0a1863d91bb3d652",
+  "active_model_modified": false,
+  "result": {
+    "schema": "WCPP-AUTOMATION-COLLECTION-1",
+    "captured_at": "2026-12-13T04:24:24.978819+00:00",
+    "request_count": 79,
+    "successful_requests": 78,
+    "max_requests": 100,
+    "retry_used": false,
+    "events_seen": 78,
+    "new_result_observations": 25,
+    "quarantined": 2,
+    "market_snapshot_saved": false,
+    "all_sources_free_public": true,
+    "wallclock_limit_seconds": 90,
+    "budget_status": "BOUNDED_SCAN_FINISHED",
+    "coverage_complete": false,
+    "coverage_by_competition": {
+      "afc.champions": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "aus.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 6,
+        "new_rows": 1,
+        "quarantined": 0
+      },
+      "bra.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "eng.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 9,
+        "new_rows": 4,
+        "quarantined": 0
+      },
+      "esp.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 9,
+        "new_rows": 4,
+        "quarantined": 0
+      },
+      "fifa.world": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "fra.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 9,
+        "new_rows": 5,
+        "quarantined": 0
+      },
+      "ger.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 9,
+        "new_rows": 5,
+        "quarantined": 0
+      },
+      "ita.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 8,
+        "new_rows": 3,
+        "quarantined": 0
+      },
+      "jpn.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 10,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "ned.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 8,
+        "new_rows": 3,
+        "quarantined": 0
+      },
+      "nor.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 8,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "swe.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.champions": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.europa": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.europa.conf": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "usa.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 2,
+        "new_rows": 0,
+        "quarantined": 2
+      }
+    },
+    "new_rows": [
+      {
+        "match_id": "espn:401892124",
+        "cohort": "aus.1",
+        "competition": "aus.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T08:40:00+00:00",
+        "home": "espn:5328",
+        "away": "espn:5323",
+        "home_goals": 2,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:32.555656+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892124",
+        "provider_final_score": [
+          "2",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/4fd330c1d619f0aab87ba1bf838cfea0519c9dbe582de5a9b925d874a0655afe.json.gz",
+          "sha256": "4fd330c1d619f0aab87ba1bf838cfea0519c9dbe582de5a9b925d874a0655afe",
+          "captured_at": "2026-12-13T04:24:32.555656+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/aus.1/summary?event=401892124"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401879206",
+        "cohort": "eng.1",
+        "competition": "eng.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T15:00:00+00:00",
+        "home": "espn:370",
+        "away": "espn:337",
+        "home_goals": 0,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:33.578705+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879206",
+        "provider_final_score": [
+          "0",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/17e41493c66d1bfc53fb035ab38b0dd043176ee570f75c4be820d8330b3824c5.json.gz",
+          "sha256": "17e41493c66d1bfc53fb035ab38b0dd043176ee570f75c4be820d8330b3824c5",
+          "captured_at": "2026-12-13T04:24:33.578705+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879206"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401878744",
+        "cohort": "eng.1",
+        "competition": "eng.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T15:00:00+00:00",
+        "home": "espn:373",
+        "away": "espn:361",
+        "home_goals": 0,
+        "away_goals": 3,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:34.018461+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878744",
+        "provider_final_score": [
+          "0",
+          "3"
+        ],
+        "raw_reference": {
+          "path": "raw/9e80355557ead6e0aaf65d6243bb5453ae200dccf883202149592ba341f5c7b6.json.gz",
+          "sha256": "9e80355557ead6e0aaf65d6243bb5453ae200dccf883202149592ba341f5c7b6",
+          "captured_at": "2026-12-13T04:24:34.018461+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878744"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401878743",
+        "cohort": "eng.1",
+        "competition": "eng.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T15:00:00+00:00",
+        "home": "espn:364",
+        "away": "espn:357",
+        "home_goals": 0,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:34.383824+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878743",
+        "provider_final_score": [
+          "0",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/eb9f8d51a3432f8252e6932ebe5fdb2004773ef456cbc2c32b3d418e9713b560.json.gz",
+          "sha256": "eb9f8d51a3432f8252e6932ebe5fdb2004773ef456cbc2c32b3d418e9713b560",
+          "captured_at": "2026-12-13T04:24:34.383824+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878743"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401878742",
+        "cohort": "eng.1",
+        "competition": "eng.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T17:30:00+00:00",
+        "home": "espn:382",
+        "away": "espn:363",
+        "home_goals": 3,
+        "away_goals": 3,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:34.848966+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878742",
+        "provider_final_score": [
+          "3",
+          "3"
+        ],
+        "raw_reference": {
+          "path": "raw/900bbc72119bc81761cb832b07a653cded2ba397aed032cccf787fbb716b1745.json.gz",
+          "sha256": "900bbc72119bc81761cb832b07a653cded2ba397aed032cccf787fbb716b1745",
+          "captured_at": "2026-12-13T04:24:34.848966+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401878742"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401882771",
+        "cohort": "esp.1",
+        "competition": "esp.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T13:00:00+00:00",
+        "home": "espn:1538",
+        "away": "espn:96",
+        "home_goals": 3,
+        "away_goals": 3,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:35.682828+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882771",
+        "provider_final_score": [
+          "3",
+          "3"
+        ],
+        "raw_reference": {
+          "path": "raw/3055b68ef63d58418b76ee5b14b0b06aeb6d0f7966965eaac7730274cdfd10fd.json.gz",
+          "sha256": "3055b68ef63d58418b76ee5b14b0b06aeb6d0f7966965eaac7730274cdfd10fd",
+          "captured_at": "2026-12-13T04:24:35.682828+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882771"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401882767",
+        "cohort": "esp.1",
+        "competition": "esp.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T15:15:00+00:00",
+        "home": "espn:102",
+        "away": "espn:101",
+        "home_goals": 2,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:36.119235+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882767",
+        "provider_final_score": [
+          "2",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/6a8cf97320619b85e8165a99729475b869a9188806c5170a8152e01578913f90.json.gz",
+          "sha256": "6a8cf97320619b85e8165a99729475b869a9188806c5170a8152e01578913f90",
+          "captured_at": "2026-12-13T04:24:36.119235+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882767"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401882770",
+        "cohort": "esp.1",
+        "competition": "esp.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T17:30:00+00:00",
+        "home": "espn:99",
+        "away": "espn:83",
+        "home_goals": 0,
+        "away_goals": 6,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:36.499615+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882770",
+        "provider_final_score": [
+          "0",
+          "6"
+        ],
+        "raw_reference": {
+          "path": "raw/0eb53290842b47fdb9293674ebd874fbb1ab4485506133713b274c11709efa32.json.gz",
+          "sha256": "0eb53290842b47fdb9293674ebd874fbb1ab4485506133713b274c11709efa32",
+          "captured_at": "2026-12-13T04:24:36.499615+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882770"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401882775",
+        "cohort": "esp.1",
+        "competition": "esp.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T20:00:00+00:00",
+        "home": "espn:244",
+        "away": "espn:87",
+        "home_goals": 1,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:36.852348+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882775",
+        "provider_final_score": [
+          "1",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/6753c1308696485766478bff69bb2bb01dbf38d76a60010d6ef9748b81dec775.json.gz",
+          "sha256": "6753c1308696485766478bff69bb2bb01dbf38d76a60010d6ef9748b81dec775",
+          "captured_at": "2026-12-13T04:24:36.852348+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882775"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401876370",
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T16:15:00+00:00",
+        "home": "espn:160",
+        "away": "espn:6851",
+        "home_goals": 2,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:38.344284+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876370",
+        "provider_final_score": [
+          "2",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/e3aacdc9c5b53d09e42e32530fce2668adb4bc614f7b6333ba1232b39907608b.json.gz",
+          "sha256": "e3aacdc9c5b53d09e42e32530fce2668adb4bc614f7b6333ba1232b39907608b",
+          "captured_at": "2026-12-13T04:24:38.344284+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876370"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401876376",
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T19:45:00+00:00",
+        "home": "espn:7868",
+        "away": "espn:180",
+        "home_goals": 1,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:38.677174+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876376",
+        "provider_final_score": [
+          "1",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/309e9350709815e740413b110878e2b37acc0d5f5481ee5bb1ebf1b1a17cc04c.json.gz",
+          "sha256": "309e9350709815e740413b110878e2b37acc0d5f5481ee5bb1ebf1b1a17cc04c",
+          "captured_at": "2026-12-13T04:24:38.677174+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876376"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401876374",
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T19:45:00+00:00",
+        "home": "espn:6997",
+        "away": "espn:170",
+        "home_goals": 0,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:39.013289+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876374",
+        "provider_final_score": [
+          "0",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/ac3242461d0979a52f3cbcdd9017d1f60e0a86e86a0745cfeab9447dd328bb27.json.gz",
+          "sha256": "ac3242461d0979a52f3cbcdd9017d1f60e0a86e86a0745cfeab9447dd328bb27",
+          "captured_at": "2026-12-13T04:24:39.013289+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876374"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401876373",
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T19:45:00+00:00",
+        "home": "espn:3236",
+        "away": "espn:2697",
+        "home_goals": 2,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:39.363343+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876373",
+        "provider_final_score": [
+          "2",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/dbceb7f09a49f387dc01eea4d804b6a280147c3154d3b8d2b2eea14ca907ded1.json.gz",
+          "sha256": "dbceb7f09a49f387dc01eea4d804b6a280147c3154d3b8d2b2eea14ca907ded1",
+          "captured_at": "2026-12-13T04:24:39.363343+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876373"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401876371",
+        "cohort": "fra.1",
+        "competition": "fra.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T19:45:00+00:00",
+        "home": "espn:2502",
+        "away": "espn:175",
+        "home_goals": 1,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:39.724165+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876371",
+        "provider_final_score": [
+          "1",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/746d3dc9118314b9b9b50436c42fad6acad0fbb443423f503fa046990a29fe8e.json.gz",
+          "sha256": "746d3dc9118314b9b9b50436c42fad6acad0fbb443423f503fa046990a29fe8e",
+          "captured_at": "2026-12-13T04:24:39.724165+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876371"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401884709",
+        "cohort": "ger.1",
+        "competition": "ger.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T14:30:00+00:00",
+        "home": "espn:124",
+        "away": "espn:3841",
+        "home_goals": 4,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:40.581710+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884709",
+        "provider_final_score": [
+          "4",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/1553c48a35ca57b5e0bd47544c6d4e1946e6777f3fba10618d1fdbacc7cb0599.json.gz",
+          "sha256": "1553c48a35ca57b5e0bd47544c6d4e1946e6777f3fba10618d1fdbacc7cb0599",
+          "captured_at": "2026-12-13T04:24:40.581710+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884709"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401884703",
+        "cohort": "ger.1",
+        "competition": "ger.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T14:30:00+00:00",
+        "home": "espn:122",
+        "away": "espn:11420",
+        "home_goals": 4,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:40.905729+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884703",
+        "provider_final_score": [
+          "4",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/a5a4006b831fdced03cc509283942436c61868da8b37cbfa55aae856495fe6c4.json.gz",
+          "sha256": "a5a4006b831fdced03cc509283942436c61868da8b37cbfa55aae856495fe6c4",
+          "captured_at": "2026-12-13T04:24:40.905729+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884703"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401884701",
+        "cohort": "ger.1",
+        "competition": "ger.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T14:30:00+00:00",
+        "home": "espn:3307",
+        "away": "espn:10388",
+        "home_goals": 1,
+        "away_goals": 4,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:41.227111+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884701",
+        "provider_final_score": [
+          "1",
+          "4"
+        ],
+        "raw_reference": {
+          "path": "raw/eff51ec2a66b618064fba33b6955129a69e43919fb29f902244c50421e71385b.json.gz",
+          "sha256": "eff51ec2a66b618064fba33b6955129a69e43919fb29f902244c50421e71385b",
+          "captured_at": "2026-12-13T04:24:41.227111+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884701"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401884708",
+        "cohort": "ger.1",
+        "competition": "ger.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T14:30:00+00:00",
+        "home": "espn:134",
+        "away": "espn:598",
+        "home_goals": 2,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:41.630255+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884708",
+        "provider_final_score": [
+          "2",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/6c74991fda336e0f596cb49832d9f0633bbf21f77616df0db0b0d4be0847278e.json.gz",
+          "sha256": "6c74991fda336e0f596cb49832d9f0633bbf21f77616df0db0b0d4be0847278e",
+          "captured_at": "2026-12-13T04:24:41.630255+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884708"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401884705",
+        "cohort": "ger.1",
+        "competition": "ger.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T17:30:00+00:00",
+        "home": "espn:268",
+        "away": "espn:125",
+        "home_goals": 2,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:42.107444+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884705",
+        "provider_final_score": [
+          "2",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/c22eccdc35009a5380f22e66da14e10131a28fa65ba9dd17c5b6d4c548458b41.json.gz",
+          "sha256": "c22eccdc35009a5380f22e66da14e10131a28fa65ba9dd17c5b6d4c548458b41",
+          "captured_at": "2026-12-13T04:24:42.107444+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884705"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401874820",
+        "cohort": "ita.1",
+        "competition": "ita.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T14:00:00+00:00",
+        "home": "espn:2925",
+        "away": "espn:17530",
+        "home_goals": 0,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:42.883048+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874820",
+        "provider_final_score": [
+          "0",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/32bd47722036418c1590407de50763fcd747bb45c4df3bc063f3e3858d93a9bd.json.gz",
+          "sha256": "32bd47722036418c1590407de50763fcd747bb45c4df3bc063f3e3858d93a9bd",
+          "captured_at": "2026-12-13T04:24:42.883048+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874820"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401874982",
+        "cohort": "ita.1",
+        "competition": "ita.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T17:00:00+00:00",
+        "home": "espn:113",
+        "away": "espn:3997",
+        "home_goals": 0,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:43.276662+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874982",
+        "provider_final_score": [
+          "0",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/8177495e3efc0fbeaa68ce547c8d9f1483a23cbf84b4eec5a37587056db07838.json.gz",
+          "sha256": "8177495e3efc0fbeaa68ce547c8d9f1483a23cbf84b4eec5a37587056db07838",
+          "captured_at": "2026-12-13T04:24:43.276662+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874982"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401874821",
+        "cohort": "ita.1",
+        "competition": "ita.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T19:45:00+00:00",
+        "home": "espn:2572",
+        "away": "espn:107",
+        "home_goals": 2,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:43.685121+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874821",
+        "provider_final_score": [
+          "2",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/421fba3c1b3b38ec16740b8a2c8e88fda866c98f09085820eaff3697d5267a47.json.gz",
+          "sha256": "421fba3c1b3b38ec16740b8a2c8e88fda866c98f09085820eaff3697d5267a47",
+          "captured_at": "2026-12-13T04:24:43.685121+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874821"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401875516",
+        "cohort": "ned.1",
+        "competition": "ned.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T15:30:00+00:00",
+        "home": "espn:153",
+        "away": "espn:143",
+        "home_goals": 1,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:44.751171+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875516",
+        "provider_final_score": [
+          "1",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/a4fe9747cb81db549177cefe8830ec33625df21fa560eba65ffb0b9bcfabcc65.json.gz",
+          "sha256": "a4fe9747cb81db549177cefe8830ec33625df21fa560eba65ffb0b9bcfabcc65",
+          "captured_at": "2026-12-13T04:24:44.751171+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875516"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401875513",
+        "cohort": "ned.1",
+        "competition": "ned.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T17:45:00+00:00",
+        "home": "espn:146",
+        "away": "espn:3706",
+        "home_goals": 3,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:45.081743+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875513",
+        "provider_final_score": [
+          "3",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/2a1b53c387b15cb3e919fd3f2afe3821d2e369ea7bee8284df4985f6141a953a.json.gz",
+          "sha256": "2a1b53c387b15cb3e919fd3f2afe3821d2e369ea7bee8284df4985f6141a953a",
+          "captured_at": "2026-12-13T04:24:45.081743+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875513"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401875515",
+        "cohort": "ned.1",
+        "competition": "ned.1",
+        "stage": "regular",
+        "season": "2026",
+        "date": "2026-12-12",
+        "kickoff_at": "2026-12-12T20:00:00+00:00",
+        "home": "espn:2565",
+        "away": "espn:2566",
+        "home_goals": 0,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-13T04:24:45.431296+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875515",
+        "provider_final_score": [
+          "0",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/b3e42c063b4966033d092ee2595c56fcfc6a35e57d8420e6ab011dd93a8b1450.json.gz",
+          "sha256": "b3e42c063b4966033d092ee2595c56fcfc6a35e57d8420e6ab011dd93a8b1450",
+          "captured_at": "2026-12-13T04:24:45.431296+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/summary?event=401875515"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      }
+    ],
+    "channels": {
+      "history": {
+        "requests": 78,
+        "successful_requests": 78,
+        "failures": {},
+        "status": "RESPONSE_RECEIVED",
+        "new_result_observations": 25,
+        "quarantined": 2,
+        "training_eligibility": "SEPARATE_RAW_EVIDENCE_AND_VENUE_AUDIT_REQUIRED"
+      },
+      "market": {
+        "requests": 1,
+        "successful_requests": 0,
+        "failures": {
+          "TLS": 1
+        },
+        "status": "FAILED",
+        "raw_snapshot_saved": false,
+        "verified_quote_count": 0,
+        "model_ready": false,
+        "quote_status": "NO_RESPONSE"
+      }
+    },
+    "data_status": "PARTIAL_NO_VERIFIED_MARKET",
+    "market_model_ready": false
+  },
+  "status": "COMPLETED",
+  "status_scope": "REQUEST_EXECUTION_NOT_MODEL_READINESS",
+  "data_status": "PARTIAL_NO_VERIFIED_MARKET",
+  "market_model_ready": false,
+  "finished_at": "2026-12-13T04:24:55.571076+00:00"
+}
