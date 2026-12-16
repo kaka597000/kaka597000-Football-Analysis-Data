@@ -1,0 +1,78 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000019672149908.json",
+      "sha256": "aff6e20d395a76393f7ea21265fa593b87f0220d2970e8b244d5898396900154",
+      "raw_response_sha256": "587885916ad8e8e2afa3c0b1560801b568885cd8aa0d9d787ca6a1ffe3f4c6ba",
+      "raw_response_bytes": 199357,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000019672149908&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000019672149908",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2026-12-16T06:38:06.106149+00:00",
+      "captured_at": "2026-12-16T06:38:06.757111+00:00",
+      "fetched_at": "2026-12-16T06:38:06.757111+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401877544",
+      "tournament_id": 196,
+      "competition": "jpn.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "4e87bf58d6b7b08a85b3ff488cf1fd90db9e5d004acd851f122d1f63c776a614",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20261216&limit=1000",
+    "requested_at": "2026-12-16T06:38:03.300197+00:00",
+    "captured_at": "2026-12-16T06:38:04.284390+00:00",
+    "fetched_at": "2026-12-16T06:38:04.284390+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401877544",
+      "competition": "jpn.1",
+      "cohort": "jpn.1",
+      "stage": "regular",
+      "home_id": "espn:7115",
+      "away_id": "espn:22167",
+      "home_name": "Kashima Antlers",
+      "away_name": "Machida Zelvia",
+      "kickoff_at": "2026-12-16T10:00Z",
+      "tournament_id": 196
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "b6819a42e90730eca9f970a4c646a271da20ff60eb8ce9da45b31ef5538a69d1",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=196&from=2026-12-16T08%3A00%3A00Z&to=2026-12-16T12%3A00%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 196,
+    "requested_at": "2026-12-16T06:38:04.304630+00:00",
+    "captured_at": "2026-12-16T06:38:05.083641+00:00",
+    "fetched_at": "2026-12-16T06:38:05.083641+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401877544"
+    ]
+  }
+}
