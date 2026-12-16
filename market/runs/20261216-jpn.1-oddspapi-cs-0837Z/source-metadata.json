@@ -1,0 +1,118 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000019672149912.json",
+      "sha256": "645e50c03f99fc21407429712af78fedf8d59c9c79885b48634aa29caa6ed8d5",
+      "raw_response_sha256": "0e88ed5f0504a020f23d52e10d03f71771c403ed8cf94fc1a0e5b1593cca53ff",
+      "raw_response_bytes": 201729,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000019672149912&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000019672149912",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2026-12-16T08:37:59.563928+00:00",
+      "captured_at": "2026-12-16T08:38:00.146516+00:00",
+      "fetched_at": "2026-12-16T08:38:00.146516+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401877526",
+      "tournament_id": 196,
+      "competition": "jpn.1"
+    },
+    {
+      "file": "oddspapi-cs-id1000019672149908.json",
+      "sha256": "cc180337105511fb97d5ecab3cc4493002ff20bc764ed5b1f1fec70890b467e9",
+      "raw_response_sha256": "342454195b07a9cefe92414276fa98c5bee95ae629001d1c6034d128e43adfd3",
+      "raw_response_bytes": 203083,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000019672149908&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000019672149908",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2026-12-16T08:38:01.172584+00:00",
+      "captured_at": "2026-12-16T08:38:01.790212+00:00",
+      "fetched_at": "2026-12-16T08:38:01.790212+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401877544",
+      "tournament_id": 196,
+      "competition": "jpn.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "7dd08501ff1990f8a877e7da01f0832f193c1fd010b76f4f5bf75c912ef8d9ae",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/jpn.1/scoreboard?dates=20261216&limit=1000",
+    "requested_at": "2026-12-16T08:37:57.182351+00:00",
+    "captured_at": "2026-12-16T08:37:57.867364+00:00",
+    "fetched_at": "2026-12-16T08:37:57.867364+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401877526",
+      "competition": "jpn.1",
+      "cohort": "jpn.1",
+      "stage": "regular",
+      "home_id": "espn:7102",
+      "away_id": "espn:7476",
+      "home_name": "Gamba Osaka",
+      "away_name": "Kashiwa Reysol",
+      "kickoff_at": "2026-12-16T10:00Z",
+      "tournament_id": 196
+    },
+    {
+      "match_id": "espn:401877544",
+      "competition": "jpn.1",
+      "cohort": "jpn.1",
+      "stage": "regular",
+      "home_id": "espn:7115",
+      "away_id": "espn:22167",
+      "home_name": "Kashima Antlers",
+      "away_name": "Machida Zelvia",
+      "kickoff_at": "2026-12-16T10:00Z",
+      "tournament_id": 196
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "2530807c14276dbda134d5f9ed96e007a4fa4b09a1e4d86f6007b297baa97ae7",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=196&from=2026-12-16T08%3A00%3A00Z&to=2026-12-16T12%3A00%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 196,
+    "requested_at": "2026-12-16T08:37:57.886564+00:00",
+    "captured_at": "2026-12-16T08:37:58.541954+00:00",
+    "fetched_at": "2026-12-16T08:37:58.541954+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401877526",
+      "espn:401877544"
+    ]
+  }
+}
