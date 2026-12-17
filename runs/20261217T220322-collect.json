@@ -1,0 +1,731 @@
+{
+  "run_id": "20261217T220322-collect",
+  "started_at": "2026-12-17T22:03:22.290234+00:00",
+  "mode": "collect",
+  "policy": {
+    "max_cohorts": 17,
+    "historical_only_scopes_skipped": 0,
+    "max_requests": 100,
+    "lookback_days": 2,
+    "promotion": "NEVER",
+    "max_collection_seconds": 90,
+    "data_sources": "existing public JSON endpoints only",
+    "paid_api_calls": false
+  },
+  "github_run_id": "50168405783",
+  "github_run_attempt": "1",
+  "source_commit": "fbed25e9648e4ba4061042b7f97b6a2f23f1213c",
+  "source_worktree_dirty": false,
+  "seed_sha256": "897ca1edf19633db8f300a98f487b2c4c08b826f6a06ebdb0a1863d91bb3d652",
+  "active_model_modified": false,
+  "result": {
+    "schema": "WCPP-AUTOMATION-COLLECTION-1",
+    "captured_at": "2026-12-17T22:03:22.346961+00:00",
+    "request_count": 70,
+    "successful_requests": 69,
+    "max_requests": 100,
+    "retry_used": false,
+    "events_seen": 21,
+    "new_result_observations": 18,
+    "quarantined": 0,
+    "market_snapshot_saved": false,
+    "all_sources_free_public": true,
+    "wallclock_limit_seconds": 90,
+    "budget_status": "BOUNDED_SCAN_FINISHED",
+    "coverage_complete": false,
+    "coverage_by_competition": {
+      "afc.champions": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "aus.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 1,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "bra.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "eng.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "esp.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "fifa.world": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "fra.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "ger.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "ita.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "jpn.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 2,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "ned.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "nor.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "swe.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.champions": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.europa": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      },
+      "uefa.europa.conf": {
+        "scoreboards_ok": 3,
+        "events_seen": 18,
+        "new_rows": 18,
+        "quarantined": 0
+      },
+      "usa.1": {
+        "scoreboards_ok": 3,
+        "events_seen": 0,
+        "new_rows": 0,
+        "quarantined": 0
+      }
+    },
+    "new_rows": [
+      {
+        "match_id": "espn:401915731",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:139",
+        "away": "espn:2922",
+        "home_goals": 1,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:27.439339+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915731",
+        "provider_final_score": [
+          "1",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/91b57bf4acdebe89f9535216e422413aad5059e6fedeb404b8ba3a0fab84fa75.json.gz",
+          "sha256": "91b57bf4acdebe89f9535216e422413aad5059e6fedeb404b8ba3a0fab84fa75",
+          "captured_at": "2026-12-17T22:03:27.439339+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915731"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915627",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:174",
+        "away": "espn:17856",
+        "home_goals": 6,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:27.751964+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915627",
+        "provider_final_score": [
+          "6",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/0870c8aa6d67287cf98f8564e9a9b66741b2ef07dffe780cf5e0155d12721cd5.json.gz",
+          "sha256": "0870c8aa6d67287cf98f8564e9a9b66741b2ef07dffe780cf5e0155d12721cd5",
+          "captured_at": "2026-12-17T22:03:27.751964+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915627"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915626",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:105",
+        "away": "espn:20301",
+        "home_goals": 4,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:28.100620+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915626",
+        "provider_final_score": [
+          "4",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/8fb33ec4507e629788a47a90d348f317cf3c844f7f15b551820283fff9def21f.json.gz",
+          "sha256": "8fb33ec4507e629788a47a90d348f317cf3c844f7f15b551820283fff9def21f",
+          "captured_at": "2026-12-17T22:03:28.100620+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915626"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915623",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:20710",
+        "away": "espn:19246",
+        "home_goals": 0,
+        "away_goals": 6,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:28.468164+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915623",
+        "provider_final_score": [
+          "0",
+          "6"
+        ],
+        "raw_reference": {
+          "path": "raw/46fb67ec5fa0963bbbb46878d0259423da3519fbf1756db9472700bc8f061ca7.json.gz",
+          "sha256": "46fb67ec5fa0963bbbb46878d0259423da3519fbf1756db9472700bc8f061ca7",
+          "captured_at": "2026-12-17T22:03:28.468164+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915623"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915614",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:2994",
+        "away": "espn:21943",
+        "home_goals": 4,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:28.866634+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915614",
+        "provider_final_score": [
+          "4",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/4628783708db361b44d9443441bc40edb3cc9b64201b2f9e3f4f4588f05c5a83.json.gz",
+          "sha256": "4628783708db361b44d9443441bc40edb3cc9b64201b2f9e3f4f4588f05c5a83",
+          "captured_at": "2026-12-17T22:03:28.866634+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915614"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915615",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:10834",
+        "away": "espn:3024",
+        "home_goals": 4,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:29.159063+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615",
+        "provider_final_score": [
+          "4",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/da3b724410ba4f67b9e09a9df76e495476ad4232a186348dbf96952623436fef.json.gz",
+          "sha256": "da3b724410ba4f67b9e09a9df76e495476ad4232a186348dbf96952623436fef",
+          "captured_at": "2026-12-17T22:03:29.159063+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915615"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915625",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:7672",
+        "away": "espn:936",
+        "home_goals": 2,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:29.643470+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915625",
+        "provider_final_score": [
+          "2",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/bc5fda64b1bc4a4b44f4b8a8d36778f404f875b8a8c8bcb3d130a2879df1ce9f.json.gz",
+          "sha256": "bc5fda64b1bc4a4b44f4b8a8d36778f404f875b8a8c8bcb3d130a2879df1ce9f",
+          "captured_at": "2026-12-17T22:03:29.643470+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915625"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915730",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:572",
+        "away": "espn:489",
+        "home_goals": 0,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:29.939024+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915730",
+        "provider_final_score": [
+          "0",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/f426f2a572428f85cccf2762630c8f030b127b9e51ee4def1e26e0950249c20d.json.gz",
+          "sha256": "f426f2a572428f85cccf2762630c8f030b127b9e51ee4def1e26e0950249c20d",
+          "captured_at": "2026-12-17T22:03:29.939024+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915730"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915729",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:3101",
+        "away": "espn:8169",
+        "home_goals": 5,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:30.261047+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915729",
+        "provider_final_score": [
+          "5",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/5d8f33f322d256cc0c7b90b7dcc42102de1d59a63040d98cce191512cf9ebf99.json.gz",
+          "sha256": "5d8f33f322d256cc0c7b90b7dcc42102de1d59a63040d98cce191512cf9ebf99",
+          "captured_at": "2026-12-17T22:03:30.261047+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915729"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915624",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:152",
+        "away": "espn:2528",
+        "home_goals": 1,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:30.547813+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915624",
+        "provider_final_score": [
+          "1",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/e448e810d068a3209a3ff7aadf74ed1f20ade748bf7fadef7d4cf2c5e5f6cb5f.json.gz",
+          "sha256": "e448e810d068a3209a3ff7aadf74ed1f20ade748bf7fadef7d4cf2c5e5f6cb5f",
+          "captured_at": "2026-12-17T22:03:30.547813+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915624"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915619",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:20703",
+        "away": "espn:7853",
+        "home_goals": 0,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:30.867106+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915619",
+        "provider_final_score": [
+          "0",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/fcd8dfedffc16b2003d8d8977d9024dc541b54bd22749db18cc1918dd54bebf5.json.gz",
+          "sha256": "fcd8dfedffc16b2003d8d8977d9024dc541b54bd22749db18cc1918dd54bebf5",
+          "captured_at": "2026-12-17T22:03:30.867106+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915619"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915621",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:7922",
+        "away": "espn:20025",
+        "home_goals": 1,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:31.492262+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621",
+        "provider_final_score": [
+          "1",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/868b842710b7bda2f2ab84f1d7e0c20b1bcbc74271bcfdd6cd43e6b1601e98aa.json.gz",
+          "sha256": "868b842710b7bda2f2ab84f1d7e0c20b1bcbc74271bcfdd6cd43e6b1601e98aa",
+          "captured_at": "2026-12-17T22:03:31.492262+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915621"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915618",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:3611",
+        "away": "espn:620",
+        "home_goals": 2,
+        "away_goals": 0,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:31.795726+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618",
+        "provider_final_score": [
+          "2",
+          "0"
+        ],
+        "raw_reference": {
+          "path": "raw/4754d035559f60bbc82a285df18e4aa53754aa80415d638c6ad4fc2bf50c9cca.json.gz",
+          "sha256": "4754d035559f60bbc82a285df18e4aa53754aa80415d638c6ad4fc2bf50c9cca",
+          "captured_at": "2026-12-17T22:03:31.795726+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915618"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915620",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:20028",
+        "away": "espn:126",
+        "home_goals": 0,
+        "away_goals": 3,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:32.089641+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620",
+        "provider_final_score": [
+          "0",
+          "3"
+        ],
+        "raw_reference": {
+          "path": "raw/70372729867f20f2e1eef21cfe8b8b140c597c0cb575cea47b14cef3ba0ac94a.json.gz",
+          "sha256": "70372729867f20f2e1eef21cfe8b8b140c597c0cb575cea47b14cef3ba0ac94a",
+          "captured_at": "2026-12-17T22:03:32.089641+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915620"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915617",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:22281",
+        "away": "espn:262",
+        "home_goals": 0,
+        "away_goals": 2,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:32.405261+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915617",
+        "provider_final_score": [
+          "0",
+          "2"
+        ],
+        "raw_reference": {
+          "path": "raw/e0bfb5d0e5246d0e58ca5b35b629d19b0e971877b8844af5f4e55752e3ab488f.json.gz",
+          "sha256": "e0bfb5d0e5246d0e58ca5b35b629d19b0e971877b8844af5f4e55752e3ab488f",
+          "captured_at": "2026-12-17T22:03:32.405261+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915617"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915616",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:443",
+        "away": "espn:331",
+        "home_goals": 1,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:32.708635+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616",
+        "provider_final_score": [
+          "1",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/31832e742f59ed9090fecbbd028ea9ce160e234437241a60e97f3fe7d51ab59c.json.gz",
+          "sha256": "31832e742f59ed9090fecbbd028ea9ce160e234437241a60e97f3fe7d51ab59c",
+          "captured_at": "2026-12-17T22:03:32.708635+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915616"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915622",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:2290",
+        "away": "espn:997",
+        "home_goals": 2,
+        "away_goals": 1,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:33.045100+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915622",
+        "provider_final_score": [
+          "2",
+          "1"
+        ],
+        "raw_reference": {
+          "path": "raw/aeeab33da7659ff1de0fd227f0ce654bb791dcf1a8c30c7a4e988dc04636f612.json.gz",
+          "sha256": "aeeab33da7659ff1de0fd227f0ce654bb791dcf1a8c30c7a4e988dc04636f612",
+          "captured_at": "2026-12-17T22:03:33.045100+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915622"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      },
+      {
+        "match_id": "espn:401915613",
+        "cohort": "uefa.europa.conf",
+        "competition": "uefa.europa.conf",
+        "stage": "league-phase",
+        "season": "2026",
+        "date": "2026-12-17",
+        "kickoff_at": "2026-12-17T20:00:00+00:00",
+        "home": "espn:8089",
+        "away": "espn:909",
+        "home_goals": 0,
+        "away_goals": 3,
+        "neutral": false,
+        "gender": "male",
+        "age": "senior",
+        "score_basis": "regulation_90",
+        "known_at": "2026-12-17T22:03:33.379542+00:00",
+        "known_at_policy": "ACTUAL_CAPTURE_NOT_HISTORICAL_FIRST_KNOWN",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915613",
+        "provider_final_score": [
+          "0",
+          "3"
+        ],
+        "raw_reference": {
+          "path": "raw/67cb616d2aef7c44ce80ad0a1339440a6cc38a69bc8598632dbb162df96f8379.json.gz",
+          "sha256": "67cb616d2aef7c44ce80ad0a1339440a6cc38a69bc8598632dbb162df96f8379",
+          "captured_at": "2026-12-17T22:03:33.379542+00:00",
+          "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915613"
+        },
+        "event_coverage": "NOT_CERTIFIED"
+      }
+    ],
+    "channels": {
+      "history": {
+        "requests": 69,
+        "successful_requests": 69,
+        "failures": {},
+        "status": "RESPONSE_RECEIVED",
+        "new_result_observations": 18,
+        "quarantined": 0,
+        "training_eligibility": "SEPARATE_RAW_EVIDENCE_AND_VENUE_AUDIT_REQUIRED"
+      },
+      "market": {
+        "requests": 1,
+        "successful_requests": 0,
+        "failures": {
+          "TLS": 1
+        },
+        "status": "FAILED",
+        "raw_snapshot_saved": false,
+        "verified_quote_count": 0,
+        "model_ready": false,
+        "quote_status": "NO_RESPONSE"
+      }
+    },
+    "data_status": "PARTIAL_NO_VERIFIED_MARKET",
+    "market_model_ready": false
+  },
+  "status": "COMPLETED",
+  "status_scope": "REQUEST_EXECUTION_NOT_MODEL_READINESS",
+  "data_status": "PARTIAL_NO_VERIFIED_MARKET",
+  "market_model_ready": false,
+  "finished_at": "2026-12-17T22:03:46.805196+00:00"
+}
