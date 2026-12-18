@@ -1,7 +1,7 @@
 {
   "schema": "WCPP-UNATTENDED-CANDIDATE-1",
-  "run_id": "20261217T084827Z-cdfc1d89",
-  "created_at": "2026-12-17T08:48:27.627020+00:00",
+  "run_id": "20261218T084302Z-b6bd46e6",
+  "created_at": "2026-12-18T08:43:02.863082+00:00",
   "code_sha256": "9b0b2e2406e9901f4176faa213e7686b46d4456c8daf92e225e19de190e3758b",
   "configuration": {
     "half_life": 365,
@@ -15,10 +15,10 @@
     "config/scopes.json": "100e87301817e200878e78e60e96af017a918235d00a59509a8f3c5171ccf61d",
     "seed/training.json.gz": "897ca1edf19633db8f300a98f487b2c4c08b826f6a06ebdb0a1863d91bb3d652",
     "seed/manifest.json": "9b2f21041001710584f9bc7c45c53caecdc050a4c31983454850bc977605cb77",
-    "normalized-results.jsonl": "357ab8fef3ceb00b92782cce567893d75df58df67de36d40c52084b2e4f5dc7f"
+    "normalized-results.jsonl": "60a707ae80a5835b5211a79a4303baba4590a089cd88d0bf42ecbef55c9c05cc"
   },
   "scope_count": 17,
-  "accepted_rows": 8375,
+  "accepted_rows": 8393,
   "quarantined": 2,
   "excluded_by_time": [
     {
@@ -9872,7 +9872,7 @@
   ],
   "source_evidence_counts": {
     "RETROSPECTIVE_SEED": 6772,
-    "VERIFIED_RAW_REGULATION_90": 1603
+    "VERIFIED_RAW_REGULATION_90": 1621
   },
   "diagnostic_scope": "RETROSPECTIVE_CHRONOLOGICAL_NOT_PROSPECTIVE_ASOF_RECONSTRUCTION",
   "active_models_modified": false,
@@ -9930,13 +9930,7 @@
       "cohort": "jpn.1",
       "rows": 529,
       "input_sha256": "bac72bfed52452ca6d2f029881e999200a06004a699e991bda20369b93423cb2",
-      "status": "TRAINED_CANDIDATE",
-      "artifact": "candidates/20261217T084827Z-cdfc1d89/jpn.1-e968f412/artifact.json",
-      "artifact_sha256": "7f2909bee2df70e2137d7afdfd848dfdba29de37a76cd271ab0990fc6917d76a",
-      "fit_end": "2026-12-16",
-      "audit_n": 141,
-      "baseline_top1_hits": 17,
-      "candidate_top1_hits": 17
+      "status": "SKIPPED_UNCHANGED"
     },
     {
       "cohort": "kor.1",
@@ -9976,9 +9970,15 @@
     },
     {
       "cohort": "uefa.europa.conf",
-      "rows": 270,
-      "input_sha256": "112e9cac9eeb7db9bdf3f00b03ce0a798268cd33f3815c92c656974ca62e5a39",
-      "status": "SKIPPED_UNCHANGED"
+      "rows": 288,
+      "input_sha256": "47ae714ac4b916091de8a3eab7542f58c3a28bb93a8973dbf237e952f5610ab5",
+      "status": "TRAINED_CANDIDATE",
+      "artifact": "candidates/20261218T084302Z-b6bd46e6/uefa.europa.conf-dfb47525/artifact.json",
+      "artifact_sha256": "a38e09c586e575b12b39db10a200564d0e72f9760c8233047d8bc0b9e705fd47",
+      "fit_end": "2026-12-17",
+      "audit_n": 90,
+      "baseline_top1_hits": 7,
+      "candidate_top1_hits": 9
     },
     {
       "cohort": "usa.1",
