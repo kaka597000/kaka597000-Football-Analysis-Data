@@ -1,0 +1,78 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000023872531094.json",
+      "sha256": "ec9e0b5f9fec32271619d858854906789e401d6090cf299cc09cee0ad83cef43",
+      "raw_response_sha256": "9bf08c2a9c65327423c66538f2520611221e56c33364322c884d21aa306d9008",
+      "raw_response_bytes": 197721,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000023872531094&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000023872531094",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2026-12-28T13:37:46.774144+00:00",
+      "captured_at": "2026-12-28T13:37:47.914172+00:00",
+      "fetched_at": "2026-12-28T13:37:47.914172+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401885355",
+      "tournament_id": 238,
+      "competition": "por.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "9d39853a5acca2d3a010d9520c17b63b5f1cb995b6a3490632991a7e283001b6",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261228&limit=1000",
+    "requested_at": "2026-12-28T13:37:42.403597+00:00",
+    "captured_at": "2026-12-28T13:37:44.088943+00:00",
+    "fetched_at": "2026-12-28T13:37:44.088943+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401885355",
+      "competition": "por.1",
+      "cohort": "por.1",
+      "stage": "regular",
+      "home_id": "espn:3699",
+      "away_id": "espn:15784",
+      "home_name": "Gil Vicente",
+      "away_name": "Arouca",
+      "kickoff_at": "2026-12-28T18:45Z",
+      "tournament_id": 238
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "8b18e05b269c7cdb1792c1a67910ef74db5a0b0aa6d130644ded20056dd76153",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=238&from=2026-12-28T16%3A45%3A00Z&to=2026-12-28T20%3A45%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 238,
+    "requested_at": "2026-12-28T13:37:44.088943+00:00",
+    "captured_at": "2026-12-28T13:37:45.768517+00:00",
+    "fetched_at": "2026-12-28T13:37:45.768517+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401885355"
+    ]
+  }
+}
