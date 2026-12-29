@@ -1,0 +1,524 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "created_at": "2026-12-29T11:19:47.972650+00:00",
+  "provider": "infersports",
+  "competition": "eng.2",
+  "market_model_ready": true,
+  "verified_quote_count": 9,
+  "eligible_fixture_count": 12,
+  "covered_fixture_count": 1,
+  "requested_fixture_count": 12,
+  "coverage": 0.08333333333333333,
+  "coverage_scope": "ESPN eng.2 future fixtures",
+  "provider_events_page_truncated": false,
+  "provider_events_pages": 2,
+  "retrospective_identity_replay": false,
+  "identity_review_at": "2026-12-29T11:19:47.972650+00:00",
+  "source_odds_events": 1,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [],
+  "excluded": {
+    "missing_or_ambiguous_provider_identity": 11,
+    "unsupported_market_period_or_status": 21
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401879672",
+      "provider_match_id": "evt_H8V4R426",
+      "provider_league": {
+        "id": "lg_NVRGJ4SZ",
+        "name": "EFLC"
+      },
+      "cohort": "eng.2",
+      "identity_evidence_sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+      "provider_event_evidence_sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+      "identity_alias_reviews": []
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "match_id": "espn:401879672",
+        "competition": "eng.2",
+        "cohort": "eng.2",
+        "stage": "regular",
+        "home_id": "espn:391",
+        "away_id": "espn:385",
+        "kickoff_at": "2026-12-29T19:45Z",
+        "cutoff_at": "2026-12-29T11:19:47.972650+00:00"
+      },
+      "provider": "infersports",
+      "created_at": "2026-12-29T11:19:47.972650+00:00",
+      "features": {
+        "espn:385": {},
+        "espn:391": {
+          "market_quote": {
+            "n": 9,
+            "observation_sha256": [
+              "f772dd94e9070fade13fc97e89db92bac502de7a9cac951e39d213905e0064a2",
+              "534cda5339b0e3a12d7a383f523472421b167ca005350e94e28951cb8a884fd6",
+              "c62833b592909dc9490314f2b918ba9501c8caf23c85b55681bb111a122752e2",
+              "e77dd0906e033bbf89675ccc9c35115d43d954d5812a0a0bc3aaaef8ada07949",
+              "845ada7535efce4d933375ae50087918f8a0d02eb23d93e8592e423ee2743392",
+              "eb5c05e0be55911128100e1f7284d47fd07c4c58ea2e078f6459c4a0b62fad13",
+              "93a255ed15d969ea3a241b774e1255c72c6690583555afe57e2c359a5d8183ad",
+              "594c96951238562035d6ad8a578ae39c7ec37f1b400b1385fc292b0bdc49894a",
+              "11c56d76c82b71657521d0cb96152755cabaee79dcdd655c2e8eec8de98b8efb"
+            ]
+          }
+        }
+      },
+      "observations": [
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "crown",
+            "market": "h2h",
+            "odds": {
+              "home": 1.88,
+              "draw": 3.45,
+              "away": 3.85
+            },
+            "quoted_at": "2026-12-29T10:42:45Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "hkjc",
+            "market": "h2h",
+            "odds": {
+              "home": 1.84,
+              "draw": 3.2,
+              "away": 3.6
+            },
+            "quoted_at": "2026-12-29T10:47:02Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "m8bet",
+            "market": "h2h",
+            "odds": {
+              "home": 1.83,
+              "draw": 3.37,
+              "away": 4.21
+            },
+            "quoted_at": "2026-12-29T11:19:19Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "macau",
+            "market": "h2h",
+            "odds": {
+              "home": 1.79,
+              "draw": 3.31,
+              "away": 3.82
+            },
+            "quoted_at": "2026-12-29T11:19:06Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "nova88",
+            "market": "h2h",
+            "odds": {
+              "home": 1.91,
+              "draw": 3.4,
+              "away": 3.8
+            },
+            "quoted_at": "2026-12-29T11:06:36Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "sbobet",
+            "market": "h2h",
+            "odds": {
+              "home": 1.85,
+              "draw": 3.35,
+              "away": 4.14
+            },
+            "quoted_at": "2026-12-29T10:53:37Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+              "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2026-12-29T11:19:47.971378+00:00",
+              "requested_at": "2026-12-29T11:19:47.715909+00:00"
+            }
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "hkjc",
+            "market": "totals",
+            "odds": {
+              "over": 1.95,
+              "under": 1.75
+            },
+            "quoted_at": "2026-12-29T10:47:02Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "m8bet",
+            "market": "totals",
+            "odds": {
+              "over": 2.12,
+              "under": 1.76
+            },
+            "quoted_at": "2026-12-29T11:07:37Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true
+          }
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879672",
+          "entity_id": "espn:391",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2026-12-29T19:45Z",
+          "observed_at": "2026-12-29T11:19:47.971378+00:00",
+          "provider_match_id": "evt_H8V4R426",
+          "value": {
+            "bookmaker": "nova88",
+            "market": "totals",
+            "odds": {
+              "over": 2.09,
+              "under": 1.8
+            },
+            "quoted_at": "2026-12-29T11:06:00Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "150c2da9b3afa3c0ef981c73a1305000a0ae71a465765c0b2b3de26a74693a78",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20261229&limit=1000",
+            "requested_at": "2026-12-29T11:19:46.151203+00:00",
+            "captured_at": "2026-12-29T11:19:47.114780+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "5523d8c841a0b12623f1ef6c7af81affbef9ffa2911d4cba52c529c7806b485c",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2026-12-29&timezone=UTC&limit=100",
+            "requested_at": "2026-12-29T11:19:47.114780+00:00",
+            "captured_at": "2026-12-29T11:19:47.337876+00:00"
+          },
+          "evidence": {
+            "file": "evt_H8V4R426-odds.json",
+            "sha256": "fac428f528d4250c429af0095412bdfe01ad25b9d519c8e92701b4a84ffbcb79",
+            "url": "https://api.infersports.dev/v1/events/evt_H8V4R426/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2026-12-29T11:19:47.971378+00:00",
+            "identity_verified": true
+          }
+        }
+      ],
+      "excluded": {
+        "stale_current_evidence": 3
+      },
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "cc82bdacb5f3b95636b5df8e27496372af2fdbba5283de74fc356a4756d778d6"
+    }
+  ],
+  "quote_time_inferred_from_capture": false,
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "request_budget_truncated": false,
+  "time_budget_exhausted": false,
+  "status": "PARTIAL_VALIDATED",
+  "requests": 4,
+  "failures": []
+}
