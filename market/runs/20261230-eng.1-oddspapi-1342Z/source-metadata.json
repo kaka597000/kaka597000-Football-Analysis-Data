@@ -1,0 +1,78 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000001772221544.json",
+      "sha256": "f1c13a9c54ba193562519ee1312bee2b317d63393d4e92610571a3f97841fd90",
+      "raw_response_sha256": "d3fe4e02917940ef5175ffbcd7874956e964fb84fe9f36ef5f122dd79673ee69",
+      "raw_response_bytes": 340509,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000001772221544&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000001772221544",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2026-12-30T13:42:40.296263+00:00",
+      "captured_at": "2026-12-30T13:42:41.178611+00:00",
+      "fetched_at": "2026-12-30T13:42:41.178611+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401879191",
+      "tournament_id": 17,
+      "competition": "eng.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "d7cac883ca4b688bb30aa162e28b3fb7a6c37a703030653530775bf115503fbd",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261230&limit=1000",
+    "requested_at": "2026-12-30T13:42:37.551842+00:00",
+    "captured_at": "2026-12-30T13:42:38.745501+00:00",
+    "fetched_at": "2026-12-30T13:42:38.745501+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401879191",
+      "competition": "eng.1",
+      "cohort": "eng.1",
+      "stage": "regular",
+      "home_id": "espn:370",
+      "away_id": "espn:359",
+      "home_name": "Fulham",
+      "away_name": "Arsenal",
+      "kickoff_at": "2026-12-30T19:30Z",
+      "tournament_id": 17
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "9aa8657d320cf9a8062662e5ed2f3088e0bff7d592d04f7447dcce49e53d6db5",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=17&from=2026-12-30T17%3A30%3A00Z&to=2026-12-30T21%3A30%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 17,
+    "requested_at": "2026-12-30T13:42:38.751041+00:00",
+    "captured_at": "2026-12-30T13:42:39.291212+00:00",
+    "fetched_at": "2026-12-30T13:42:39.291212+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401879191"
+    ]
+  }
+}
