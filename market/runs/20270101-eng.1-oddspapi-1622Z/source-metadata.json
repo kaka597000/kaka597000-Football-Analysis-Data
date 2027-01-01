@@ -1,0 +1,78 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000001772221566.json",
+      "sha256": "2b41b4d44a83c7f3e8e64f2b9317ce4add92d882409d250d25c14de287b79088",
+      "raw_response_sha256": "1283ad4b8b7fd227228964cb2e59c779c8e4074400e078d4b8588056bfa484b2",
+      "raw_response_bytes": 335122,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000001772221566&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000001772221566",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2027-01-01T16:22:11.230946+00:00",
+      "captured_at": "2027-01-01T16:22:12.163772+00:00",
+      "fetched_at": "2027-01-01T16:22:12.163772+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401879182",
+      "tournament_id": 17,
+      "competition": "eng.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "4176e4f216769868c422af26023f04ea5b82eab60a37533052518aeaee013c62",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270101&limit=1000",
+    "requested_at": "2027-01-01T16:22:03.118495+00:00",
+    "captured_at": "2027-01-01T16:22:03.773342+00:00",
+    "fetched_at": "2027-01-01T16:22:03.773342+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401879182",
+      "competition": "eng.1",
+      "cohort": "eng.1",
+      "stage": "regular",
+      "home_id": "espn:357",
+      "away_id": "espn:368",
+      "home_name": "Leeds United",
+      "away_name": "Everton",
+      "kickoff_at": "2027-01-01T20:00Z",
+      "tournament_id": 17
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "781b77a4e72949896f76aa3397b78164420d88353114865154b9f0c263455319",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=17&from=2027-01-01T18%3A00%3A00Z&to=2027-01-01T22%3A00%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 17,
+    "requested_at": "2027-01-01T16:22:09.047973+00:00",
+    "captured_at": "2027-01-01T16:22:10.229543+00:00",
+    "fetched_at": "2027-01-01T16:22:10.229543+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401879182"
+    ]
+  }
+}
