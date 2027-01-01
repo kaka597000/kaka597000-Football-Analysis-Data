@@ -1,0 +1,627 @@
+{
+  "schema": "WCPP-MARKET-CHANNEL-1",
+  "created_at": "2027-01-01T16:47:32.073831+00:00",
+  "provider": "infersports",
+  "competition": "eng.2",
+  "market_model_ready": true,
+  "verified_quote_count": 9,
+  "eligible_fixture_count": 1,
+  "covered_fixture_count": 1,
+  "requested_fixture_count": 1,
+  "coverage": 1.0,
+  "coverage_scope": "ESPN eng.2 future fixtures",
+  "provider_events_page_truncated": false,
+  "provider_events_pages": 1,
+  "retrospective_identity_replay": false,
+  "identity_review_at": "2027-01-01T16:47:32.073831+00:00",
+  "source_odds_events": 1,
+  "market_max_age_seconds": 3600,
+  "sharp_books_present": [],
+  "excluded": {
+    "unverified_target_identity_or_phase": 11,
+    "unsupported_market_period_or_status": 21
+  },
+  "identity_mappings": [
+    {
+      "match_id": "espn:401879663",
+      "provider_match_id": "evt_5KPMQ3TH",
+      "provider_league": {
+        "id": "lg_NVRGJ4SZ",
+        "name": "EFLC"
+      },
+      "cohort": "eng.2",
+      "identity_evidence_sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+      "provider_event_evidence_sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+      "identity_alias_reviews": [
+        {
+          "espn_id": "398",
+          "espn_name": "Sheffield United",
+          "provider_name": "Sheffield Utd",
+          "version": "club-identities-20270102-infersports-eng.2-401879674",
+          "reviewed_at": "2027-01-02T00:27:13+08:00",
+          "cohort": "eng.2",
+          "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "schema": "WCPP-V2-FEATURE-SNAPSHOT-1",
+      "target": {
+        "match_id": "espn:401879663",
+        "competition": "eng.2",
+        "cohort": "eng.2",
+        "stage": "regular",
+        "home_id": "espn:379",
+        "away_id": "espn:398",
+        "kickoff_at": "2027-01-01T17:30Z",
+        "cutoff_at": "2027-01-01T16:47:32.073831+00:00"
+      },
+      "provider": "infersports",
+      "created_at": "2027-01-01T16:47:32.073831+00:00",
+      "features": {
+        "espn:379": {
+          "market_quote": {
+            "n": 9,
+            "observation_sha256": [
+              "de4ad497059920599023384b9615b9350b3cc2b45fd8253e8bf9fa963d4c7572",
+              "7de38ec442a767546d3216f06aebee3a6f5c0a50fa7fec6b4ebff46a50d6b47c",
+              "21020c528f7dfa82f1ed8e968e699f9a8f55101b2fc96dbe3b5d1ec4a894e032",
+              "b39f2464b7384382f200816b5e7593ab24792d06e3be99465cc3870a1ec1e9a8",
+              "3f585472518bee214f49cc9120af4ff2b9e59592112fac8b2c1c69c1f6571102",
+              "927a25f99c7b516d581b307f375fda900848ee9dac7ec365c4cec1a1dae3f212",
+              "06da4883add7669c24fbbf7bcb26ae8898047475d77df62d978ecfe1e5e484a6",
+              "feb146eb5d353da371be53c20019918f22446239079351c0dfe98ba3671ffd11",
+              "cf92c4a5053e1d11d1b2028ab6017fdb3082532abc32c002e818f76616ce6cd7"
+            ]
+          }
+        },
+        "espn:398": {}
+      },
+      "observations": [
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "hkjc",
+            "market": "h2h",
+            "odds": {
+              "home": 2.9,
+              "draw": 3.0,
+              "away": 2.2
+            },
+            "quoted_at": "2027-01-01T16:37:21Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+              "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2027-01-01T16:47:32.068343+00:00",
+              "requested_at": "2027-01-01T16:47:31.778290+00:00"
+            }
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "m8bet",
+            "market": "h2h",
+            "odds": {
+              "home": 2.84,
+              "draw": 3.22,
+              "away": 2.38
+            },
+            "quoted_at": "2027-01-01T16:44:20Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+              "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2027-01-01T16:47:32.068343+00:00",
+              "requested_at": "2027-01-01T16:47:31.778290+00:00"
+            }
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "macau",
+            "market": "h2h",
+            "odds": {
+              "home": 2.61,
+              "draw": 3.45,
+              "away": 2.21
+            },
+            "quoted_at": "2027-01-01T16:29:01Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+              "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2027-01-01T16:47:32.068343+00:00",
+              "requested_at": "2027-01-01T16:47:31.778290+00:00"
+            }
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "nova88",
+            "market": "h2h",
+            "odds": {
+              "home": 2.69,
+              "draw": 3.45,
+              "away": 2.4
+            },
+            "quoted_at": "2027-01-01T16:45:48Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+              "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2027-01-01T16:47:32.068343+00:00",
+              "requested_at": "2027-01-01T16:47:31.778290+00:00"
+            }
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "sbobet",
+            "market": "h2h",
+            "odds": {
+              "home": 2.84,
+              "draw": 3.22,
+              "away": 2.38
+            },
+            "quoted_at": "2027-01-01T16:44:17Z",
+            "quote_time_basis": "provider_as_of"
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true,
+            "capture_receipt": {
+              "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+              "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+              "captured_at": "2027-01-01T16:47:32.068343+00:00",
+              "requested_at": "2027-01-01T16:47:31.778290+00:00"
+            }
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "m8bet",
+            "market": "totals",
+            "odds": {
+              "over": 1.85,
+              "under": 2.03
+            },
+            "quoted_at": "2027-01-01T16:29:51Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "macau",
+            "market": "totals",
+            "odds": {
+              "over": 2.01,
+              "under": 1.71
+            },
+            "quoted_at": "2027-01-01T16:45:53Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.75
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "nova88",
+            "market": "totals",
+            "odds": {
+              "over": 1.84,
+              "under": 2.04
+            },
+            "quoted_at": "2027-01-01T16:45:44Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        },
+        {
+          "provider": "infersports",
+          "cohort": "eng.2",
+          "match_id": "espn:401879663",
+          "entity_id": "espn:379",
+          "field": "market_quote",
+          "period": "regulation_90",
+          "event_kickoff_at": "2027-01-01T17:30Z",
+          "observed_at": "2027-01-01T16:47:32.068343+00:00",
+          "provider_match_id": "evt_5KPMQ3TH",
+          "value": {
+            "bookmaker": "sbobet",
+            "market": "totals",
+            "odds": {
+              "over": 1.86,
+              "under": 2.02
+            },
+            "quoted_at": "2027-01-01T16:41:36Z",
+            "quote_time_basis": "provider_as_of",
+            "line": 2.5
+          },
+          "identity_evidence": {
+            "file": "identity.json",
+            "sha256": "83bc3d4a50877e47ab7a12b0a572b1a1ad963a73658173c8b2205d97a9de00f6",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard?dates=20270101&limit=1000",
+            "requested_at": "2027-01-01T16:47:30.439167+00:00",
+            "captured_at": "2027-01-01T16:47:31.439540+00:00"
+          },
+          "provider_event_evidence": {
+            "file": "events.json",
+            "sha256": "b714d4a805be4972ce9b265b8b8a3fc51291506091fd72d38264c729a1714749",
+            "url": "https://api.infersports.dev/v1/events?sport=football&status=scheduled&date=2027-01-01&timezone=UTC&limit=100",
+            "requested_at": "2027-01-01T16:47:31.446380+00:00",
+            "captured_at": "2027-01-01T16:47:31.777702+00:00"
+          },
+          "evidence": {
+            "file": "evt_5KPMQ3TH-odds.json",
+            "sha256": "1a77db37a654edf710ffb0b6bb435325848232f4accfae48a104808de77cb449",
+            "url": "https://api.infersports.dev/v1/events/evt_5KPMQ3TH/odds?markets=1x2%2Ctotals&format=decimal",
+            "query_time": "2027-01-01T16:47:32.068343+00:00",
+            "identity_verified": true
+          },
+          "identity_alias_reviews": [
+            {
+              "espn_id": "398",
+              "espn_name": "Sheffield United",
+              "provider_name": "Sheffield Utd",
+              "version": "club-identities-20270102-infersports-eng.2-401879674",
+              "reviewed_at": "2027-01-02T00:27:13+08:00",
+              "cohort": "eng.2",
+              "sha256": "95f76f313760d1886f56a8d2707524e14c715ea0651b2fc4e73497782e3eef5c"
+            }
+          ]
+        }
+      ],
+      "excluded": {
+        "stale_current_evidence": 3
+      },
+      "policy": {
+        "last_n": 3,
+        "lookback_days": 90,
+        "market_max_age_seconds": 3600,
+        "availability_max_age_seconds": 21600
+      },
+      "claims": {
+        "source_first_known_time_inferred": false,
+        "historical_asof_certified": false,
+        "new_model_trained": false,
+        "active_model_changed": false
+      },
+      "notice": "Capture/hash/identity checks use supplied evidence. No publication time inferred; freshly downloaded history is available only after capture. Small windows, missing players and provider differences remain explicit. No prediction or learned impact.",
+      "snapshot_sha256": "62f9b9c31ab53dc13b4e5382f363e5010523583fa168ccbdd0eca20ca6b6e398"
+    }
+  ],
+  "quote_time_inferred_from_capture": false,
+  "tls_verification_disabled": false,
+  "active_model_changed": false,
+  "request_budget_truncated": false,
+  "time_budget_exhausted": false,
+  "status": "VALIDATED",
+  "requests": 3,
+  "failures": []
+}
