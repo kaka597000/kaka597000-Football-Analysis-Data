@@ -1,0 +1,118 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000001772221572.json",
+      "sha256": "8767a8fa55f8b117163f020b58ce91a0e86b6e6c952474e69c0b3f5f1aeb0404",
+      "raw_response_sha256": "e5c0dfdb4b02218e6ea80e5ba1c78f3ddcbd7ca43ea8b9f1560d4c81a357a9f1",
+      "raw_response_bytes": 334206,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000001772221572&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000001772221572",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2027-01-02T14:36:26.745179+00:00",
+      "captured_at": "2027-01-02T14:36:27.581643+00:00",
+      "fetched_at": "2027-01-02T14:36:27.581643+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401879179",
+      "tournament_id": 17,
+      "competition": "eng.1"
+    },
+    {
+      "file": "oddspapi-cs-id1000001772221574.json",
+      "sha256": "51d55e0b23999525169716f7f4704974a1477f6ff2edc6903a6ce620dfc56749",
+      "raw_response_sha256": "4acdf0f94d6bf4b3b7ba26712a77ece6e5ee25e72c8bffe55d2418d8dc149bab",
+      "raw_response_bytes": 330752,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000001772221574&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000001772221574",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2027-01-02T14:36:29.051680+00:00",
+      "captured_at": "2027-01-02T14:36:30.104135+00:00",
+      "fetched_at": "2027-01-02T14:36:30.104135+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401879178",
+      "tournament_id": 17,
+      "competition": "eng.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "171bd9c03dc8cc2c7393ba7a251940840edc93ffad24ed69444515286c7380a0",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20270102&limit=1000",
+    "requested_at": "2027-01-02T14:36:24.141266+00:00",
+    "captured_at": "2027-01-02T14:36:25.181158+00:00",
+    "fetched_at": "2027-01-02T14:36:25.181158+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401879179",
+      "competition": "eng.1",
+      "cohort": "eng.1",
+      "stage": "regular",
+      "home_id": "espn:393",
+      "away_id": "espn:370",
+      "home_name": "Nottingham Forest",
+      "away_name": "Fulham",
+      "kickoff_at": "2027-01-02T15:00Z",
+      "tournament_id": 17
+    },
+    {
+      "match_id": "espn:401879178",
+      "competition": "eng.1",
+      "cohort": "eng.1",
+      "stage": "regular",
+      "home_id": "espn:366",
+      "away_id": "espn:306",
+      "home_name": "Sunderland",
+      "away_name": "Hull City",
+      "kickoff_at": "2027-01-02T15:00Z",
+      "tournament_id": 17
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "52a092ed8823a44014b4e134cdeca6a37c4aabc856611415efdfc10782917db9",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=17&from=2027-01-02T13%3A00%3A00Z&to=2027-01-02T17%3A00%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 17,
+    "requested_at": "2027-01-02T14:36:25.183160+00:00",
+    "captured_at": "2027-01-02T14:36:25.725943+00:00",
+    "fetched_at": "2027-01-02T14:36:25.725943+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401879179",
+      "espn:401879178"
+    ]
+  }
+}

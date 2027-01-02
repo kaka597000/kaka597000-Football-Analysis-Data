@@ -1,0 +1,78 @@
+{
+  "provider": "oddspapi",
+  "market_id": "10336",
+  "bookmakers": [
+    "betfair-ex",
+    "pinnacle"
+  ],
+  "odds": [
+    {
+      "file": "oddspapi-cs-id1000003472036372.json",
+      "sha256": "e64267978d1ff171fa712894560989cd127df8aa598fa0a66ea373da23d79545",
+      "raw_response_sha256": "e4b37fb8bbaff8b335263cf2cf0038a087304f35e53bda5301c27b070f5ef339",
+      "raw_response_bytes": 265947,
+      "derived_from_raw_response": true,
+      "derivation": "pruned_market_10336_subset",
+      "url": "https://api.oddspapi.io/v4/odds?fixtureId=id1000003472036372&bookmakers=betfair-ex%2Cpinnacle",
+      "provider": "oddspapi",
+      "provider_match_id": "id1000003472036372",
+      "market_id": "10336",
+      "markets": [
+        "correct_score"
+      ],
+      "bookmakers": [
+        "betfair-ex",
+        "pinnacle"
+      ],
+      "requested_at": "2027-01-02T14:36:37.257492+00:00",
+      "captured_at": "2027-01-02T14:36:38.251872+00:00",
+      "fetched_at": "2027-01-02T14:36:38.251872+00:00",
+      "http_status": 200,
+      "status": "OK",
+      "match_id": "espn:401876364",
+      "tournament_id": 34,
+      "competition": "fra.1"
+    }
+  ],
+  "unmatched_targets": [],
+  "identity": {
+    "file": "identity.json",
+    "sha256": "55e6661cd5499e69de184bb8e8db0b648cfc2d9a558f2ffbe2873ef7873a5bd3",
+    "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20270102&limit=1000",
+    "requested_at": "2027-01-02T14:36:33.660602+00:00",
+    "captured_at": "2027-01-02T14:36:34.419016+00:00",
+    "fetched_at": "2027-01-02T14:36:34.419016+00:00",
+    "http_status": 200,
+    "status": "OK"
+  },
+  "targets": [
+    {
+      "match_id": "espn:401876364",
+      "competition": "fra.1",
+      "cohort": "fra.1",
+      "stage": "regular",
+      "home_id": "espn:273",
+      "away_id": "espn:172",
+      "home_name": "Lorient",
+      "away_name": "AJ Auxerre",
+      "kickoff_at": "2027-01-02T20:00Z",
+      "tournament_id": 34
+    }
+  ],
+  "fixtures": {
+    "file": "fixtures.json",
+    "sha256": "1ba700a71cc347ac453537565a13eceb46b77ca51b405af803d57f2da0b2aa5f",
+    "url": "https://api.oddspapi.io/v4/fixtures?sportId=10&tournamentId=34&from=2027-01-02T18%3A00%3A00Z&to=2027-01-02T22%3A00%3A00Z&statusId=0&hasOdds=true",
+    "provider": "oddspapi",
+    "sport_id": 10,
+    "tournament_id": 34,
+    "requested_at": "2027-01-02T14:36:34.421022+00:00",
+    "captured_at": "2027-01-02T14:36:36.003723+00:00",
+    "fetched_at": "2027-01-02T14:36:36.003723+00:00",
+    "http_status": 200,
+    "status": "OK",
+    "target_match_ids": [
+      "espn:401876364"
+    ]
+  }
+}
